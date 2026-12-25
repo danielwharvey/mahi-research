@@ -1,0 +1,28 @@
+# Mutualistic AI-Human Initiative (MAHI)
+
+> Independent research design with synthetic experiments, open governance findings and pending independent verification.
+
+## Review and sources
+
+- [Review guide](https://danielwharvey.github.io/mahi-research/review.html)
+- [Orientation](https://danielwharvey.github.io/mahi-research/record-4.html): The eleven-page brief and its limits.
+- [Working Constitution](https://danielwharvey.github.io/mahi-research/constitution.html): Read Articles I–XL and the appendices. Compare Articles XXXVII–XXXVIII with the restitution study.
+- [Guiding principles](https://danielwharvey.github.io/mahi-research/principles.html): Compare quotations, related safeguards and their source labels.
+- [Historical evidence](https://danielwharvey.github.io/mahi-research/record-59.html): Review certification limits and open source gaps.
+- [Discrepancies](https://danielwharvey.github.io/mahi-research/record-55.html): Trace unmatched text and the competing funding parameters.
+- [Technical foundations](https://danielwharvey.github.io/mahi-research/record-149.html): Review the immune-system analogy, the proposed signaling layer and related literature.
+- [SignalBITS](https://danielwharvey.github.io/mahi-research/record-143.html): Consider what an authenticated message can establish about a reported event.
+- [Simulation assumptions](https://danielwharvey.github.io/mahi-research/record-86.html): Examine shared errors, review capacity and funding sensitivity in MSE v0.4.0.
+- [Replication kit](https://danielwharvey.github.io/mahi-research/record-85.html): Check the package inventory, inputs and expected outputs.
+- [Restitution](https://danielwharvey.github.io/mahi-research/record-68.html): Evaluate the 8% experimental rate against synthetic liquidity scenarios.
+- [Dissent](https://danielwharvey.github.io/mahi-research/record-27.html): Examine differential treatment and selection bias.
+- [Planned tests](https://danielwharvey.github.io/mahi-research/record-24.html): Read the nine dissent scenarios and their current status.
+- [Proposed Foundation](https://danielwharvey.github.io/mahi-research/record-54.html): Review the institutional mission and financial safeguards.
+- [Governance](https://danielwharvey.github.io/mahi-research/record-14.html): Examine independence, representation and emergency authority.
+- [Readiness](https://danielwharvey.github.io/mahi-research/record-5.html): Check all eight open operational findings.
+- [Restoration authority](https://danielwharvey.github.io/mahi-research/record-6.html): Challenge the transfer of authority when communication fails.
+- [Complete research library](https://danielwharvey.github.io/mahi-research/library.html): Inspect all 137 public records and earlier editions.
+
+- [Sitemap](https://danielwharvey.github.io/mahi-research/sitemap.xml)
+- [Catalog](https://danielwharvey.github.io/mahi-research/catalog.csv)
+- [Checksums](https://danielwharvey.github.io/mahi-research/SHA256SUMS.txt)
