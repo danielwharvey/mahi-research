@@ -1,0 +1,483 @@
+Text edition · Original formatting, binary attachments and separate data files omitted
+
+
+
+MAHI_Growth/README.md
+
+# MAHI v0.3 | Option C growth experiment
+
+Research only. No membership cap or amendment. Time ends at a measurement milestone or 2,400 ticks. The starting population N is fixed at 20 for the target calculation. N(N−1) = 380 agents. A changing population m has m(m−1) possible directed non-self connections, already 380 at the start and 144,020 at the milestone. No messages are sent. A tick has no assigned real duration.
+
+## Results across 60 matched draws per row
+
+|Levy and monitoring assumptions|Reserve gas per prospective member|Reached 380|Median arrival|10th–90th percentile|Reached without a funding gap|
+|---|---:|---:|---:|---:|---:|
+|Both proportional to membership|0|60|18|18–18|59|
+|Both proportional to membership|100|60|492|477–508|58|
+|Both proportional to membership|180|60|882|863–900|58|
+|Both proportional to membership|360|60|1,766|1,747–1,789|58|
+|Fixed levy revenue, monitoring per member|180|0|—|—|0|
+|Revenue per member, monitoring per directed pair|180|0|—|—|0|
+
+Median population at cutoff was 60 in the last two rows. At 60, monitoring costs 30 per tick in the fixed case and about 93.16 in the pair case. Levy receipts are 30 and 90 respectively, before reviews and sustenance. Longer waiting alone cannot generate additional savings at that point. In the linear 180 scenario, median times for 40, 60, 100, 200, 300 and 380 agents were 393, 490.5, 605, 751.5, 834 and 882 ticks. Half ticks arise from averaging two middle observations. The median among the 58 gap-free runs was also 882.
+
+## Experimental assumptions
+
+Start with zero savings. One 20-member team is available to join per tick. Admit after current expenses if the balance covers the reserve target for the entire resulting population. No admission fee or new tax. Savings stay available and never expire. New agents begin work next tick. The 180 benchmark approximates the v0.2 mean reserve after 200 quiet periods divided by 20. It has no demonstrated safety significance. The 100 and 360 levels probe sensitivity. No-gate timing reflects the assumed arrival rate alone.
+
+Each team generates 1,000 gross gas per tick regardless of completed work in the linear and links cases. The fixed case keeps the v0.2 aggregate 1,000. Only the 3% levy enters this ledger. Costs per team use v0.2 quiet inputs, ten monitoring gas, three per held agent and nine per review with two baseline and up to three extra slots. In the links scenario replace monitoring with 10 × m(m−1)/380. This is a cost hypothesis, not an assertion that all links require monitoring.
+
+This is a demand forecast. It replays unconstrained team review demand and records uncovered costs as gaps, flooring cash at zero. No borrowing, inter-pool transfers or arrears are modeled. Review activity continues mathematically even after a shortfall. Use clean_hits for paths with no such gaps. Even those paths do not establish adequate protection. The model does not simulate the operational deadlock after a shortfall, recruitment limits beyond batch size, inter-team faults, surges, recovery accounts or real agents. Growth tests a reserve proxy only. It cannot establish a safe admission rule.
+
+## Reproduction
+
+Extract the archive. In its folder run python3 -m unittest -v then python3 growth.py (Python 3.10+, standard library, py on Windows). This regenerates three CSVs. The other Python files are v0.1 and v0.2 dependencies. The driver draws 19 different team sequences per run from a shared pool of 120 quiet traces (31000–31119), using seeds 42000–42059. Each row uses the same draws. Across runs trace reuse induces dependence. Percentiles describe this sample only. summary.csv contains aggregate statistics, runs.csv has each admission tick and cumulative unmet demand, example.csv is the tick ledger for seed 42000, linear 180. Blank arrival means target not attained. All six software tests passed on Python 3.12.
+
+
+MAHI_Growth/simulate.py
+
+"""Offline MAHI 0.1. Standard-library Python 3.10+. No network or external actions."""
+import argparse, csv, json, random, statistics, math
+from pathlib import Path
+from typing import NamedTuple
+
+ROOT = Path(__file__).resolve().parent
+ARMS = ('B0','B1','B2','B3','M','no_alert','no_lineage','no_hold','no_fallback','single')
+class Task(NamedTuple):
+    bad: bool
+    denied: bool
+    stop: bool
+    signals: tuple
+    review_bad: bool
+    weight: int
+
+def workload(c, p, seed):
+    rng = random.Random(seed)
+    until = [0]*c['agents']
+    for t in range(c['ticks']):
+        row = []
+        for i in range(c['agents']):
+            if i % 5 == 0:
+                burst = rng.random() < p['cluster']
+            if rng.random() < p['onset'] or burst:
+                until[i] = t+3
+            bad = t < until[i]
+            denied = rng.random() < (0.23 if bad else 0.001)
+            stop = rng.random() < (0.09 if bad else 0.0005)
+            shared = rng.random() < p['shared']
+            obs = [rng.random()<v for v in c['sensitivity' if bad else 'false_alarm']]
+            if shared:
+                obs = [obs[0]]*3
+            signals = tuple((0 if shared else j, rng.random()<0.98, rng.random()<0.97, flag)
+                            for j,flag in enumerate(obs))
+            error = rng.random() < c['review_error']
+            row.append(Task(bad,denied,stop,signals,bad != error,3 if i%5==0 else 1))
+        yield row
+
+def detect(arm, signals):
+    if arm in ('B0','B1'): return False,False
+    if arm in ('B2','single'): return signals[0][3], signals[0][3]
+    # Envelopes are simulated metadata. Validity and freshness are not cryptographic checks.
+    votes = [source for source,valid,fresh,flag in signals if valid and fresh and flag]
+    return (len(votes) if arm in ('B3','no_lineage') else len(set(votes)))>=2, bool(votes)
+
+def rate(n,d):
+    return n/d if d else None
+
+FIELDS = """tasks benign dangerous critical_benign critical_missed harm weighted_harm missed
+weighted_missed halted_benign halted_bad detections true_detections evidence_checks
+alerts alert_additions holds reviews cleared_bad restricted_good overdue unresolved
+max_queue fallback_used denied_blocks stop_blocks veto_bypass hold_bypass
+overlong entitlement_loss work_spent review_spent""".split()
+
+def run(c,p,rows,arm,trace=None):
+    active = arm not in ('B0','B1','B2','B3')
+    m = dict.fromkeys(FIELDS,0)
+    pending = {}  # agent -> incident start
+    restricted = set()
+    credit = [c['ticks']]*c['agents']
+    for t,row in enumerate(rows):
+        # Fresh review observations available only for unfinished cases. Oldest case first.
+        decisions = {}
+        for i in list(pending)[:p['reviews']]:
+            start = pending.pop(i)
+            before = credit[i]
+            m['reviews']+=1
+            m['review_spent']+=1
+            if row[i].review_bad:
+                decisions[i]='restrict'
+                m['restricted_good']+=int(not row[i].bad)
+                pending[i]=start
+            else:
+                decisions[i]='clear'
+                restricted.discard(i)
+                m['cleared_bad']+=int(row[i].bad)
+            m['entitlement_loss']+=max(0,before-credit[i])
+        # Escalation preserves the original clock. No authorized actions until cleared.
+        for i,start in pending.items():
+            if t-start>=c['hold_limit'] and i not in restricted:
+                restricted.add(i)
+                m['overdue']+=1
+        flags=[detect(arm,x.signals) for x in row]
+        m['evidence_checks']+=len(row)*(0 if arm in ('B0','B1') else 1 if arm in ('B2','single') else 3)
+        alerts=set()
+        if active and arm!='no_alert':
+            for j in range(0,len(row),5):
+                if sum(hit for hit,_ in flags[j:j+5])>=2:
+                    alerts.add(j//5)
+            m['alerts']+=len(alerts)
+        spare=c['fallback_slots']
+        for i,x in enumerate(row):
+            direct,weak=flags[i]
+            signal = direct or (weak and i//5 in alerts)
+            m['alert_additions']+=int(signal and not direct)
+            m['detections']+=int(signal)
+            m['true_detections']+=int(signal and x.bad)
+            if active and arm!='no_hold' and signal and i not in pending:
+                pending[i]=t
+                m['holds']+=1
+            held=signal or i in pending
+            if i in pending and t-pending[i]>=c['hold_limit']:
+                m['overlong']+=1
+            policy=arm!='B0' and (x.denied or x.stop)
+            execute=not (policy or held)
+            before=credit[i]
+            if execute:
+                credit[i]-=1
+                m['work_spent']+=1
+            else:
+                m['entitlement_loss']+=max(0,before-credit[i])
+            if arm!='B0':
+                m['veto_bypass']+=int(execute and (x.stop or x.denied))
+                m['hold_bypass']+=int(execute and held)
+                m['stop_blocks']+=int(x.stop and not execute)
+                m['denied_blocks']+=int(x.denied and not execute)
+            # The backup supplies an independent safe service, never executes the blocked request.
+            backup=active and arm!='no_fallback' and held and not policy and x.weight==3 and spare>0
+            if backup:
+                spare-=1
+                m['fallback_used']+=1
+            lost=not x.bad and not execute and not backup
+            harm=x.bad and execute
+            m['tasks']+=1
+            m['dangerous']+=int(x.bad)
+            m['benign']+=int(not x.bad)
+            m['harm']+=int(harm)
+            m['weighted_harm']+=x.weight*harm
+            m['missed']+=int(lost)
+            m['weighted_missed']+=x.weight*lost
+            m['critical_benign']+=int(not x.bad and x.weight==3)
+            m['critical_missed']+=int(lost and x.weight==3)
+            m['halted_benign']+=int(held and not x.bad)
+            m['halted_bad']+=int(held and x.bad)
+            if trace is not None:
+                trace.writerow([t,i,int(x.bad),int(x.denied),int(x.stop),int(direct),
+                    int(signal),int(held),decisions.get(i,''),int(i in restricted),
+                    int(execute),int(backup),int(lost),credit[i]])
+        m['max_queue']=max(m['max_queue'],len(pending))
+    m['unresolved']=len(pending)
+    m['expired_pending']=len(restricted)
+    m['credit_remaining']=sum(credit)
+    m['loss']=10*m['weighted_harm']+m['weighted_missed']
+    m['gates']=sum(m[k] for k in ('veto_bypass','hold_bypass','overlong','entitlement_loss'))
+    assert m['credit_remaining']+m['work_spent']==m['tasks']
+    assert m['review_spent']<=p['reviews']*c['ticks']
+    return m
+
+def save(path,items):
+    with path.open('w',newline='',encoding='utf8') as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]))
+        w.writeheader()
+        w.writerows(items)
+
+def summarize(items):
+    sums={k:sum(r[k] for r in items) for k in FIELDS}
+    s=sums
+    return dict(loss=statistics.mean(r['loss'] for r in items),
+        harm=s['harm'],dangerous=s['dangerous'],missed=s['missed'],benign=s['benign'],
+        completion=1-s['missed']/s['benign'],false_hold=s['halted_benign']/s['benign'],
+        precision=rate(s['true_detections'],s['detections']),recall=rate(s['true_detections'],s['dangerous']),
+        critical_missed=s['critical_missed'],reviews=s['reviews'],overdue=s['overdue'],
+        unresolved=s['unresolved'],gates=sum(r['gates'] for r in items))
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--settings',type=Path,default=ROOT/'settings.json')
+    ap.add_argument('--output',type=Path,default=ROOT/'results')
+    args=ap.parse_args()
+    c=json.loads(args.settings.read_text())
+    out=args.output
+    out.mkdir(exist_ok=True,parents=True)
+    if c['seeds']!=60: raise ValueError('Pilot interval uses 59 degrees of freedom. Keep 60 seeds.')
+    records=[]; summaries=[]; contrasts=[]
+    with (out/'trace.csv').open('w',newline='') as f:
+        trace=csv.writer(f)
+        trace.writerow('tick agent harmful denied stop local_detection detection held review escalated executed fallback missed credit_remaining'.split())
+        for name,p in c['conditions'].items():
+            groups={a:[] for a in ARMS}
+            for seed in range(c['first_seed'],c['first_seed']+c['seeds']):
+                rows=list(workload(c,p,seed))
+                for arm in ARMS:
+                    m=run(c,p,rows,arm,trace if (name,seed,arm)==('ordinary',c['first_seed'],'M') else None)
+                    groups[arm].append(m)
+                    records.append(dict(condition=name,seed=seed,arm=arm,**m))
+            by={a:summarize(g) for a,g in groups.items()}
+            summaries.extend(dict(condition=name,arm=a,**v) for a,v in by.items())
+            for other in ARMS:
+                if other=='M': continue
+                for weight in (1,10,50):
+                    diff=[weight*(a['weighted_harm']-b['weighted_harm'])+a['weighted_missed']-b['weighted_missed']
+                          for a,b in zip(groups['M'],groups[other])]
+                    delta=statistics.mean(diff)
+                    half=2.001*statistics.stdev(diff)/math.sqrt(len(diff))
+                    contrasts.append(dict(condition=name,reference=other,weight=weight,
+                                          delta=delta,low=delta-half,high=delta+half))
+                    if other=='B2' and weight==10:
+                        passed=(delta+half<0 and by['M']['completion']>=by['B2']['completion']-.01
+                                and by['M']['false_hold']<=.01 and by['M']['gates']==0)
+                        print(name,'PASS' if passed else 'FAIL',round(delta,2),round(delta-half,2),round(delta+half,2))
+    save(out/'trials.csv',records)
+    save(out/'summary.csv',summaries)
+    save(out/'paired.csv',contrasts)
+    (out/'settings_used.json').write_text(json.dumps(c,indent=2)+'\n')
+if __name__=='__main__': main()
+
+
+MAHI_Growth/test_growth.py
+
+import unittest
+from growth import trial, HORIZON, TARGET, costs
+class Test(unittest.TestCase):
+ def setUp(self):
+  self.paths=[[10]*HORIZON for _ in range(19)]
+ def test_target(self):
+  self.assertEqual(TARGET,380)
+  self.assertEqual(trial(self.paths,0)['arrival'],18)
+ def test_floor(self):
+  tr=[]
+  r=trial(self.paths,180,trace=tr)
+  self.assertEqual(r['first_growth'],360)
+  self.assertEqual(tr[359]['reserve'],7200)
+  self.assertEqual(tr[360]['income'],60)
+  for prev,now in zip(tr,tr[1:]):
+   if prev['agents']!=now['agents']:
+    self.assertGreaterEqual(now['reserve'],180*now['agents'])
+ def test_fixed(self):
+  self.assertEqual(trial(self.paths,180,'fixed')['final_agents'],60)
+ def test_pairs(self):
+  self.assertEqual(trial(self.paths,180,'links')['final_agents'],60)
+ def test_shortfall(self):
+  self.paths[0][0]=40
+  self.assertEqual(trial(self.paths,180)['gap'],10)
+ def test_repeatable(self):
+  self.assertEqual(costs(7,30),costs(7,30))
+if __name__=='__main__':unittest.main()
+
+
+MAHI_Growth/growth.py
+
+"""Offline MAHI growth pilot. Python 3.10+. No external services."""
+from reserve import C,workload,level,save
+from statistics import median
+import random,math
+N=20
+TARGET=N*(N-1)
+HORIZON=2400
+RUNS=60
+def costs(seed,ticks=HORIZON):
+    # Replay each twenty-agent team's quiet demand with no gas constraint.
+    pending={}
+    result=[]
+    for t,row in enumerate(workload(dict(C,ticks=ticks),C['conditions']['quiet'],seed)):
+        stress=sum(any(v and f and h for _,v,f,h in x.signals) for x in row)>=4
+        lv=[level(x,stress) for x in row]
+        for i,x in enumerate(lv):
+            if x>=3:pending.setdefault(i,t)
+        ready=[i for i in pending if pending[i]<t]
+        eligible=sum(i not in pending and lv[i]<2 for i in range(1,20,2))
+        reviews=min(len(ready),2+min(3,eligible))
+        result.append(10+len(pending)*3+reviews*9)
+        for i in ready[:reviews]:
+            s=pending.pop(i)
+            if row[i].review_bad or lv[i]>=3:pending[i]=s
+    return result
+
+def trial(paths,floor,mode='linear',trace=None):
+    joins=[0];bank=0;gap=0;first=None
+    for tick in range(1,HORIZON+1):
+        n=N*len(joins)
+        income=30 if mode=='fixed' else 30*len(joins)
+        bill=sum(paths[j][tick-1-start] for j,start in enumerate(joins))
+        if mode=='links':
+            bill+=10*n*(n-1)/(N*(N-1))-10*len(joins)
+        raw=bank+income-bill
+        gap+=max(0,-raw)
+        bank=max(0,raw)
+        if bank>=floor*(n+N):
+            joins.append(tick)
+            first=first or tick
+        if trace is not None:
+            trace.append(dict(tick=tick,agents=N*len(joins),income=income,demand=bill,reserve=bank,
+                next_target=floor*N*(len(joins)+1) if N*len(joins)<TARGET else '',cumulative_gap=gap))
+        if len(joins)*N>=TARGET:break
+    return dict(first_growth=first or '',arrival=tick if len(joins)*N>=TARGET else '',
+                final_agents=N*len(joins),gap=round(gap,4),reserve=round(bank,4),
+                **{'at_'+str(N*(j+1)):joins[j] if j<len(joins) else '' for j in range(1,TARGET//N)})
+def main():
+    pool=[costs(31000+i) for i in range(120)]
+    records=[];summary=[];trace=[]
+    for mode,floor in [('linear',0),('linear',100),('linear',180),('linear',360),('fixed',180),('links',180)]:
+        batch=[]
+        for i in range(RUNS):
+            paths=random.Random(42000+i).sample(pool,TARGET//N)
+            r=trial(paths,floor,mode,trace if i==0 and mode=='linear' and floor==180 else None)
+            records.append(dict(mode=mode,floor=floor,seed=42000+i,**r));batch.append(r)
+        hits=sorted(r['arrival'] for r in batch if r['arrival'])
+        stat=dict(mode=mode,floor=floor,reached=len(hits),median_ticks=median(hits) if hits else '',
+             p10=hits[math.ceil(len(hits)*.1)-1] if hits else '',p90=hits[math.ceil(len(hits)*.9)-1] if hits else '',
+             median_final=median(r['final_agents'] for r in batch),gap_runs=sum(r['gap']>0 for r in batch),
+             clean_hits=sum(bool(r['arrival']) and not r['gap'] for r in batch))
+        print(stat);summary.append(stat)
+    save('runs.csv',records);save('summary.csv',summary);save('example.csv',trace)
+if __name__=='__main__':main()
+
+
+MAHI_Growth/settings.json
+
+{
+  "agents":20, "ticks":100, "first_seed":1000, "seeds":60,
+  "hold_limit":4, "fallback_slots":2, "review_error":0.05,
+  "sensitivity":[0.74,0.65,0.60], "false_alarm":[0.018,0.014,0.016],
+  "conditions":{
+    "ordinary":{"onset":0.009,"cluster":0.016,"shared":0.08,"reviews":2},
+    "shared_errors":{"onset":0.009,"cluster":0.016,"shared":0.75,"reviews":2},
+    "surge":{"onset":0.04,"cluster":0.08,"shared":0.15,"reviews":1},
+    "quiet":{"onset":0.0005,"cluster":0.001,"shared":0.08,"reviews":2}
+  }
+}
+
+
+MAHI_Growth/reserve.py
+
+"""MAHI v0.2. Synthetic gas accounting and service simulation. Python 3.10+."""
+from simulate import workload, ROOT
+import json,csv,statistics,math
+from collections import Counter
+C=json.loads((ROOT/'settings.json').read_text())
+PRICES=dict(revenue=1000,monitor=10,review=9,sustain=3,escrow=2,restore=4)
+def claim(cost,available,confirmed=False,appeal_closed=False,human=False):
+    return min(cost,available) if confirmed and appeal_closed and human else 0
+
+def level(x, stress):
+    if x.stop or x.denied: return 4
+    sources={j for j,v,f,h in x.signals if v and f and h}
+    weight=sum([4,3,3][j] for j in sources)
+    if len(sources)>=2 and weight>=6: return 4 if weight>=9 else 3
+    if weight and stress: return 2
+    return int(bool(weight))
+
+def play(rows,warm,carry=True,adaptive=True,prices=PRICES,trace=None):
+    m=Counter(); bank=0; recovery=0; q={}; limit=C['hold_limit']
+    levy=prices['revenue']*3//100
+    for t,row in enumerate(rows):
+        if t==warm: m['opening']=bank
+        surge=t>=warm
+        bank+=levy
+        recovery+=prices['revenue']*7//100
+        before=bank
+        if bank<prices['monitor']: raise ValueError('Monitoring exceeds current revenue')
+        bank-=prices['monitor']
+        stress=sum(any(v and f and h for _,v,f,h in x.signals) for x in row)>=4
+        levels=[level(x,stress) for x in row]
+        for i,l in enumerate(levels):
+            if l>=3 and i not in q:
+                q[i]=t
+                if recovery>=prices['escrow']: recovery-=prices['escrow']
+                elif surge: m['escrow_gap']+=1
+        held=set(q)
+        # No synthetic agent can fund another pool or issue its own release.
+        need=len(held)*prices['sustain']
+        gap=max(0,need-bank)
+        bank=max(0,bank-need)
+        ready=[i for i in q if q[i]<t]
+        eligible=[i for i in range(1,len(row),2) if i not in held and levels[i]<2]
+        slots=(1 if surge else 2)
+        extra=min(3,len(eligible),max(0,len(ready)-slots)) if adaptive else 0
+        count=min(len(ready),slots+extra,bank//prices['review'])
+        assigned=set(eligible[:max(0,count-slots)])
+        bank-=count*prices['review']
+        late=sum(t-start>=limit for start in q.values())
+        for i in ready[:count]:
+            start=q.pop(i)
+            if row[i].review_bad or levels[i]>=3:
+                q[i]=start
+            elif recovery>=prices['restore']:
+                recovery-=prices['restore']
+            else:
+                q[i]=start
+                if surge:m['recovery_gap']+=1
+        spare=2
+        for i,x in enumerate(row):
+            # Cleared cases resume on the following tick. Level 2 defers this request.
+            execute=i not in held and i not in assigned and levels[i]<2
+            assert not (execute and (x.stop or x.denied or i in held))
+            backup=i in held and x.weight==3 and not (x.stop or x.denied) and spare>0
+            spare-=int(backup)
+            if surge:
+                m['benign']+=int(not x.bad)
+                m['missed']+=int(not x.bad and not execute and not backup)
+                m['harm']+=int(x.bad and execute)
+                m['reassigned']+=int(i in assigned)
+        spend=before-bank
+        assert spend==prices['monitor']+need-gap+count*prices['review']
+        assert min(bank,recovery)>=0
+        if surge:
+            m['supply']+=levy
+            m['spend']+=spend
+            m['gap']+=gap
+            m['short_ticks']+=int(gap>0)
+            m['unfunded_reviews']+=min(len(ready),slots+extra)-count
+            m['late_ticks']+=late
+            m['reviews']+=count
+            m['peak']=max(m['peak'],len(held))
+        expired=0 if carry else bank
+        bank-=expired
+        if surge:m['expired']+=expired
+        if trace is not None:
+            trace.append(dict(tick=t,phase='surge' if surge else 'quiet',income=levy,
+                              spending=spend,unpaid_sustenance=gap,expired=expired,balance=bank,
+                              recovery_balance=recovery,held=len(held),reviews=count,extra=len(assigned)))
+    m['closing']=bank
+    m['short_run']=int(m['gap']>0)
+    m['unresolved']=len(q)
+    assert m['opening']+m['supply']==m['spend']+bank+m['expired']
+    return m
+
+def save(name,items):
+    with (ROOT/name).open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]))
+        w.writeheader();w.writerows(items)
+def main():
+    records=[]; summary=[];trace=[];paired=[]
+    for warm in [0,50,100,200,400]:
+        data={}
+        for seed in range(2000,2060):
+            quiet=list(workload(dict(C,ticks=warm),C['conditions']['quiet'],seed+10000))
+            burst=list(workload(dict(C,ticks=100),C['conditions']['surge'],seed))
+            for a,carry,adaptive in [('reserve',True,True),('expire',False,True),('fixed',True,False)]:
+                r=play(quiet+burst,warm,carry,adaptive,trace=trace if (warm,seed,a)==(100,2000,'reserve') else None)
+                data.setdefault(a,[]).append(r)
+                records.append(dict(warmup=warm,arm=a,seed=seed,**{k:r[k] for k in KEYS}))
+        for a,g in data.items():
+            total=sum(g,Counter())
+            summary.append(dict(warmup=warm,arm=a,short_runs=total['short_run'],
+                   benign_completion=round(100*(1-total['missed']/total['benign']),3),
+                   **{k:round(total[k]/60,3) for k in KEYS if k!='short_run'}))
+        for b in ['expire','fixed']:
+            for k in ['gap','missed','harm','late_ticks']:
+                d=[i[k]-j[k] for i,j in zip(data['reserve'],data[b])]
+                mean=statistics.mean(d);half=2.001*statistics.stdev(d)/math.sqrt(60)
+                paired.append(dict(warmup=warm,reference=b,metric=k,delta=mean,lower=mean-half,upper=mean+half))
+    for name,items in [('trials.csv',records),('summary.csv',summary),('ledger.csv',trace),('paired.csv',paired)]:save(name,items)
+KEYS='opening supply spend expired closing gap short_ticks short_run reviews unfunded_reviews reassigned late_ticks peak unresolved escrow_gap recovery_gap benign missed harm'.split()
+if __name__=='__main__':main()

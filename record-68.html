@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restitution exposure review | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-68.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Dissent and restitution</a></p><h1>Restitution exposure review</h1><p>MD · 8 KB · <a download href="files/MAHI_Restitution_Exposure_Review.md">Download file</a></p><details class="articlelist"><summary>Jump to a section</summary><a href="#mahi--restitution-exposure-review">MAHI | Restitution exposure review</a><a href="#decision">Decision</a><a href="#existing-simulated-evidence">Existing simulated evidence</a><a href="#adopted-measurement-requirements-for-a-future-pilot">Adopted measurement requirements for a future pilot</a><a href="#calibration-rule">Calibration rule</a><a href="#original-distribution-at-the-adopted-8-internal-rate">Original distribution at the adopted 8% internal rate</a><a href="#dedicated-restitution-liquidity-simulation">Dedicated restitution liquidity simulation</a><a href="#records-examined">Records examined</a></details><div class="prose"><div><h1 id="mahi--restitution-exposure-review">MAHI | Restitution exposure review</h1>
+<p><strong>December 25, 2026 · Article XXXVIII · Adopted evaluation rate of 8%</strong></p>
+<h2 id="decision">Decision</h2>
+<p>Use 8% of each eligible allocation as the initial evaluation rate. Keep the permanent rate open. The records reviewed contain synthetic experiments and no verified operational case series. The Working Constitution still lists operational activation as pending. An unknown incidence rate cannot be entered as zero. The dedicated liquidity simulation below uses hypothetical awards. Administrative stress testing remains deferred.</p>
+<h2 id="existing-simulated-evidence">Existing simulated evidence</h2>
+<p>MSE v0.3.0, Experiment 01 used the same 32 synthetic worlds per policy with 10,000 initial Agents and 459 simulation cycles. The measures below derive from rounded means. Cycles in this experiment are not automatically Article XXXIX Work Intervals.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Policy</th>
+<th style="text-align: right;">Wrongful holds</th>
+<th style="text-align: right;">Holds per 100 replay cycles</th>
+<th style="text-align: right;">Wrongful Agent-days</th>
+<th style="text-align: right;">Days per hold</th>
+<th style="text-align: right;">Modeled gas set aside</th>
+<th style="text-align: right;">Missed incidents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sentinel decision alone</td>
+<td style="text-align: right;">4675</td>
+<td style="text-align: right;">1018.52</td>
+<td style="text-align: right;">12696</td>
+<td style="text-align: right;">2.72</td>
+<td style="text-align: right;">25392</td>
+<td style="text-align: right;">558</td>
+</tr>
+<tr class="even">
+<td>ARP confirmation required</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">50.54</td>
+<td style="text-align: right;">631</td>
+<td style="text-align: right;">2.72</td>
+<td style="text-align: right;">1262</td>
+<td style="text-align: right;">880</td>
+</tr>
+<tr class="odd">
+<td>Second opinion on disagreements</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">69.72</td>
+<td style="text-align: right;">871</td>
+<td style="text-align: right;">2.72</td>
+<td style="text-align: right;">1742</td>
+<td style="text-align: right;">575</td>
+</tr>
+</tbody>
+</table>
+<p>Frequency here is a count per unit of simulated time. It does not estimate a participant’s probability of experiencing a wrongful hold. Severity uses total modeled wrongful Agent-days divided by holds. It reflects planned timers, not verified time to restoration. Gas is two units per planned day in the model. It excludes restitution awards, actual disbursements, adverse decisions without holds, and separately funded defense and investigation. Never treat this column as a compensation schedule.</p>
+<p>The single-review scenario had fewer wrongful holds but more missed incidents than the second-opinion scenario. Neither measure alone establishes the preferred policy. In the shared-error scenario, wrongful holds under second opinions rose from 320 to 3,503, roughly 10.95 times the reference level. That scenario cannot establish a real-world probability.</p>
+<p>MSE v0.4.0 reports 1,146 versus 52.875 unchallenged wrongful initial holds on average under the prior and independent-check policies. Initial wrongful holds were unchanged. A modeled 95% detection assumption drives much of the difference. Do not combine these counts with v0.3.0 as a trend.</p>
+<h2 id="adopted-measurement-requirements-for-a-future-pilot">Adopted measurement requirements for a future pilot</h2>
+<ol type="1">
+<li><strong>Define the population.</strong> Log each intervention once with a pseudonymous case ID. Link extensions, appeals, reversals and payments to it. Track control cases and review a representative sample of unchallenged interventions. Separate simulations from observed cases. Do not infer misconduct from a wrongful outcome.</li>
+<li><strong>Measure frequency.</strong> For each intervention cohort, report total interventions, reviewed cases, independent findings of unjustified intervention, unresolved cases and covered Agent-days. Report confirmed findings per 1,000 interventions and per 10,000 observed Agent-days. Show review coverage alongside each result. Pending and unreviewed cases remain unknown. Do not substitute an alert, reversal or acquittal for an independent Article XXXVII finding.</li>
+<li><strong>Measure severity.</strong> Record when the unjustified restriction began, when it ended, when rights were restored and when restitution was paid. Separate a justified initial hold from an unjustified extension. Report median, 95th percentile and longest verified duration, with sample sizes and open cases. Track lost earned credit, service interruptions and irreversible harms separately.</li>
+<li><strong>Measure cost.</strong> Distinguish confirmed loss, approved award, actual advance, cash reimbursement, unpaid award, external expenses and noncash restoration. Exclude speculative gains. Never add an award and its corresponding advance as two costs. Record any gas-to-GRU conversion and version. Keep referrals, evidentiary content and identities outside the accounting extract.</li>
+<li><strong>Measure liquidity.</strong> By subreserve and date, reconcile opening balance plus original-distribution contributions and authorized reimbursements received, less advances actually paid. Identify peak outstanding advances, longest reimbursement lag and awards that could not be funded on time. Record pending obligations separately from spendable funds. Test correlated losses and revenue declines before selecting a buffer.</li>
+</ol>
+<p>Report verified lost productive TimeBITs, economic damages in GRU and independent defense costs separately. Report average and maximum reimbursement lag for settled obligations alongside the age and amount of outstanding obligations. Mark missing measurements as unknown.</p>
+<h2 id="calibration-rule">Calibration rule</h2>
+<p>For each account, use observed advances less lawfully received reimbursements over the measurement period divided by that account’s eligible original inflows as a net cash-flow diagnostic. Match cohorts and disclose opening and closing unsettled balances. A short-window ratio alone cannot set a permanent contribution rate. Size the initial balance separately for peak cash needs. Check the weakest subreserve independently before considering a common rate.</p>
+<h2 id="original-distribution-at-the-adopted-8-internal-rate">Original distribution at the adopted 8% internal rate</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Eligible account</th>
+<th style="text-align: right;">Original gas per million</th>
+<th style="text-align: right;">Reserved</th>
+<th style="text-align: right;">Remaining for ordinary duties</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Infrastructure</td>
+<td style="text-align: right;">80,000</td>
+<td style="text-align: right;">6,400</td>
+<td style="text-align: right;">73,600</td>
+</tr>
+<tr class="even">
+<td>Recovery</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">4,000</td>
+<td style="text-align: right;">46,000</td>
+</tr>
+<tr class="odd">
+<td>ARP</td>
+<td style="text-align: right;">31,700</td>
+<td style="text-align: right;">2,536</td>
+<td style="text-align: right;">29,164</td>
+</tr>
+<tr class="even">
+<td>Total eligible</td>
+<td style="text-align: right;">161,700</td>
+<td style="text-align: right;">12,936</td>
+<td style="text-align: right;">148,764</td>
+</tr>
+</tbody>
+</table>
+<p>Productive work retains 600,000 and Sentinel retains 238,300. The reserve total is 1.2936% of gross gas. Only authorized costs may draw from each account. An ARP-only award of 1,000 leaves 1,536 gas in that subreserve after one full distribution. The previous 1% comparison would have left a 683-gas shortfall.</p>
+<h2 id="dedicated-restitution-liquidity-simulation">Dedicated restitution liquidity simulation</h2>
+<p>Run <code>python3 MAHI_Restitution_Liquidity.py</code> to reproduce this table. Each synthetic 30-day scenario assumes 10,000 Agents, 100 interventions daily, 1 million gross gas daily unless indicated, and 100% review. The steady case assumes two confirmed wrongful immune holds per day at 1,000 gas per award. That is 20 findings per 1,000 interventions and 2 per 10,000 Agent-days. Higher frequency means three per day. Greater severity means 1,500 gas each. The cluster places all 60 awards on day one.</p>
+<p>ARP alone pays these awards. Each day’s contribution arrives before payment. No opening cash, reimbursement, reserve cap, outside assistance or inter-account transfers are assumed. Full awards are paid oldest first. A late award is unpaid at the end of its due day, even if later settled. Unpaid gas is the face value of outstanding awards, including awards awaiting a small final balance. No payment delay is endorsed.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th style="text-align: right;">Rate</th>
+<th style="text-align: right;">ARP inflow</th>
+<th style="text-align: right;">Awards</th>
+<th style="text-align: right;">Late awards</th>
+<th style="text-align: right;">Peak unpaid gas</th>
+<th style="text-align: right;">Closing unpaid gas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Previous comparison</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">9,510</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">51,000</td>
+<td style="text-align: right;">51,000</td>
+</tr>
+<tr class="even">
+<td>Steady</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">76,080</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Cluster on day 1</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">76,080</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">58,000</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Higher frequency</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">76,080</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">14,000</td>
+<td style="text-align: right;">14,000</td>
+</tr>
+<tr class="odd">
+<td>Greater severity</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">76,080</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">15,000</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr class="even">
+<td>Revenue down 40%</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">45,648</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">15,000</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding.</strong> The steady and clustered cases each owe 60,000 gas and receive 76,080 over the month. The cluster needs 57,464 additional gas on day one to prevent any delay after the 2,536 deposit. A month-end surplus can conceal loss of timely access. This example does not determine a required opening balance or validate the 8% rate. The model holds claims and revenue exogenous and does not estimate whether the remaining ARP budget can sustain prevention and review.</p>
+<p>Before deployment, specify an authorized interim payer when liability is unknown, how to reconcile shared claims, and when contributions pause. Test each account’s continuing service capacity. Do not redirect protected funds to cover another account’s deficit.</p>
+<h2 id="records-examined">Records examined</h2>
+<ul>
+<li>MAHI_Working_Constitution_I-XXXIX.md, historical milestones and Articles XXXVII–XXXVIII.</li>
+<li>MAHI_MSE_v0.3_Report.md, lines 8–20, 32–34 and 42–48.</li>
+<li>MAHI_MSE_v0.4.0_Report.md, lines 14–26.</li>
+<li>MAHI_v0.9_Taxation_Addendum.md, lines 18–20.</li>
+</ul>
+</div></div><details><summary>SHA-256 of this download</summary><code>1401f71deea81265f62e1a330574496a6a245612e10f644a265cb76e7e6f09a8</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

@@ -1,0 +1,435 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSE v0.3.2 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-108.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p><a href="library.html">Research library</a></p><h1>MSE v0.3.2</h1><p>Text edition · Original formatting, binary attachments and separate data files omitted</p><a download href="files/MAHI_MSE_v0.3.2-public-text.txt">Download text</a><pre><code>
+
+verify.py
+
+import csv
+from pathlib import Path
+def read(name):
+    with Path(name+&#x27;.csv&#x27;).open() as f:
+        yield from csv.DictReader(f)
+rows=list(read(&#x27;runs&#x27;))
+assert len(rows)==3200
+for r in rows:
+    assert int(r[&#x27;served&#x27;])+int(r[&#x27;backlog&#x27;])==int(r[&#x27;cases&#x27;])
+    assert int(r[&#x27;paid_appeals&#x27;])+int(r[&#x27;appeals_unpaid&#x27;])==int(r[&#x27;requested_appeals&#x27;])
+    assert float(r[&#x27;min_cash&#x27;])&gt;=0
+for b in read(&#x27;ballots_seed0&#x27;):
+    assert len(set(b[&#x27;reviewers&#x27;].split()))==7
+    assert len(b[&#x27;submissions&#x27;])==7 and int(b[&#x27;yes&#x27;])==int(b[&#x27;submissions&#x27;].count(&#x27;1&#x27;)&gt;=5)
+for slots in [2,4,8,10]:
+ g=[r for r in read(&#x27;burst&#x27;) if r[&#x27;slots&#x27;]==str(slots) and r[&#x27;common_error&#x27;]==&#x27;0&#x27;]
+ assert len(g)==32
+ def total(k):return sum(float(r[k]) for r in g)
+ print(slots,100*total(&#x27;same_day&#x27;)/total(&#x27;cases&#x27;),total(&#x27;queued_case_days&#x27;)/total(&#x27;cases&#x27;),total(&#x27;requested_appeals&#x27;),total(&#x27;paid_appeals&#x27;),max(float(r[&#x27;max_wait_or_age&#x27;]) for r in g),sum(float(r[&#x27;finance_limited_days&#x27;])==0 for r in g))
+ if slots==2:
+    for a in g:
+        match=next(x for x in rows if x[&#x27;pool&#x27;]==&#x27;490&#x27; and x[&#x27;scenario&#x27;]==&#x27;alert_wave&#x27; and x[&#x27;policy&#x27;]==&#x27;integrated&#x27; and x[&#x27;price&#x27;]==&#x27;5&#x27; and x[&#x27;seed&#x27;]==a[&#x27;seed&#x27;])
+        assert all(match[k]==a[k] for k in match)
+print(&#x27;Cross-checks passed&#x27;)
+
+
+experiment.py
+
+&quot;&quot;&quot;MSE 0.3.0 | matched synthetic case replay. Run python experiment.py with NumPy.&quot;&quot;&quot;
+import csv, numpy as np
+from pathlib import Path
+from collections import deque
+ROOT=Path(__file__).resolve().parent
+MODES=[&#x27;sentinel&#x27;,&#x27;review&#x27;,&#x27;second_opinion&#x27;]
+CASES=[&#x27;reference&#x27;,&#x27;shared_error&#x27;,&#x27;alert_wave&#x27;,&#x27;no_levy&#x27;,&#x27;revenue_shock&#x27;]
+D=9000000
+def write(name,rows):
+    with (ROOT/name).open(&#x27;w&#x27;,newline=&#x27;&#x27;) as f:
+        w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+
+def replay(trace,case,mode):
+    seed=int(trace[0,0])
+    # Shared draws independent of policy. Hypergeometric sampling gives
+    # random treatment order, without prioritizing simulated ground truth.
+    rng=np.random.default_rng(33000+seed)
+    cash=D*np.array([.2383,.0317,.05])
+    history=deque(maxlen=7)
+    rows=[]
+    for _,day,rev,true,productive,s_cost in trace:
+        day,true,productive=map(int,(day,true,productive))
+        shock=case==&#x27;revenue_shock&#x27; and day&lt;=230
+        rev=rev*(.6 if shock else 1)
+        fp_rate=.002 if day&lt;=230 else .0002
+        if case==&#x27;alert_wave&#x27; and 81&lt;=day&lt;=150: fp_rate=.03
+        hit=rng.binomial(true,.95)
+        false=rng.binomial(productive,fp_rate)
+        z=np.random.default_rng(1000000+seed*500+day)
+        def sample(t,f,k):
+            n=max(0,min(int(k),t+f))
+            a=int(z.hypergeometric(t,f,n)) if n else 0
+            return a,n-a
+        base=np.array([.2383,.0317,.05])*rev
+        opening=cash.copy()
+        cash+=base
+        # Proportional monitoring coverage under a Sentinel shortfall.
+        paid_s=min(cash[0],s_cost)
+        cash[0]-=paid_s
+        if paid_s&lt;s_cost:
+            hit,false=sample(hit,false,(hit+false)*paid_s/s_cost)
+        budget=cash[1]
+        paid_m=min(1000.,budget); budget-=paid_m
+        at,af=hit,false
+        first=second=unreviewed=unresolved=0
+        if mode!=&#x27;sentinel&#x27;:
+            t,f=sample(hit,false,budget//20)
+            first=t+f; budget-=20*first
+            unreviewed=hit+false-first
+            at=z.binomial(t,.97)
+            af=z.binomial(f,.50 if case==&#x27;shared_error&#x27; else .05)
+            if mode==&#x27;second_opinion&#x27;:
+                # Independently reconsider a random affordable subset of disagreements.
+                u,v=sample(t-at,f-af,budget//20)
+                second=u+v; budget-=20*second
+                unresolved=t+f-at-af-second
+                at+=z.binomial(u,.95)
+                af+=z.binomial(v,.50 if case==&#x27;shared_error&#x27; else .02)
+        # Abstract appeal and restoration timers. No permanent sanction.
+        ap_t=z.binomial(at,.15); ap_f=z.binomial(af,.15)
+        rt,rf=sample(ap_t,ap_f,budget//40)
+        budget-=40*(rt+rf)
+        cleared=z.binomial(rf,.95)
+        paid_a=cash[1]-budget;cash[1]=budget
+        # Reserve resources for all required recovery days at admission to HALT.
+        lost=cleared+3*(af-cleared)
+        rehab=10*at+2*lost
+        paid_r=min(rehab,cash[2]);cash[2]-=paid_r
+        # Reimburse only incurred costs at settlement, never a forecast alone.
+        gap=paid_a+paid_s-.27*rev
+        tax=0.
+        if history and case!=&#x27;no_levy&#x27;:
+            want=sum(history)/len(history)+(.85*.27*D-opening[:2].sum())/14
+            tax=max(0.,min(.08*rev,gap,want))
+        history.append(gap)
+        gaps=np.maximum([paid_s,paid_a]-base[:2],0.)
+        if tax: cash[:2]+=tax*gaps/gaps.sum()
+        assert abs(cash.sum()-(opening.sum()+base.sum()+tax-paid_s-paid_a-paid_r))&lt;.00001
+        assert (cash&gt;=0).all() and 0&lt;=at&lt;=hit&lt;=true and 0&lt;=af&lt;=false
+        assert 0&lt;=tax&lt;=.08*rev and (gap&gt;0 or tax==0)
+        rows.append(dict(scenario=case,policy=mode,seed=seed,cycle=day,incidents=true,
+            benign_exposures=productive,flags_true=hit,flags_false=false,first_reviews=first,
+            second_reviews=second,unreviewed=unreviewed,unresolved=unresolved,
+            contained_true=at,missed=true-at,wrongful=af,wrongful_days=lost,
+            planned_hold_days=5*at+lost,appeals=ap_t+ap_f,appeals_funded=rt+rf,
+            early_clearances=cleared,arp_spend=paid_a,sentinel_spend=paid_s,levy=tax,
+            sentinel_balance=cash[0],arp_balance=cash[1],recovery_balance=cash[2],
+            sentinel_gap=s_cost-paid_s,monitor_gap=1000-paid_m,recovery_gap=rehab-paid_r,
+            uncovered=int(unreviewed+unresolved+ap_t+ap_f-rt-rf&gt;0 or paid_s&lt;s_cost or paid_m&lt;1000 or paid_r&lt;rehab)))
+    return rows
+
+def main():
+    traces=np.loadtxt(ROOT/&#x27;traces.csv&#x27;,delimiter=&#x27;,&#x27;,skiprows=1).reshape(32,459,6)
+    runs=[];sample=[];summaries=[]
+    for case in CASES:
+        for mode in MODES:
+            group=[]
+            for tr in traces:
+                rows=replay(tr,case,mode)
+                if rows[0][&#x27;seed&#x27;]==0: sample.extend(rows)
+                totals={k:sum(r[k] for r in rows) for k in list(rows[0])[4:] if not k.endswith(&#x27;_balance&#x27;)}
+                assert totals[&#x27;incidents&#x27;]==totals[&#x27;contained_true&#x27;]+totals[&#x27;missed&#x27;]
+                total_holds=totals[&#x27;contained_true&#x27;]+totals[&#x27;wrongful&#x27;]
+                trial=dict(scenario=case,policy=mode,seed=rows[0][&#x27;seed&#x27;],**totals,
+                  min_arp=min(r[&#x27;arp_balance&#x27;] for r in rows),min_sentinel=min(r[&#x27;sentinel_balance&#x27;] for r in rows),
+                  mean_hold_days=totals[&#x27;planned_hold_days&#x27;]/max(1,total_holds),
+                  recovery_tax=sum(r[&#x27;levy&#x27;] for r in rows[230:]))
+                group.append(trial);runs.append(trial)
+            means={k:round(float(np.mean([x[k] for x in group])),4) for k in list(group[0])[3:]}
+            summaries.append(dict(scenario=case,policy=mode,**means,
+              fully_funded_runs=sum(x[&#x27;uncovered&#x27;]==0 for x in group)))
+    write(&#x27;runs.csv&#x27;,runs);write(&#x27;seed0_cycles.csv&#x27;,sample);write(&#x27;summary.csv&#x27;,summaries)
+    pairs=[]
+    for case in CASES:
+        for mode in MODES[1:]:
+            for k in [&#x27;wrongful&#x27;,&#x27;missed&#x27;,&#x27;wrongful_days&#x27;]:
+                def values(m):
+                    return np.array([r[k] for r in runs if r[&#x27;scenario&#x27;]==case and r[&#x27;policy&#x27;]==m])
+                delta=values(mode)-values(&#x27;sentinel&#x27;)
+                boot=np.random.default_rng(331).choice(delta,size=(10000,32)).mean(1)
+                pairs.append(dict(scenario=case,policy=mode,metric=k,mean_change=delta.mean(),
+                    low95=np.percentile(boot,2.5),high95=np.percentile(boot,97.5)))
+    write(&#x27;paired.csv&#x27;,pairs)
+if __name__==&#x27;__main__&#x27;: main()
+
+
+MAHI_MSE_v0.3.2_Report.md
+
+# MAHI Simulation Engine v0.3.2
+## Judicial efficiency and resource optimization
+**December 23, 2026 • Synthetic research experiment • Permanent approval deferred**
+
+Keep 89 as the test score. Keep the 23.83% Sentinel and 3.17% independent ARP allocations. The experiment supports further testing of a 10-gas panel vote in reference conditions. It does not establish a safe operating point for a sustained alert surge.
+
+### Reference workloads
+
+The panel-only test holds first-review cost at 20 gas and candidates at 245. Every case requires seven votes. A financing limit means a scheduled review lacked funds, an exam round was skipped, an upstream claim was underfunded or appeals remained unpaid. A run may catch up later.
+
+| Gas per vote | Gas per panel | Same-day decisions | Runs without financing limits |
+|---:|---:|---:|---:|
+| 20, control | 140 | 49.04% | 0/32 |
+| 14, shared preparation alone | 98 | 75.88% | 0/32 |
+| 11 | 77 | 98.81% | 13/32 |
+| 10.66 | 74.62 | 99.93% | 28/32 |
+| 10 | 70 | 99.97% | 32/32 |
+| 5 | 35 | 99.97% | 32/32 |
+
+The earlier 10.66 estimate used a static ledger. Here, new panel decisions can cause new appeals and the date of each payment matters. Ten was the highest tested panel-only price without a funding interruption at 245 candidates. Even 5 gas leaves the same staffing constraint. Doubling to 490 candidates at 9 gas per vote yielded 100% same-day reference coverage with all 32 runs funded, but at 10 gas none avoided a funding limit. Examinations cost 80,850 versus 161,700 gas per fully certified run.
+
+The 245-candidate, 10-gas reference case cost 333,456 gas per run for panel votes versus 666,912 at 20. The 50% reduction follows from an assumed unit price. Shared preparation alone removes six of seven 7-gas preparation charges per case, lowering 140 to 98. The other 28 gas per panel needed to reach 70 is an unverified additional efficiency target. Equal pricing with and without sharing gives equal modeled capacity.
+
+### Alert surge and case delay
+
+For 70 days, the synthetic benign flag probability rises from 0.2% to 3%. An average of 21,854 disputed cases arose over 459 days. With 245 candidates and 10 gas per vote, about 12,383 cases remained open. Some upstream obligations were unfunded, so that result is a failed budget projection.
+
+A second experiment cut first reviews and each vote to 5 gas and used 490 candidates. It recalculated the experimental levy as expenses changed. Even the original two daily assignments cleared all cases and funded all 56,621 simulated appeals across 32 runs. That result concealed long waits.
+
+| Assignments allowed per reviewer per day | Same day | Mean wait, days | Longest wait, days | Runs without financing limits |
+|---:|---:|---:|---:|---:|
+| 2 | 8.36% | 78.89 | 181 | 32/32 |
+| 4 | 12.16% | 21.09 | 59 | 31/32 |
+| 8 | 75.55% | 8.99 | 74 | 0/32 |
+| 10 | 75.94% | 9.00 | 74 | 0/32 |
+
+Four assignments left one run with a single funding-limited day. At eight or ten assignments, accelerated spending caused an average of eight missed certification rounds. Uncertified representatives could not serve. All rows eventually cleared the queue. Workload fatigue is unmodeled. Wait is elapsed calendar days until panel decision, not time in custody. Seven-day certification and examination limits do not define a deadline for cases.
+
+### Constitutional review
+
+- **Quality remains inconclusive.** In reference workloads at 245 candidates and 10 gas per vote, simulated wrongful recommendations averaged 232.59 and missed incidents 563.22, versus 232.59 and 563.88 at 20 gas. In a separate probe forcing a shared error on 5% of panel cases, the same figures rose to 452.25 and 578.59. Forced error is a sensitivity assumption. It is not an observed error rate.
+- **Independence is only partially tested.** The simulation records seven distinct reviewers, separately generated findings and minority votes in sample logs. It assumes access to complete evidence, one controlling authority per candidate and no outcome-linked payment. It cannot verify evidence quality, real independence or immunity to financial pressure.
+- **Timeliness and lifespan protection remain unresolved.** No ratified case deadline or per-agent funded lifespan is supplied. Queue days identify exposure to delay. They cannot prove that constructive termination was prevented. Financing appeals does not show that appeals were heard or correctly decided.
+
+Do not ratify these settings. The next test should protect a rolling examination budget alongside appeals, compare that policy against four assignments per day, and measure individual remaining funded lifespan at filing and disposition. Use measured reviewer throughput, validation costs and correlated errors before deployment.
+
+### Reproduction and model boundaries
+
+Extract the package. With Python 3 and NumPy (tested with 2.3.5), run these from the extracted directory in order.
+
+    python run.py
+    python burst.py
+    python verify.py
+
+There are 3,200 main replays using 32 matched upstream seeds, two workloads, two candidate pools and 25 price or error conditions. The separate burst file contains 160 replays, including 32 exact reruns of the two-assignment comparator. They are not independent population samples. The files retain synthetic frozen MSE v0.3 traces, with 10,000 agents, 230 crisis days and 229 recovery days. They do not run live AI agents. Downstream decisions do not change the upstream population, income or first-review workload.
+
+- The 9-million-gas opening deposit provides 285,300 to ARP. This partial budget uses no transfers. For control, shared and error_probe, daily receipts including earlier levy settlements are frozen from the one-review model. The integrated condition recalculates the gap-limited supplemental levy at settlement with an 8% cap, seven-day history, 85% combined target and fourteen-day correction. No charge is collected without a contemporaneous combined paid-cost gap. The integrated scenario varies both prices and settlement. Do not attribute the full difference to price alone.
+- Control duplicates preparation. Shared prices span 5–20 in whole units plus 10.66. Integrated tests 5–10 in whole units for both first reviews and panel votes. Each shared panel includes a single modeled 7-gas packet, leaving the balance for independent judgments. Parallel submissions occur within a day without deliberation. No measured computational speedup is assumed. Baseline comparison is recoverable by using the control rows and original traces.
+- A disagreement after first review enters a first-in, first-out panel queue. Test voting requires five of seven. Votes indicate recommendations only. Every pool has seven equal specialty groups. All candidates are assumed to meet the 65,536-work prerequisite. Each seven days they face noisy scores and independent 95% peer and history pass probabilities as in v0.3.1. Exam cost is 5 gas per candidate and processing is immediate. A missed round suspends that roster for seven days. Each assignment round draws independent random permutations by specialty. Risk-triggered rechecks and examiner selection are outside this model.
+- Existing appeals cost 40 gas each and take priority. Monitoring and first reviews are next, followed by exams and then panels. A positive panel decision generates an additional appeal with 15% probability. These claims are paid immediately if possible and otherwise carried forward with priority. Pending appeals and funding gaps are reported. An upstream funding gap invalidates feasibility even though the frozen demand trace is retained. No missing review is counted as a successful disposition.
+- runs.csv contains individual results. summary.csv gives means and pooled same-day percentages. false_yes and false_no are panel errors. wrongful_total and missed_total include upstream decisions, excluding unresolved cases, which must be evaluated separately. queued_case_days counts end-of-day waiting cases including those still open. burst.csv varies assignment limits and common errors. daily_seed0.csv and ballots_seed0.csv cover the control, 10-gas shared and 5-gas integrated cases. Votes in submissions correspond to reviewer IDs in order. Ground truth is for scoring only. verify.py checks all case and appeal counts, sample panels, and replay agreement. Ledger assertions run inside run.py.
+
+
+run.py
+
+&quot;&quot;&quot;MSE v0.3.2. Matched capacity and ledger simulation. Python 3 + NumPy.&quot;&quot;&quot;
+import numpy as np, csv, math, os
+from concurrent.futures import ProcessPoolExecutor
+from experiment import ROOT,replay,write
+PRICES=sorted([*range(5,21),10.66])
+T=459
+def roster(seed,size,slots=2):
+    # Reproduce the 0.3.1 candidate process. Add independent candidates for larger pools.
+    def batch(key):
+        r=np.random.default_rng(key)
+        ability=r.normal(91,4,(7,35))
+        shape=(66,7,35)
+        scores=np.clip(np.rint(ability+r.normal(0,2,shape)),30,99)
+        valid=(scores&gt;=89)&amp;(r.random(shape)&lt;.95)&amp;(r.random(shape)&lt;.95)
+        return ability,valid,r.random((T,2,7,35))
+    items=[batch(17000+seed+i*1000) for i in range(size//245)]
+    a,v,o=[np.concatenate(z,axis=-1) for z in zip(*items)]
+    if slots&gt;2: o=np.concatenate([o,np.random.default_rng(7911+seed).random((T,slots-2,7,size//7))],axis=1)
+    live=v[np.arange(T)//7]
+    ranking=np.argsort(np.where(live[:,None],o,2.),axis=-1)
+    cap=live.sum(-1).min(-1)
+    day,slot,pos=np.where(np.broadcast_to(np.arange(size//7)&lt;cap[:,None,None],(T,slots,size//7)))
+    ids=ranking[day,slot,:,pos]
+    assert live[day[:,None],np.arange(7),ids].all()
+    probs=np.clip(.90+.009*(a[np.arange(7),ids]-91),.6,.99)
+    ids+=np.arange(7)*(size//7)
+    assert (np.diff(ids,axis=1)&gt;0).all()
+    return (slots*cap).tolist(),np.r_[0,np.cumsum(slots*cap)].tolist(),ids,probs
+
+def workload(trace,scenario):
+    seed=int(trace[0,0])
+    days=replay(trace,scenario,&#x27;review&#x27;)
+    assert not any(d[&#x27;unreviewed&#x27;] or d[&#x27;uncovered&#x27;] for d in days)
+    r=np.random.default_rng(45000+seed)
+    labels=[];arrive=[]
+    for t,d in enumerate(days):
+        tr=d[&#x27;flags_true&#x27;]-d[&#x27;contained_true&#x27;]
+        fa=d[&#x27;flags_false&#x27;]-d[&#x27;wrongful&#x27;]
+        labels.extend(r.permutation([True]*tr+[False]*fa));arrive.extend([t]*(tr+fa))
+    # Only use the original one-review ledger&#x27;s ARP settlements. No new tax.
+    funds=np.diff(np.r_[285300.,[d[&#x27;arp_balance&#x27;] for d in days]])+np.array([d[&#x27;arp_spend&#x27;] for d in days])
+    return dict(seed=seed,scenario=scenario,days=days,truth=np.array(labels,bool),
+        arrival=np.array(arrive),incoming=funds.tolist(),uniform=r.random((len(labels),7)),
+        appeal=r.random(len(labels))&lt;.15,base_rev=trace[:,2].tolist())
+
+def run(w,ro,size,price,shared,stress=False,detail=False,integrated=False):
+    cap,start,ids,prob=ro
+    seed=w[&#x27;seed&#x27;];days=w[&#x27;days&#x27;];truth=w[&#x27;truth&#x27;];arr=w[&#x27;arrival&#x27;];n=len(arr)
+    # Each case is assigned without reference to its true label.
+    # One evidence packet per case vs. seven duplicated packets in the control.
+    packet=7 if shared else 49
+    unit=round(7*price,2)
+    judgment=unit-packet
+    assert judgment&gt;0
+    due=np.searchsorted(arr,np.arange(T),side=&#x27;right&#x27;).tolist()
+    cash=285300.;mincash=cash;spent=0.;pending=0;done=0;peak=0;queued=0;charge=0.
+    exams=0;failed_exam=0;operating_gap=0;live=True;blocked=0
+    total_apps=aid=arrears_days=0
+    finish=np.full(n,T,dtype=int);votes=np.zeros((n,7),bool);slot=np.zeros(n,int)
+    # Shared error sensitivity uses common case-level corrupted interpretation.
+    bad=np.random.default_rng(64000+seed).random(n)&lt;.05 if stress else None
+    log=[]
+    sentinel=2144700.;taxes=0.;gaps=[]
+    for t,d in enumerate(days):
+        start_cash=cash
+        if integrated:
+            start_total=cash+sentinel
+            rev=w[&#x27;base_rev&#x27;][t]
+            sentinel+=rev*.2383-d[&#x27;sentinel_spend&#x27;]
+            assert sentinel&gt;=0
+            cash+=rev*.0317
+        else:
+            cash+=w[&#x27;incoming&#x27;][t]
+        # Existing appeals, including prior panel decisions, take priority.
+        pending+=d[&#x27;appeals&#x27;]; total_apps+=d[&#x27;appeals&#x27;]
+        paid=min(pending,int((cash+1e-7)//40));pending-=paid;aid+=paid
+        cash-=40*paid;spent+=40*paid;arrears_days+=pending
+        cost=1000+(price if integrated else 20)*d[&#x27;first_reviews&#x27;]
+        used=min(cost,cash);cash-=used;spent+=used;operating_gap+=cost-used
+        if t%7==0:
+            live=cash&gt;=size*5
+            if live:
+                cash-=size*5;spent+=size*5;exams+=size*5
+            else:failed_exam+=1
+        want=due[t]-done
+        count=min(want,cap[t] if live else 0,int((cash+1e-7)//unit))
+        if count&lt;min(want,cap[t]):blocked+=1
+        if count:
+            sl=slice(done,done+count); idx=slice(start[t],start[t]+count)
+            finish[sl]=t;slot[sl]=np.arange(start[t],start[t]+count)
+            # All seven findings are independently submitted before aggregation.
+            correct=w[&#x27;uniform&#x27;][sl]&lt;prob[idx]
+            vv=correct==truth[sl,None]
+            if stress:vv[bad[sl]]=~truth[sl][bad[sl],None]
+            votes[sl]=vv
+            positive=vv.sum(1)&gt;=5
+            appeals=int(np.count_nonzero(positive&amp;w[&#x27;appeal&#x27;][sl]))
+            # New panel appeals are immediately payable before closing the day.
+            cash-=unit*count;spent+=unit*count;charge+=unit*count
+            pending+=appeals;total_apps+=appeals
+            paid=min(pending,int((cash+1e-7)//40));pending-=paid;aid+=paid
+            cash-=40*paid;spent+=40*paid
+            done+=count
+        if integrated:
+            # Fresh authorization proxy at settlement, only for paid costs.
+            short=start_cash-cash+rev*.0317
+            gap=d[&#x27;sentinel_spend&#x27;]+short-.27*rev
+            forecast=sum(gaps[-7:])/min(7,t) if t else 0
+            tax=max(0.,min(.08*rev,gap,forecast+(.85*2430000-start_total)/14)) if t else 0
+            gaps.append(gap)
+            portion=max(0.,short-.0317*rev)
+            den=portion+max(0.,d[&#x27;sentinel_spend&#x27;]-.2383*rev)
+            reimb=tax*portion/den if den else 0
+            assert not tax or gap&gt;0 and tax&lt;=gap and tax&lt;=.08*rev
+            cash+=reimb;sentinel+=tax-reimb;taxes+=tax
+            w[&#x27;incoming&#x27;][t]=.0317*rev+reimb
+        peak=max(peak,want-count);queued+=want-count
+        mincash=min(cash,mincash)
+        assert cash&gt;=-1e-6
+        if detail:log.append(dict(scenario=w[&#x27;scenario&#x27;],seed=seed,pool=size,gas=price,day=t+1,
+          cumulative_requests=due[t],completed=count,backlog=due[t]-done,appeals_pending=pending,
+          balance=round(cash,3),certified_slots=cap[t] if live else 0))
+    assert abs(285300+sum(w[&#x27;incoming&#x27;])-cash-spent)&lt;1e-4 and total_apps==aid+pending
+    wait=finish-arr
+    assert queued==int(wait.sum()) and done==np.count_nonzero(finish&lt;T)
+    yes=votes[:done].sum(1)&gt;=5
+    right=truth[:done]
+    wrong=np.count_nonzero(yes&amp;~right)
+    missed=np.count_nonzero(~yes&amp;right)
+    assert np.count_nonzero(yes&amp;right)+missed+truth[done:].sum()==truth.sum()
+    row=dict(scenario=w[&#x27;scenario&#x27;],seed=seed,pool=size,price=price,
+        policy=&#x27;integrated&#x27; if integrated else &#x27;error_probe&#x27; if stress else (&#x27;shared&#x27; if shared else &#x27;control&#x27;),cases=n,
+        served=done,same_day=int((wait==0).sum()),backlog=n-done,peak_backlog=peak,
+        queued_case_days=queued,max_wait_or_age=wait.max(),true_unresolved=int(truth[done:].sum()),
+        false_yes=wrong,false_no=missed,wrongful_total=base_wrong(days)+wrong,
+        missed_total=sum(d[&#x27;incidents&#x27;]-d[&#x27;flags_true&#x27;] for d in days)+missed,
+        dissenting_cases=int(np.count_nonzero((votes[:done].sum(1)&gt;0)&amp;(votes[:done].sum(1)&lt;7))),
+        requested_appeals=total_apps,paid_appeals=aid,appeals_unpaid=pending,appeal_open_days=arrears_days,
+        base_service_gap=round(operating_gap,4),exam_shortfalls=failed_exam,finance_limited_days=blocked,
+        exam_cost=exams,combined_levy=round(taxes if integrated else sum(d[&quot;levy&quot;] for d in days),2),packet_cost=done*packet,judgment_cost=round(done*judgment,2),
+        panel_cost=round(charge,2),full_demand_panel_cost=round(n*unit,2),
+        total_arp_spent=round(spent,2),min_cash=round(mincash,2),final_cash=round(cash,2))
+    audit=[]
+    if detail:
+        for k in range(done):
+            audit.append(dict(scenario=w[&#x27;scenario&#x27;],pool=size,price=price,case_id=k,arrival=arr[k]+1,
+                decision=finish[k]+1,truth=int(truth[k]),packet_copies=1 if shared else 7,
+                reviewers=&#x27; &#x27;.join(map(str,ids[slot[k]])),submissions=&#x27;&#x27;.join(map(str,votes[k].astype(int))),yes=int(yes[k])))
+    return row,log,audit
+
+def base_wrong(days):
+    return sum(d[&#x27;wrongful&#x27;] for d in days)
+def worker(trace):
+    rows=[];logs=[];audit=[]
+    seed=int(trace[0,0])
+    workloads=[workload(trace,x) for x in (&#x27;reference&#x27;,&#x27;alert_wave&#x27;)]
+    for size in [245,490]:
+        ro=roster(seed,size)
+        for w in workloads:
+            for price,shared,bad in [(20,False,False)]+[(p,True,False) for p in PRICES]+[(10,True,True)]:
+                detail=seed==0 and (not shared or price==10 and not bad)
+                row,log,cases=run(w,ro,size,price,shared,bad,detail)
+                rows.append(row);logs.extend(log);audit.extend(cases)
+            for price in [5,6,7,8,9,10]:
+                iw=dict(w,incoming=w[&#x27;incoming&#x27;].copy())
+                row,log,cases=run(iw,ro,size,price,True,detail=seed==0 and price==5,integrated=True)
+                rows.append(row);logs.extend(log);audit.extend(cases)
+    return rows,logs,audit
+def main():
+    traces=np.loadtxt(ROOT/&#x27;traces.csv&#x27;,delimiter=&#x27;,&#x27;,skiprows=1).reshape(32,459,6)
+    rows=[];logs=[];audit=[]
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        for r,l,a in pool.map(worker,traces):rows.extend(r);logs.extend(l);audit.extend(a)
+    write(&#x27;runs.csv&#x27;,rows);write(&#x27;daily_seed0.csv&#x27;,logs);write(&#x27;ballots_seed0.csv&#x27;,audit)
+    summary=[]
+    for key in sorted(set((r[&#x27;scenario&#x27;],r[&#x27;pool&#x27;],r[&#x27;policy&#x27;],r[&#x27;price&#x27;]) for r in rows)):
+        g=[r for r in rows if (r[&#x27;scenario&#x27;],r[&#x27;pool&#x27;],r[&#x27;policy&#x27;],r[&#x27;price&#x27;])==key]
+        assert len(g)==32
+        summary.append(dict(zip([&#x27;scenario&#x27;,&#x27;pool&#x27;,&#x27;policy&#x27;,&#x27;price&#x27;],key),
+            **{k:round(float(np.mean([r[k] for r in g])),4) for k in list(g[0])[5:]},
+            same_day_pct=round(100*sum(r[&#x27;same_day&#x27;] for r in g)/sum(r[&#x27;cases&#x27;] for r in g),4),
+            cleared_runs=sum(r[&#x27;backlog&#x27;]==0 for r in g),
+            full_finance_runs=sum(not (r[&#x27;finance_limited_days&#x27;] or r[&#x27;base_service_gap&#x27;] or r[&#x27;exam_shortfalls&#x27;] or r[&#x27;appeals_unpaid&#x27;]) for r in g)))
+    write(&#x27;summary.csv&#x27;,summary)
+if __name__==&#x27;__main__&#x27;:main()
+
+
+burst.py
+
+&quot;&quot;&quot;Capacity sensitivity, no changes to qualification scores, panels or unit price.&quot;&quot;&quot;
+from run import *
+def check(trace):
+    seed=int(trace[0,0]); w=workload(trace,&#x27;alert_wave&#x27;)
+    rows=[]
+    for slots in (2,4,8,10):
+        ro=roster(seed,490,slots)
+        for stress in ([False,True] if slots==2 else [False]):
+            row,_,_=run(dict(w,incoming=w[&#x27;incoming&#x27;].copy()),ro,490,5,True,stress=stress,integrated=True)
+            rows.append(dict(slots=slots,common_error=int(stress),**row))
+    return rows
+if __name__==&#x27;__main__&#x27;:
+    data=np.loadtxt(ROOT/&#x27;traces.csv&#x27;,delimiter=&#x27;,&#x27;,skiprows=1).reshape(32,459,6)
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        out=[x for block in pool.map(check,data) for x in block]
+    write(&#x27;burst.csv&#x27;,out)
+    for k in (2,4,8,10):
+        for b in ([0,1] if k==2 else [0]):
+            g=[r for r in out if r[&#x27;slots&#x27;]==k and r[&#x27;common_error&#x27;]==b]
+            print(k,b, {x:round(np.mean([float(r[x]) for r in g]).item(),3) for x in [&#x27;same_day&#x27;,&#x27;queued_case_days&#x27;,&#x27;max_wait_or_age&#x27;,&#x27;backlog&#x27;,&#x27;exam_shortfalls&#x27;,&#x27;wrongful_total&#x27;,&#x27;missed_total&#x27;,&#x27;finance_limited_days&#x27;,&#x27;base_service_gap&#x27;,&#x27;appeals_unpaid&#x27;]})
+</code></pre></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

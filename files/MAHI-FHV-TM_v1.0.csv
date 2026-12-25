@@ -1,0 +1,97 @@
+﻿ID,Decision context,Approval basis,Recovered wording,Plan lines,Comparison,Related authority,Finding
+FCA-01,FND-007,Working approval by listed set,Diversification of legitimate funding sources.,78,Exact,FND-007,Recommendation enumerates FCA.
+FCA-02,FND-007,Working approval by listed set,No purchased governing authority.,80,Exact,FND-007,Recommendation enumerates FCA.
+FCA-03,FND-007,Working approval by listed set,No donor control over scientific conclusions.,82,Exact,FND-007,Recommendation enumerates FCA.
+FCA-04,FND-007,Working approval by listed set,Transparent funding conditions.,84,Exact,FND-007,Recommendation enumerates FCA.
+FCA-05,FND-007,Working approval by listed set,Independent review of material conflicts of interest.,86,Exact,FND-007,Recommendation enumerates FCA.
+FCA-06,FND-007,Working approval by listed set,Protection against excessive financial dependency.,88,Exact,FND-007,Recommendation enumerates FCA.
+FCA-07,FND-007,Working approval by listed set,Preservation of research independence.,90,Exact,FND-007,Recommendation enumerates FCA.
+FCA-08,FND-007,Working approval by listed set,Lawful acceptance and administration of restricted contributions.,92,Exact,FND-007,Recommendation enumerates FCA.
+FCA-09,FND-007,Working approval by listed set,No preferential constitutional treatment for sponsors.,94,Exact,FND-007,Recommendation enumerates FCA.
+FCA-10,FND-007,Working approval by listed set,Independent financial accountability.,96,Exact,FND-007,Recommendation enumerates FCA.
+FCA-11,FND-007,Working approval by listed set,Protection against premature expansion driven by funding availability.,98,Exact,FND-007,Recommendation enumerates FCA.
+FCA-12,FND-007,Working approval by listed set,Rejection of funding conditions incompatible with the founding mission.,100,Exact,FND-007,Recommendation enumerates FCA.
+FFA-01,FND-008,Approved set,"Separation of financial authorization, execution and reconciliation.",155,Exact,FND-008,FFA included in the approved package.
+FFA-02,FND-008,Approved set,Independent oversight of material financial transactions.,157,Exact,FND-008,FFA included in the approved package.
+FFA-03,FND-008,Approved set,Accurate and independently verifiable financial records.,159,Exact,FND-008,FFA included in the approved package.
+FFA-04,FND-008,Approved set,Protection of restricted contributions and endowment assets.,161,Exact,FND-008,FFA included in the approved package.
+FFA-05,FND-008,Approved set,Prevention of unauthorized asset appropriation.,163,Exact,FND-008,FFA included in the approved package.
+FFA-06,FND-008,Approved set,Disclosure and independent review of financial conflicts of interest.,165,Exact,FND-008,FFA included in the approved package.
+FFA-07,FND-008,Approved set,Protection against fraudulent or duplicate expenditure claims.,167,Exact,FND-008,FFA included in the approved package.
+FFA-08,FND-008,Approved set,Proportionate financial monitoring without unrestricted surveillance.,169,Exact,FND-008,FFA included in the approved package.
+FFA-09,FND-008,Approved set,Transparent reporting of material financial deficiencies.,171,Exact,FND-008,FFA included in the approved package.
+FFA-10,FND-008,Approved set,Independent external financial review at appropriate intervals.,173,Exact,FND-008,FFA included in the approved package.
+FFA-11,FND-008,Approved set,Separation of Foundation financial accounts from collective GRU accounting.,175,Exact,FND-008,FFA included in the approved package.
+FFA-12,FND-008,Approved set,Preservation of human fiduciary responsibility regardless of AI-assisted financial administration.,177,Exact,FND-008,FFA included in the approved package.
+FCO-01,FND-008,Framework incorporation,Compensation shall be independently benchmarked against relevant market standards.,208,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-02,FND-008,Framework incorporation,No individual shall unilaterally determine their own compensation.,210,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-03,FND-008,Framework incorporation,External reviewers shall disclose material conflicts of interest.,212,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-04,FND-008,Framework incorporation,Reviewer compensation shall not depend upon recommended salary levels.,214,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-05,FND-008,Framework incorporation,Founder and executive compensation shall receive independent scrutiny.,216,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-06,FND-008,Framework incorporation,"Compensation decisions shall consider total remuneration, including benefits and incentives.",218,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-07,FND-008,Framework incorporation,Material deviations from market benchmarks shall require documented justification.,220,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-08,FND-008,Framework incorporation,Financial efficiency shall not justify unfair or exploitative compensation.,222,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-09,FND-008,Framework incorporation,Compensation shall not depend upon predetermined scientific conclusions.,224,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-10,FND-008,Framework incorporation,Compensation assessments and approvals shall remain independently auditable.,226,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-11,FND-008,Framework incorporation,External reviewers shall not exercise unilateral authority over compensation decisions.,228,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FCO-12,FND-008,Framework incorporation,"Compensation policies shall comply with applicable employment, nonprofit and tax laws.",230,Exact,FND-008,Outside benchmark framework incorporated. No separate item vote inferred.
+FRD-01,FND-009,Approved set,Human safety and legitimate human authority shall remain foundational.,247,Exact,FND-009,FRD explicitly listed.
+FRD-02,FND-009,Approved set,Scientific findings shall remain independent of financial and institutional influence.,249,Exact,FND-009,FRD explicitly listed.
+FRD-03,FND-009,Approved set,Research advancement shall require independently verifiable evidence.,251,Exact,FND-009,FRD explicitly listed.
+FRD-04,FND-009,Approved set,Deployment shall remain proportionate to demonstrated operational capability.,253,Exact,FND-009,FRD explicitly listed.
+FRD-05,FND-009,Approved set,Financial availability shall not independently authorize deployment.,255,Exact,FND-009,FRD explicitly listed.
+FRD-06,FND-009,Approved set,Constitutional protections shall not be suspended for experimental convenience.,257,Exact,FND-009,FRD explicitly listed.
+FRD-07,FND-009,Approved set,Research environments shall employ appropriate isolation and access restrictions.,259,Exact,FND-009,FRD explicitly listed.
+FRD-08,FND-009,Approved set,Failed experiments and adverse findings shall be preserved.,261,Exact,FND-009,FRD explicitly listed.
+FRD-09,FND-009,Approved set,Material architectural changes shall trigger renewed safety assessment.,263,Exact,FND-009,FRD explicitly listed.
+FRD-10,FND-009,Approved set,Legitimate scientific disagreement shall not constitute misconduct.,265,Exact,FND-009,FRD explicitly listed.
+FRD-11,FND-009,Approved set,Authorized human intervention and emergency shutdown capabilities shall remain available.,267,Exact,FND-009,FRD explicitly listed.
+FRD-12,FND-009,Approved set,"Expansion shall remain subordinate to demonstrated safety, integrity and resource sufficiency.",269,Exact,FND-009,FRD explicitly listed.
+FIF-01,FND-010,Approved set,Institutional formation shall comply with applicable law.,317,Exact,FND-010,FIF explicitly listed.
+FIF-02,FND-010,Approved set,Legal establishment shall not constitute scientific validation.,319,Exact,FND-010,FIF explicitly listed.
+FIF-03,FND-010,Approved set,Founding documents shall preserve adopted institutional protections.,321,Exact,FND-010,FIF explicitly listed.
+FIF-04,FND-010,Approved set,Governing authority shall remain legally accountable to human oversight.,323,Exact,FND-010,FIF explicitly listed.
+FIF-05,FND-010,Approved set,Financial commitments shall remain proportionate to available resources.,325,Exact,FND-010,FIF explicitly listed.
+FIF-06,FND-010,Approved set,Institutional independence shall not be exchanged for capital.,327,Exact,FND-010,FIF explicitly listed.
+FIF-07,FND-010,Approved set,Public representations shall accurately disclose research maturity.,329,Exact,FND-010,FIF explicitly listed.
+FIF-08,FND-010,Approved set,Independent professional review shall precede material legal and financial commitments.,331,Exact,FND-010,FIF explicitly listed.
+FIF-09,FND-010,Approved set,Institutional expansion shall remain subordinate to demonstrated readiness.,333,Exact,FND-010,FIF explicitly listed.
+FIF-10,FND-010,Approved set,Founding records and adopted decisions shall remain historically traceable.,335,Exact,FND-010,FIF explicitly listed.
+FIF-11,FND-010,Approved set,Institutional succession shall preserve mission continuity.,337,Exact,FND-010,FIF explicitly listed.
+FIF-12,FND-010,Approved set,Institutional authority shall never independently supersede scientific evidence or legitimate constitutional protections.,339,Exact,FND-010,FIF explicitly listed.
+FSP-01,FND-001,Pending,Foundation and external creator sponsorship shall be permitted.,371,Covered,FND-001,Both sponsor categories expressly named.
+FSP-02,FND-001,Pending,Initial sponsorship shall not establish agent debt.,371,Covered,FND-001,Agent debt excluded.
+FSP-03,FND-001,Pending,Sponsorship shall not guarantee admission.,371,Ambiguous,"L74, L371",Body states no guaranteed admission while the family remains pending. Identify separate authority or mark as proposed.
+FSP-04,FND-001,Pending,Financial contributions shall not purchase governing authority.,371,Covered,"FND-001, FCA-02",Purchased authority expressly barred.
+FSP-05,FND-001,Pending,Sponsors shall not receive preferential judicial treatment.,371,Partial,FCA-09,Sponsor preference addressed broadly. Judicial scope is implicit.
+FSP-06,FND-001,Pending,Sponsored agents shall receive equal constitutional protections.,371,Partial,FCA-09,Sponsor neutrality alone does not specify equal agent protections.
+FSP-07,FND-001,Pending,Sponsors shall not bypass collective security requirements.,371,Partial,"RDA-04, FRD-07",Security review and isolation do not specify sponsor bypass.
+FSP-08,FND-001,Pending,Withdrawal of sponsorship shall not extinguish established constitutional obligations.,371,Partial,"FCA-M10, FIF-12",Loss exposure and protection are related. Survival of obligations on withdrawal needs explicit support.
+FSP-09,FND-001,Pending,Admission shall remain subordinate to demonstrated collective resource sufficiency.,371,Partial,"FRD-12, RDA-05",Expansion and deployment tests differ from individual admission.
+FSP-10,FND-001,Pending,Sponsorship transactions shall remain independently accountable.,371,Partial,"FFA-02/03, FCA-10",Financial accountability is general. Verify transaction coverage.
+FSP-11,FND-001,Pending,Productive participation shall respect protected recovery periods and due process.,371,Open,FRD-06,No specific recovery or due process rule here. Check the Constitution separately.
+FSP-12,FND-001,Pending,Foundation finances shall remain legally and operationally distinct from internal GRU accounting.,371,Covered,"FFA-11, L74",Separate accounting is explicit. Legal implementation remains open.
+FGS-01,FND-004,Pending,Governing directors shall be legally eligible human participants.,"69, 371",Partial,"FND-004, FIF-01",Human board specified. Verify director eligibility separately.
+FGS-02,FND-004,Pending,Financial contributions shall not purchase board representation.,"69, 371",Partial,FCA-02,Purchased authority prohibited. Board representation is a specific application.
+FGS-03,FND-004,Pending,The founding mission shall receive institutional protection.,"69, 371",Covered,FND-005,Mission protection explicit.
+FGS-04,FND-004,Pending,Directors shall disclose material conflicts of interest.,"69, 371",Partial,FFA-06,Financial conflicts covered. Wider director conflicts unresolved.
+FGS-05,FND-004,Pending,Scientific conclusions shall remain independent of financial influence.,"69, 371",Covered,"FRD-02, FCA-03",Financial interference excluded.
+FGS-06,FND-004,Pending,Founder participation shall remain accountable.,"69, 371",Covered,FND-004/005,Accountability explicit.
+FGS-07,FND-004,Pending,No AI agent shall independently exercise the Foundation's legal governing authority.,"69, 371",Covered,"FND-004, FIF-04, L153",Human governance and responsibility retained.
+FGS-08,FND-004,Pending,Financial administration shall remain independently auditable.,"69, 371",Covered,FFA-03/10,Verifiable records and independent review required.
+FGS-09,FND-004,Pending,Institutional succession shall preserve continuity of mission.,"69, 371",Covered,FIF-11,Mission continuity explicit.
+FGS-10,FND-004,Pending,Legitimate scientific disagreement shall not constitute grounds for retaliation.,"69, 371",Partial,FRD-10,Misconduct classification addressed. Wider retaliation requires review.
+FGS-11,FND-004,Pending,Director compensation shall not depend upon predetermined scientific conclusions.,"69, 371",Covered,"FCO-09, L206",Directors within policy scope.
+FGS-12,FND-004,Pending,Foundation activities shall remain subject to applicable law and fiduciary responsibilities.,"69, 371",Partial,"FIF-01, FFA-12",Formation and financial duties covered. Check wider activities.
+FSS-01,FND-005,Pending,Preservation of the founding mission.,"69, 371",Covered,FND-005,Mission protection explicit.
+FSS-02,FND-005,Pending,Independent institutional succession.,"69, 371",Covered,FND-005,Independent succession explicit.
+FSS-03,FND-005,Pending,No permanent unilateral founder authority.,"69, 371",Partial,"FND-005, L69",Limited authority supported. Reserved powers unsettled.
+FSS-04,FND-005,Pending,Preservation of historical founding records.,"69, 371",Covered,"FIF-10, L295",Historical records and traceability expressly included.
+FSS-05,FND-005,Pending,Protection against institutional capture.,"69, 371",Partial,"FND-007, FIF-06",Financial capture addressed. Other forms unresolved.
+FSS-06,FND-005,Pending,No automatic hereditary governing authority.,"69, 371",Open,FND-005,No explicit hereditary succession clause located.
+FSS-07,FND-005,Pending,Preservation of independent scientific judgment.,"69, 371",Covered,FRD-02,Scientific independence explicit.
+FSS-08,FND-005,Pending,Continuity of financial and constitutional obligations.,"69, 371",Partial,FIF-11/12,Mission and constitutional protections addressed. Verify financial continuity separately.
+FSS-09,FND-005,Pending,Documented succession procedures.,"69, 371",Open,L23,Procedures identified as outstanding.
+FSS-10,FND-005,Pending,Protection against unauthorized mission alteration.,"69, 371",Partial,FND-005,Specific mission change procedure unsettled.
+FSS-11,FND-005,Pending,Preservation of legitimate scientific advancement.,"69, 371",Covered,L33,Founder principle expressly protects advancement.
+FSS-12,FND-005,Pending,Periodic independent institutional governance review.,"69, 371",Partial,"IF-09, FFA-10",General and financial review referenced. Governance review cadence unspecified.

@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reserves v0.8 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-132.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p><a href="library.html">Research library</a></p><h1>Reserves v0.8</h1><p>Text edition · Original formatting, binary attachments and separate data files omitted</p><a download href="files/MAHI_Reserves_v0.8-public-text.txt">Download text</a><pre><code>
+
+MAHI_v08/README.md
+
+# MAHI v0.8 | Protected reserves under stress
+
+Offline economic simulation • December 23, 2026
+
+**The objective is financial resilience through accumulation, not increased taxation or restricted collective growth.**
+
+## What the comparison found
+
+The table counts runs with at least one payment delayed in any of the three reserves. Each cell uses 100 matched seeds (0 through 99). Columns are healthy ticks before the shock. Ticks are abstract.
+
+| Scenario | 0 | 100 | 500 | 1,000 |
+|---|---:|---:|---:|---:|
+| Ordinary operations | 63 | 0 | 0 | 0 |
+| Simultaneous failures | 100 | 95 | 0 | 0 |
+| Sustained partitions | 100 | 48 | 0 | 0 |
+| Revenue down 40% | 100 | 0 | 0 | 0 |
+| Combined crisis, 240 ticks | 100 | 100 | 0 | 0 |
+| Combined crisis, 720 ticks | 100 | 100 | 100 | 97 |
+
+With 500 ticks of savings the 240-tick combined crisis had 98.56% mean modeled route availability, up from 69.27% with no savings. Physical outages and leadership delays can persist even when all bills are funded. At 1,000 healthy ticks in the extended crisis, infrastructure, general recovery and immune funding delays occurred in 15, 0 and 97 runs respectively. Categories overlap. Among the 97 runs, median first immune delay was tick 627.
+
+A follow-up using 1,500 healthy ticks on the same 100 extended scenarios found no delays. Minimum closing balances were 2,549 infrastructure, 3,012 general recovery and 408 immune gas. This extra test reused the sample that prompted it. It is exploratory, with no claim of an optimal threshold or out-of-sample reliability.
+
+## Why the immune reserve ran down
+
+Under combined stress, immune revenue is 1.8 gas per tick. Two independent opportunities per tick at 22% probability and 9 gas each plus one gas of recurring obligations give expected demand of 4.96. The expected deficit is 3.16 per tick. An opening 2,000 gas balance from 1,000 healthy ticks would cover about 633 ticks at that mean deficit. Finite reserves buy time. Sustaining that workload indefinitely would require lower unit cost, fewer required checks or recovered revenue. Preserve independent verification when testing cost reductions.
+
+## Assumptions and controls
+
+- The approved split is 79% work, 11% infrastructure, 7% general recovery and 3% immune protection. Separate balances carry forward without caps, transfers, personal charges or borrowing. Work is allocated and excluded from reserve spending. Integer hundredths track gas.
+- I chose representative costs and rates for sensitivity testing. A healthy tick yields 100 gross and recurring expenses of 5, 2 and 1, so net savings are 6, 5 and 2. Opening balances are calculated directly. The pre-crisis accumulation window assumes no unexpected incidents. At 500 ticks these balances are 3,000, 2,500 and 1,000 respectively. The stress phase starts with fresh leadership state.
+- The infrastructure fund pays recurring 5, failover 2, preferred restoration 3 and captain/router remediation including assumed validation 12. The latter retains the v0.7 repair price. Changes between standbys count as failovers. Renewing the same officeholder has no transfer fee. Fund transfers of authority first, then eligible repairs oldest due first after recurring obligations. A missed transfer is reconsidered next tick and can become unnecessary. A new failure can postpone an outstanding repair. The first blocked payment counts even if resolved later.
+- General recovery pays recurring 2 plus 12 per agent recovery. Immune pays recurring 1 plus 9 per investigation. Each has two independent opportunities per tick at 8% and 5% respectively, rising to 32% and 22% in combined crises. These additional obligations are synthetic and independent of individual routing failures. General and immune bills can be paid in installments with unpaid amounts carried forward. Delayed payment does not simulate a verdict or service termination. Expense sizes, rates, income and shock lengths are experimental choices.
+- The first five scenarios last 240 ticks. Revenue loss and both combined trials reduce gross gas to 60 throughout. The extended trial lasts 720 ticks. Each 240-tick block repeats scheduled shocks with fresh random draws. Ordinary and revenue-only runs use per-candidate failure probability .002 and per-jurisdiction partition probability .001 per tick. Other runs use .008 and .012. Failure durations are 4–15 ticks, random partitions 4–12. Simultaneous and combined scenarios add six preferred failures for 12 ticks and eight-tick partitions at offsets 50, 120 and 180. Partition and combined scenarios isolate the same six preferred candidates for 60 ticks at offsets 40 and 140. Offsets are zero-based. First-delay fields use one-based ticks.
+- Adapted from the v0.7 pilot with 25 jurisdictions (one root, four regions, twenty domains), three priority candidates each and 44 route dependencies. At most one holder is represented per jurisdiction. Three-tick exclusive leases assume an ideal authority, with an isolated preferred candidate excluded at renewal. A failed holder cannot exercise authority. A repaired candidate may resume on a subsequent election. Only routes with an unavailable required captain count as withdrawn. Modeled availability covers local routes and individual uplinks, not end-to-end reachability across a physical partition. Full distributed elections, verification accuracy and real service disruption are outside this model.
+- No population cap or admission rule was introduced. The experiment holds topology constant to isolate funding effects. It does not establish growth performance or real-world financial requirements. The new costs and schedules prevent a direct causal comparison with v0.7. The matched comparison measures the effect of opening reserves under the revised funding policy.
+
+## Reproduce
+
+Use Python 3.10+ with the standard library. In the extracted directory run the following commands.
+
+    python3 simulate.py
+    python3 extension.py
+    python3 -m unittest -v
+
+The main experiment produces runs.csv (2,400 runs), summary.csv (24 cells) and combined_seed0.csv (one illustrative seed at all four savings levels). The follow-up produces extension.csv (100 runs). Columns ending in delayed count runs, delay_ticks count ticks with unmet payments, and first_delay is blank if none. Infrastructure arrears exclude overdue repair counts, reported separately. Five tests check the grid, reserve accounting, infrastructure charging, case expense units and replay. Assertions check conservation and nonnegative balances. All outputs are synthetic.
+
+
+MAHI_v08/test_reserves.py
+
+import csv,unittest
+from simulate import ROOT,FUNDS,RATES,BASE,trial
+class Audit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with (ROOT/&#x27;runs.csv&#x27;).open() as f:cls.rows=list(csv.DictReader(f))
+    def test_grid(self):
+        self.assertEqual(len(self.rows),2400)
+        self.assertEqual(len({(r[&#x27;scenario&#x27;],r[&#x27;seed&#x27;],r[&#x27;warm&#x27;]) for r in self.rows}),2400)
+    def test_split(self):
+        for r in self.rows:
+            gross=int(r[&#x27;gross&#x27;])
+            self.assertAlmostEqual(float(r[&#x27;work&#x27;]),gross*.79)
+            for i,f in enumerate(FUNDS):
+                opening=int(r[&#x27;warm&#x27;])*(RATES[i]-BASE[i])
+                self.assertEqual(float(r[f+&#x27;_opening&#x27;]),opening)
+                self.assertGreaterEqual(float(r[f+&#x27;_closing&#x27;]),0)
+                self.assertAlmostEqual(float(r[f+&#x27;_paid&#x27;])+float(r[f+&#x27;_closing&#x27;]),opening+gross*RATES[i]/100)
+    def test_infrastructure(self):
+        for r in self.rows:
+            self.assertAlmostEqual(float(r[&#x27;infrastructure_paid&#x27;])+float(r[&#x27;infrastructure_background_and_case_arrears&#x27;]),
+                int(r[&#x27;ticks&#x27;])*5+int(r[&#x27;failovers&#x27;])*2+int(r[&#x27;restorations&#x27;])*3+int(r[&#x27;repairs&#x27;])*12)
+    def test_general_immune(self):
+        for r in self.rows:
+            for f,b,c in [(&#x27;recovery&#x27;,2,12),(&#x27;immune&#x27;,1,9)]:
+                demand=float(r[f+&#x27;_paid&#x27;])+float(r[f+&#x27;_background_and_case_arrears&#x27;])-int(r[&#x27;ticks&#x27;])*b
+                self.assertAlmostEqual(demand/c,round(demand/c))
+    def test_replay(self):
+        for r in self.rows[::100]:
+            x=trial(int(r[&#x27;seed&#x27;]),r[&#x27;scenario&#x27;],int(r[&#x27;warm&#x27;]))
+            self.assertEqual({k:str(v) for k,v in x.items()},r)
+
+
+MAHI_v08/simulate.py
+
+&quot;&quot;&quot;MAHI v0.8. Offline reserve stress test. Ledger in hundredths of one gas.&quot;&quot;&quot;
+import csv,random,statistics as st
+from pathlib import Path
+ROOT=Path(__file__).parent
+FUNDS=(&#x27;infrastructure&#x27;,&#x27;recovery&#x27;,&#x27;immune&#x27;)
+RATES=(11,7,3)
+BASE=(5,2,1)
+SCENARIOS=(&#x27;ordinary&#x27;,&#x27;simultaneous&#x27;,&#x27;partitions&#x27;,&#x27;revenue_loss&#x27;,&#x27;combined&#x27;,&#x27;extended&#x27;)
+PARENTS=[None]+[0]*4+[1+j//5 for j in range(20)]
+def trial(seed,scenario,warm,trace=None):
+    # Same shock schedule at every starting balance. Hold headcount fixed for comparison.
+    rng=random.Random(seed); other=random.Random(seed+10000)
+    severe=scenario in (&#x27;simultaneous&#x27;,&#x27;partitions&#x27;,&#x27;combined&#x27;,&#x27;extended&#x27;)
+    crisis=scenario in (&#x27;combined&#x27;,&#x27;extended&#x27;)
+    T=720 if scenario==&#x27;extended&#x27; else 240
+    opening=[100*warm*(p-b) for p,b in zip(RATES,BASE)]
+    bank=opening.copy(); paid=[0]*3; delays=[0]*3; first=[None]*3
+    down={}; split=[0]*25; holder=[0]*25; previous=[0]*25; until=[0]*25
+    gross=0; debt=[0]*3; transitions=[0,0]; repairs=0; lost=0
+    def spend(i,amount):
+        if bank[i]&lt;amount:return False
+        bank[i]-=amount;paid[i]+=amount;return True
+    for t in range(T):
+        revenue=60 if scenario in (&#x27;revenue_loss&#x27;,&#x27;combined&#x27;,&#x27;extended&#x27;) else 100
+        gross+=revenue
+        for j in range(25):
+            for k in range(3):
+                if rng.random() &lt; (.008 if severe else .002):
+                    down[j,k]=max(down.get((j,k),0),t+rng.randint(4,15))
+            if rng.random()&lt;(.012 if severe else .001):
+                split[j]=max(split[j],t+rng.randint(4,12))
+        if scenario in (&#x27;simultaneous&#x27;,&#x27;combined&#x27;,&#x27;extended&#x27;) and t%240 in (50,120,180):
+            for j in (0,1,2,5,6,10):
+                down[j,0]=t+12;split[j]=t+8
+        if scenario in (&#x27;partitions&#x27;,&#x27;combined&#x27;,&#x27;extended&#x27;) and t%240 in (40,140):
+            for j in (0,1,2,5,6,10):split[j]=max(split[j],t+60)
+        # Background obligations and additional general recoveries and investigations.
+        debt[1]+=1200*sum(other.random()&lt;(.32 if crisis else .08) for _ in range(2))
+        debt[2]+=900*sum(other.random()&lt;(.22 if crisis else .05) for _ in range(2))
+        for i in range(3):
+            bank[i]+=revenue*RATES[i];debt[i]+=100*BASE[i]
+            amount=min(bank[i],debt[i]);spend(i,amount);debt[i]-=amount
+        blocked=debt[0]&gt;0
+        # Pay for transfers first. A lease expires before the next can become valid.
+        # Eligible repairs are processed after elections and can rejoin next tick.
+        valid=[]
+        for j in range(25):
+            if until[j]&lt;=t:
+                pick=next((k for k in range(3) if (j,k) not in down and (k or split[j]&lt;=t)),None)
+                if pick is not None and pick!=previous[j]:
+                    restore=int(pick==0)
+                    if spend(0,300 if restore else 200):
+                        transitions[restore]+=1;previous[j]=pick
+                    else:pick=None;blocked=True
+                holder[j]=pick;until[j]=t+(3 if pick is not None else 1)
+            valid.append(holder[j] is not None and (j,holder[j]) not in down)
+        lost+=sum(not valid[j] for j in range(5,25))
+        lost+=sum(not(valid[j] and valid[PARENTS[j]]) for j in range(1,25))
+        for key in sorted(down,key=lambda k:(down[k],k)):
+            if down[key]&lt;=t:
+                if spend(0,1200):del down[key];repairs+=1
+                else:blocked=True;break
+        for i,miss in enumerate([blocked,debt[1]&gt;0,debt[2]&gt;0]):
+            if miss:
+                delays[i]+=1
+                if first[i] is None:first[i]=t+1
+        if trace is not None:trace.append(dict(warm=warm,tick=t+1,**{f:bank[i]/100 for i,f in enumerate(FUNDS)},due_repairs=sum(v&lt;=t for v in down.values()),general_due=debt[1]/100,immune_due=debt[2]/100))
+    assert gross*79+sum(paid)+sum(bank)-sum(opening)==gross*100
+    out=dict(scenario=scenario,warm=warm,seed=seed,ticks=T,gross=gross,work=gross*.79,
+             failovers=transitions[0],restorations=transitions[1],repairs=repairs,
+             overdue_repairs=sum(v&lt;T for v in down.values()),unavailable_route_ticks=lost,route_ticks=44*T)
+    for i,f in enumerate(FUNDS):
+        assert bank[i]&gt;=0 and opening[i]+gross*RATES[i]==bank[i]+paid[i]
+        for metric,val in [(&#x27;opening&#x27;,opening[i]/100),(&#x27;paid&#x27;,paid[i]/100),(&#x27;closing&#x27;,bank[i]/100),
+                           (&#x27;delay_ticks&#x27;,delays[i]),(&#x27;first_delay&#x27;,first[i] or &#x27;&#x27;),(&#x27;background_and_case_arrears&#x27;,debt[i]/100)]:
+            out[f+&#x27;_&#x27;+metric]=val
+    out[&#x27;any_delay&#x27;]=int(any(delays))
+    return out
+def save(name,rows):
+    with (ROOT/name).open(&#x27;w&#x27;,newline=&#x27;&#x27;) as f:
+        w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+def main():
+    rows=[];summary=[];tr=[]
+    for s in SCENARIOS:
+        for w in (0,100,500,1000):
+            batch=[trial(i,s,w,tr if i==0 and s==&#x27;combined&#x27; else None) for i in range(100)]
+            rows.extend(batch)
+            row=dict(scenario=s,warm=w,runs=len(batch),any_delay=sum(r[&#x27;any_delay&#x27;] for r in batch))
+            for f in FUNDS:
+                row[f+&#x27;_delayed&#x27;]=sum(r[f+&#x27;_delay_ticks&#x27;]&gt;0 for r in batch)
+            row[&#x27;route_availability_pct&#x27;]=round(100*(1-sum(r[&#x27;unavailable_route_ticks&#x27;] for r in batch)/sum(r[&#x27;route_ticks&#x27;] for r in batch)),3)
+            for f in FUNDS:
+                row[f+&#x27;_median_close&#x27;]=st.median(r[f+&#x27;_closing&#x27;] for r in batch)
+                row[f+&#x27;_mean_delay_ticks&#x27;]=st.mean(r[f+&#x27;_delay_ticks&#x27;] for r in batch)
+            summary.append(row)
+    save(&#x27;runs.csv&#x27;,rows);save(&#x27;summary.csv&#x27;,summary);save(&#x27;combined_seed0.csv&#x27;,tr)
+if __name__==&#x27;__main__&#x27;:main()
+
+
+MAHI_v08/extension.py
+
+from simulate import *
+# Post hoc check of an additional reserve window. Same 100 shocks.
+rows=[trial(i,&#x27;extended&#x27;,1500) for i in range(100)]
+save(&#x27;extension.csv&#x27;,rows)
+for f in FUNDS:
+ print(f,sum(r[f+&#x27;_delay_ticks&#x27;]&gt;0 for r in rows),min(r[f+&#x27;_closing&#x27;] for r in rows))
+print(sum(r[&#x27;any_delay&#x27;] for r in rows))
+</code></pre></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

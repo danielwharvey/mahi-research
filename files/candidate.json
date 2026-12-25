@@ -1,0 +1,7 @@
+{
+  "status":"MSE v0.4.0 private simulation candidate, no live authorization",
+  "sentinel":0.205,"arp":0.065,"human_base":32,"human_limit":128,
+  "panel_sizes":[3,5,7],"observations":[2,3,5],"candidates":[4,6,10],
+  "checks":2,"hold_recheck":true,
+  "extra_ringfenced_sentinel":1700000,"extra_ringfenced_arp":450000
+}

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FGA-A01 checks | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-16.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Governance and audit</a></p><h1>FGA-A01 checks</h1><p>PY · 2 KB · <a download href="files/MAHI-FGA-A01_checks.py">Download file</a></p><pre><code>&quot;&quot;&quot;A01 proposed design only. Run with Python 3. No live permissions or records.&quot;&quot;&quot;
+from itertools import product
+
+def active(day, *, verified=True, ended=False, renewed=False):
+    # day is elapsed 24-hour intervals since original activation.
+    # ended captures verified return, successor or loss of eligibility.
+    return verified and not ended and 0 &lt;= day &lt; (60 if renewed else 30)
+
+def approve(day, votes, prior=False, cleared=True):
+    # Five remaining seats when chair unavailable and acting chair recused.
+    return (0 &lt;= day &lt; 30 and not prior and cleared and
+            len(votes)==5 and votes.count(&#x27;yes&#x27;)==5)
+
+def routine(*, mandate, valid, scope, controls, requires_chair):
+    return mandate and valid and scope and controls and not requires_chair
+
+def check():
+    states=list(product([&#x27;yes&#x27;,&#x27;no&#x27;,&#x27;abstain&#x27;,&#x27;absent&#x27;],repeat=5))
+    passes=[v for v in states if approve(25,v)]
+    assert passes==[(&#x27;yes&#x27;,)*5]
+    full=passes[0]
+    tests=[
+      (&#x27;Four votes and an absence&#x27;,not approve(25,full[:4]+(&#x27;absent&#x27;,))),
+      (&#x27;Four votes and dissent&#x27;,not approve(25,full[:4]+(&#x27;no&#x27;,))),
+      (&#x27;Four votes and abstention&#x27;,not approve(25,full[:4]+(&#x27;abstain&#x27;,))),
+      (&#x27;Unverified trigger&#x27;,not active(1,verified=False)),
+      (&#x27;Before initial expiry&#x27;,active(29.99)),
+      (&#x27;Expiry without renewal&#x27;,not active(30)),
+      (&#x27;Late approval&#x27;,not approve(30,full)),
+      (&#x27;Valid renewal reaches day 59&#x27;,active(59,renewed=approve(25,full))),
+      (&#x27;Hard stop at day 60&#x27;,not active(60,renewed=True)),
+      (&#x27;Second renewal refused&#x27;,not approve(29,full,prior=True)),
+      (&#x27;Verified return overrides renewal&#x27;,not active(31,renewed=True,ended=True)),
+      (&#x27;Uncleared renewal&#x27;,not approve(25,full,cleared=False)),
+      (&#x27;Separately authorized task after expiry&#x27;,not active(30) and routine(mandate=True,valid=True,scope=True,controls=True,requires_chair=False)),
+      (&#x27;Missing second approval&#x27;,not routine(mandate=True,valid=True,scope=True,controls=False,requires_chair=False)),
+      (&#x27;Chair-dependent task&#x27;,not routine(mandate=True,valid=True,scope=True,controls=True,requires_chair=True)),
+      (&#x27;No existing mandate&#x27;,not routine(mandate=False,valid=True,scope=True,controls=True,requires_chair=False))]
+    for name,result in tests:
+        if not result: raise AssertionError(name)
+    print(len(states),&#x27;vote patterns,&#x27;,len(passes),&#x27;approving patterns,&#x27;,len(tests),&#x27;scenario checks passed&#x27;)
+    return tests
+
+if __name__==&#x27;__main__&#x27;: check()
+</code></pre><details><summary>SHA-256 of this download</summary><code>d7bb11643f9c9ec5e83acbb3d5633fdebf83ca626fa75bd5324865c5bbafe1c9</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

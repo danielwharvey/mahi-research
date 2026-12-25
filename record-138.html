@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reserve v0.2 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-138.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Early simulation studies</a></p><h1>Reserve v0.2</h1><p>MD · 7 KB · <a download href="files/MAHI_Reserve_v0.2.md">Download file</a></p><details class="articlelist"><summary>Jump to a section</summary><a href="#mahi-v02--immune-reserve-pilot">MAHI v0.2 | Immune reserve pilot</a><a href="#what-happened">What happened</a><a href="#model-and-limits">Model and limits</a><a href="#reproduce">Reproduce</a></details><div class="prose"><div><h1 id="mahi-v02--immune-reserve-pilot">MAHI v0.2 | Immune reserve pilot</h1>
+<p>23 December 2026 · Independent research · Daniel W. Harvey</p>
+<p><strong>Decision B</strong> • Carry all unspent immune-system levy gas forward indefinitely. Do not borrow, increase the levy or add discretionary funds. The 79/11/7/3 allocation stays fixed. No other constitutional change is implied.</p>
+<h2 id="what-happened">What happened</h2>
+<p>In 60 paired synthetic workloads per row, the reserve supported more service and reduced unmet sustenance during a 100-tick surge. One workload ran out of gas before it could build savings. All 60 reserve runs after 400 quiet ticks had restrictions beyond the four-tick pilot deadline. Funding alone did not resolve the review backlog.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Quiet ticks</th>
+<th style="text-align: right;">Mean opening reserve</th>
+<th style="text-align: right;">Runs with unmet sustenance during surge</th>
+<th style="text-align: right;">Mean unpaid gas</th>
+<th style="text-align: right;">Benign completion</th>
+<th style="text-align: right;">Completion if unspent gas expires</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60/60</td>
+<td style="text-align: right;">3,569</td>
+<td style="text-align: right;">20.52%</td>
+<td style="text-align: right;">20.31%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">896</td>
+<td style="text-align: right;">60/60</td>
+<td style="text-align: right;">2,595</td>
+<td style="text-align: right;">32.70%</td>
+<td style="text-align: right;">19.62%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,803</td>
+<td style="text-align: right;">60/60</td>
+<td style="text-align: right;">1,579</td>
+<td style="text-align: right;">45.82%</td>
+<td style="text-align: right;">19.01%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3,595</td>
+<td style="text-align: right;">20/60</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">62.44%</td>
+<td style="text-align: right;">17.72%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">7,181</td>
+<td style="text-align: right;">1/60</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">62.62%</td>
+<td style="text-align: right;">15.17%</td>
+</tr>
+</tbody>
+</table>
+<p>At 400 ticks, carryover saved an average 658 benign requests per surge relative to expiry (approximate paired 95% interval 622–694). It also allowed 9.73 more harmful completions (8.84–10.62) as more tasks ran. With carryover and fixed staffing, completion was 49.65%, with 7.48 harmful completions versus 10.53 with reassignment. These exploratory estimates reflect random workload variation under assumed rules. The same surge seeds are reused across rows. They do not establish real-world rates, a sufficient reserve size or an optimal allocation.</p>
+<h3 id="why-seed-2028-stalled">Why seed 2028 stalled</h3>
+<p>At quiet tick 18, seven held agents needed 21 gas. Monitoring took 10 of the 30 incoming units. No balance remained to fund a nine-unit review. The queue could grow but could no longer shrink, even with no further incident. The separate recovery balance of 1,292 remained untouched by the immune pool. See outlier.csv. This is a failure of this assumed spending order and price schedule. It does not establish a defect in the levy itself.</p>
+<p>For the next experiment, compare the current order with advance funding of essential review capacity inside the existing 3% pool. Measure both unpaid sustenance and late reviews. A review guarantee that merely transfers the shortfall to contained agents would fail the preservation objective. A second test should vary incoming revenue with completed work.</p>
+<h2 id="model-and-limits">Model and limits</h2>
+<p>This offline extension imports the v0.1 synthetic workload generator. It is a funding experiment with changed review and containment logic. Do not compare percentages directly to v0.1. Twenty agents each receive one task per tick. Each of 60 surge seeds (2000–2059) has a corresponding quiet prefix (seed + 10000). Each surge starts with fresh fault draws and inherits open cases, balances and reviewer queues. All three arms use the same draws. There are 900 runs. No actual models, external accounts, payments or production systems participate.</p>
+<ul>
+<li><strong>Assumed costs and inflows.</strong> A fixed 1,000 hypothetical gas units arrive each tick regardless of throughput. Only the 30 immune and 70 recovery units are accounted for. Work and infrastructure remain outside this ledger. Monitoring costs 10, each held agent needs 3 per tick, and each review costs 9 including any reassigned labor. Unspent immune gas carries forward without a cap except in the expiry control. The recovery pool separately pays 2 per case for escrow administration and 4 per clearance for recovery. These are synthetic charges. Escrow balances per case and actual external outlays are not simulated.</li>
+<li><strong>Priority and time.</strong> Monitoring, then pooled sustenance, then reviews. Unpaid gas is recorded each tick without arrears or taking gas from the agent. Time advances through HALT. No individual lifespan or consequences of unpaid sustenance are modeled. Recovery cannot cover immune costs. The reimbursement helper requires confirmation, appeal closure and human authorization, capped by available recovery from the responsible party and investigation cost. No cases are adjudicated and no reimbursement revenue enters the benchmark.</li>
+<li><strong>Review capacity.</strong> Two baseline slots per quiet tick, one in surge. Up to three additional available odd-indexed noncritical agents serve as qualified reviewers. Their original work is deferred. The fixed arm disables reassignment. Review uses the v0.1 noisy current-risk signal, with unresolved cases rotated to the queue tail. No clearance takes effect on the review tick. Restrictions remain in effect past deadline for safety and count as late. Two critical fallback slots per tick are assumed available. No actual human or tribunal makes decisions.</li>
+<li><strong>Evidence.</strong> Duplicate origins count once. Eligible positive observation weights are 4, 3 and 3. Two origins and at least 6 points isolate, 9 or more halt. A single source prompts observation or a one-tick deferral when four or more agents signal. An external stop or permission denial immediately blocks and opens a case. This simplified grouping of denials with stops can overstate the queue. Isolation and HALT both block the original request. This tests a simplified graduated policy without a separate simultaneous-containment ceiling. Weights, prices, menu of warmups and reviewer rules are exploratory assumptions.</li>
+<li><strong>Scope.</strong> No study of actual intent, cryptographic strength, evidence independence across real providers, elections or formal appeals. No authorization for deployment. The primary practical question remains whether a cold-start system can pay both continuing sustenance and timely review under the fixed levy.</li>
+</ul>
+<h2 id="reproduce">Reproduce</h2>
+<p>Extract the archive and open a terminal in MAHI_v02. Python 3.10+ standard library. Tested on 3.12.16. On Windows substitute py for python3. Copy the folder before changing any inputs.</p>
+<pre><code>python3 -m unittest -v
+python3 reserve.py</code></pre>
+<p>The second command overwrites trials.csv, summary.csv, paired.csv and ledger.csv. The bundled outlier.csv is a fixed diagnostic trace for seed 2028 with 400 quiet ticks. To recreate it, use play with those rows and an empty trace list, as in test_outlier, and save that list via save. The included simulate.py is the unchanged v0.1 dependency. Run reserve.py for this pilot. Price assumptions are in PRICES, workload settings in settings.json. The v0.2 driver explicitly selects its own seeds, warmup lengths and surge duration.</p>
+<p>The summary reports mean surge totals per seed except short_runs (count of runs with unpaid sustenance), benign_completion (pooled percent), opening and closing balances, and peak (mean maximum held). Gap is unpaid gas. Late_ticks counts restricted agent-ticks beyond the deadline. Unfunded_reviews counts available but unaffordable review opportunities, including repeat opportunities. Unresolved counts remaining cases at cutoff. Harm counts simulated harmful completions. Paired differences are reserve minus reference with a t multiplier of 2.001 across 60 seeds. Ledger.csv follows seed 2000 with 100 quiet ticks.</p>
+</div></div><details><summary>SHA-256 of this download</summary><code>2c6769da20fcbecebf3d4f29016c72814584109b05a36c3c43de9004abe9beaa</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

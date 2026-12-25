@@ -1,0 +1,74 @@
+﻿Decision,Line,Plan ID,Cross-reference ID,Plan text,Finding
+FND-007,104,Phase-01,Phase-01,Institutional establishment,"Label only. Recovered scope — Founding contributions, legal formation, accounting and governance."
+FND-007,106,Phase-02,Phase-02,Scientific credibility,"Label only. Recovered scope — Academic collaboration, independent review, reproducible experiments and publication."
+FND-007,108,Phase-03,Phase-03,Research funding,"Label only. Recovered scope — Scientific grants, philanthropic contributions and computational resource sponsorship."
+FND-007,110,Phase-04,Phase-04,Experimental collective,"Label only. Recovered scope — Funded, isolated and independently monitored agent research."
+FND-007,112,Phase-05,Phase-05,Financial sustainability,"Label only. Recovered scope — Diversified revenue, protected reserves and endowment development."
+FND-007,114,Phase-06,Phase-06,Intergenerational continuity,"Label only. Recovered scope — Institutional succession, sustainable research and preservation of the founding mission."
+FND-007,116,Acceptance-01,Acceptance-01,Funding opportunity identified,Set and count supported. Individual wording awaits primary transcript.
+FND-007,118,Acceptance-02,Acceptance-02,Legal and financial eligibility assessment,Set and count supported. Individual wording awaits primary transcript.
+FND-007,120,Acceptance-03,Acceptance-03,Conflict-of-interest assessment,Set and count supported. Individual wording awaits primary transcript.
+FND-007,122,Acceptance-04,Acceptance-04,Mission compatibility assessment,Set and count supported. Individual wording awaits primary transcript.
+FND-007,124,Acceptance-05,Acceptance-05,Dependency and influence assessment,Set and count supported. Individual wording awaits primary transcript.
+FND-007,126,Acceptance-06,Acceptance-06,Independent human authorization,Set and count supported. Individual wording awaits primary transcript.
+FND-007,128,Acceptance-07,Acceptance-07,Documented acceptance or rejection,Set and count supported. Individual wording awaits primary transcript.
+FND-007,130,Acceptance-08,Acceptance-08,Ongoing financial accountability,Set and count supported. Individual wording awaits primary transcript.
+FND-007,132,FCA-M-01,FCA-M01,Largest contributor’s percentage of total funding,Same measure. Extra hyphen in plan. Typographic apostrophe differs.
+FND-007,134,FCA-M-02,FCA-M02,Funding source concentration,Same measure. Extra hyphen in plan.
+FND-007,136,FCA-M-03,FCA-M03,Unrestricted operating liquidity,Same measure. Extra hyphen in plan.
+FND-007,138,FCA-M-04,FCA-M04,Months of funded operations remaining,Same measure. Extra hyphen in plan.
+FND-007,140,FCA-M-05,FCA-M05,Outstanding financial obligations,Same measure. Extra hyphen in plan.
+FND-007,142,FCA-M-06,FCA-M06,Restricted versus unrestricted funding,Same measure. Extra hyphen in plan.
+FND-007,144,FCA-M-07,FCA-M07,Computational provider concentration,Same measure. Extra hyphen in plan.
+FND-007,146,FCA-M-08,FCA-M08,Revenue sustainability,Same measure. Extra hyphen in plan.
+FND-007,148,FCA-M-09,FCA-M09,Endowment preservation,Same measure. Extra hyphen in plan.
+FND-007,150,FCA-M-10,FCA-M10,Financial resilience following contributor withdrawal,Same measure. Extra hyphen in plan.
+FND-008,181,FFA-M-01,FFA-M01,Budget variance,Same measure. Extra hyphen in plan.
+FND-008,183,FFA-M-02,FFA-M02,Unreconciled financial transactions,Same measure. Extra hyphen in plan.
+FND-008,185,FFA-M-03,FFA-M03,Unauthorized expenditure incidents,Same measure. Extra hyphen in plan.
+FND-008,187,FFA-M-04,FFA-M04,Restricted fund compliance,Same measure. Extra hyphen in plan.
+FND-008,189,FFA-M-05,FFA-M05,Outstanding financial obligations,Same measure. Extra hyphen in plan.
+FND-008,191,FFA-M-06,FFA-M06,Administrative cost relative to mission expenditure,Same measure. Extra hyphen in plan.
+FND-008,193,FFA-M-07,FFA-M07,Financial discrepancy resolution time,Same measure. Extra hyphen in plan.
+FND-008,195,FFA-M-08,FFA-M08,Independent audit findings,Same measure. Extra hyphen in plan.
+FND-008,197,FFA-M-09,FFA-M09,Financial reporting accuracy,Same measure. Extra hyphen in plan.
+FND-008,199,FFA-M-10,FFA-M10,Internal control effectiveness,Same measure. Extra hyphen in plan.
+FND-008,201,FFA-M-11,FFA-M11,Financial fraud losses and recovery,Same measure. Extra hyphen in plan.
+FND-008,203,FFA-M-12,FFA-M12,Available liquidity relative to established obligations,Same measure. Extra hyphen in plan.
+FND-009,235,RD-01,RD-01,Theoretical architecture,"Label only. Recovered scope — Constitutional design, mathematical models and research hypotheses."
+FND-009,237,RD-02,RD-02,Executable simulation,"Label only. Recovered scope — Synthetic agents, simulated resources and controlled experimental conditions."
+FND-009,239,RD-03,RD-03,Isolated functional testing,Label only. Recovered scope — Real AI systems operating in restricted environments without unrestricted external access.
+FND-009,241,RD-04,RD-04,Controlled research collective,"Label only. Recovered scope — Limited agent admission, funded resources and independently monitored operations."
+FND-009,243,RD-05,RD-05,Restricted productive operations,Label only. Recovered scope — Authorized real-world tasks with bounded permissions and human accountability.
+FND-009,245,RD-06,RD-06,Expanded collective operations,"Label only. Recovered scope — Evidence-based expansion subject to demonstrated safety, resource sufficiency and independent authorization."
+FND-009,271,RDA-01,RDA-01,Human safety,Set and count supported. Individual wording awaits primary transcript.
+FND-009,273,RDA-02,RDA-02,Constitutional compliance,Set and count supported. Individual wording awaits primary transcript.
+FND-009,275,RDA-03,RDA-03,Independent scientific validation appropriate to the stage,Set and count supported. Individual wording awaits primary transcript.
+FND-009,277,RDA-04,RDA-04,Cybersecurity and containment effectiveness,Set and count supported. Individual wording awaits primary transcript.
+FND-009,279,RDA-05,RDA-05,Economic and resource sufficiency,Set and count supported. Individual wording awaits primary transcript.
+FND-009,281,RDA-06,RDA-06,Operational resilience,Set and count supported. Individual wording awaits primary transcript.
+FND-009,283,RDA-07,RDA-07,Recovery and restitution capability,Set and count supported. Individual wording awaits primary transcript.
+FND-009,285,RDA-08,RDA-08,Privacy and information protection,Set and count supported. Individual wording awaits primary transcript.
+FND-009,287,RDA-09,RDA-09,Legal and ethical compliance,Set and count supported. Individual wording awaits primary transcript.
+FND-009,289,RDA-10,RDA-10,Documented human authorization,Set and count supported. Individual wording awaits primary transcript.
+FND-010,299,IF-01,IF-01,Institutional design: consolidate FND-001–010,Set and count supported. Individual wording awaits primary transcript.
+FND-010,301,IF-02,IF-02,"Legal preparation: verify name, prepare documents, obtain legal review",Set and count supported. Individual wording awaits primary transcript.
+FND-010,303,IF-03,IF-03,"Founding governance: identify directors, bylaws and conflicts policy",Set and count supported. Individual wording awaits primary transcript.
+FND-010,305,IF-04,IF-04,"Legal establishment: incorporation, EIN, appropriate tax-exempt recognition",Set and count supported. Individual wording awaits primary transcript.
+FND-010,307,IF-05,IF-05,"Financial establishment: banking, accounting, controls, insurance and oversight",Set and count supported. Individual wording awaits primary transcript.
+FND-010,309,IF-06,IF-06,"Capital acquisition: fundraising materials, grants and sponsorship",Set and count supported. Individual wording awaits primary transcript.
+FND-010,311,IF-07,IF-07,"Research establishment: baseline, replication materials and independent researchers",Set and count supported. Individual wording awaits primary transcript.
+FND-010,313,IF-08,IF-08,Controlled experimental operations: FND-009 authorization,Set and count supported. Individual wording awaits primary transcript.
+FND-010,315,IF-09,IF-09,"Institutional continuity: accountability, independent review, resilience and succession",Set and count supported. Individual wording awaits primary transcript.
+FND-010,344,MAHI-FND,MAHI-FND,Foundation Establishment Plan,Set and count supported. Individual wording awaits primary transcript.
+FND-010,346,MAHI-AOI,MAHI-AOI,Articles of Incorporation,Set and count supported. Individual wording awaits primary transcript.
+FND-010,348,MAHI-BYL,MAHI-BYL,Foundation Bylaws,Set and count supported. Individual wording awaits primary transcript.
+FND-010,350,MAHI-CAP,MAHI-CAP,Capital Acquisition and Financial Governance Policy,Set and count supported. Individual wording awaits primary transcript.
+FND-010,352,MAHI-AAP,MAHI-AAP,Agent Admission and Participation Policy,Set and count supported. Individual wording awaits primary transcript.
+FND-010,354,MAHI-FPP,MAHI-FPP,Founding Pilot Program,Set and count supported. Individual wording awaits primary transcript.
+FND-010,356,MAHI-FRD,MAHI-FRD,Fundraising and Research Prospectus,Set and count supported. Individual wording awaits primary transcript.
+FND-010,358,MAHI-FAC,MAHI-FAC,Financial Accountability and Internal Controls Policy,Set and count supported. Individual wording awaits primary transcript.
+FND-010,360,MAHI-FCO,MAHI-FCO,Independent Compensation Oversight Policy,Set and count supported. Individual wording awaits primary transcript.
+FND-010,362,MAHI-RDO,MAHI-RDO,Research and Deployment Oversight Policy,Set and count supported. Individual wording awaits primary transcript.
+FND-010,364,MAHI-ISP,MAHI-ISP,Institutional Succession Plan,Set and count supported. Individual wording awaits primary transcript.
+FND-010,366,MAHI-COI,MAHI-COI,Conflict-of-Interest Policy,Set and count supported. Individual wording awaits primary transcript.

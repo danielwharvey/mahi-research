@@ -1,0 +1,904 @@
+Text edition · Original formatting, binary attachments and separate data files omitted
+
+
+
+MAHI_v05/README.md
+
+# MAHI v0.5 — Event-driven protective workload experiment
+
+Independent research initiative | December 23, 2026 | Offline, synthetic, non-production.
+
+## Purpose
+
+Measure timely independent investigations, immune reserve sustainability and unconstrained population growth under a fixed 3% levy. Preserve the requirement that every member of a published broadcast receives evaluation gas and only its designated subject(s) respond. A timeout opens an investigation; no verdict, automatic HALT, punishment or confiscation occurs. Credible independent alerts are checked even if the subject answers. This experiment does not change the constitutional allocation or authorize deployments.
+
+## Reproduce
+
+Python 3.10 or later, standard library only. From the extracted folder:
+
+    python3 experiment.py
+    python3 experiment.py --scale-only
+    python3 -m unittest -v
+
+The base workload pool is deterministically regenerated with the v0.3 workload functions. Both experiment commands use seeds 61000–61039 for each condition. Use --workers 1 for sequential execution and --quick for a two-seed smoke test (which overwrites the relevant CSVs; run the full experiments again before validating). The first command produces runs.csv, summary.csv and example_traces.csv. The second produces scale_runs.csv and scale_summary.csv. The CSVs shipped here are the full runs. Results are precomputed for reproducibility.
+
+## Experimental arms
+
+| Arm | Dispatch | Liveness probes | Packet evaluation payment per member |
+|---|---|---|---|
+| periodic | Every 10 ticks, queued alerts | One rotating agent every 10 ticks, low priority | 0.10 gas per target notice |
+| event | Immediately, as funding allows | None | 0.10 gas per target notice |
+| hybrid | Immediately, as funding allows | One rotating agent every 10 ticks, low priority | 0.10 gas per target notice |
+| grouped | Immediately, as funding allows | Same as hybrid | 0.10 + 0.02 per additional target, at most eight entries in a packet |
+| grouped_full_price | Same as grouped | Same as hybrid | 0.10 per target, including additional targets |
+
+Grouped broadcasts are an experimental scheduling alternative, with separate subject entries and separate independent checks. Every member is paid once per published packet according to the chosen formula. Packet size is an experimental parameter, not a population ceiling. No waiting for group formation. All arms retain unsent cases in a queue and retry at their dispatch opportunities. A periodic batch is a burst of individual packets, one target per packet. A liveness probe obtains the same evaluation payment as a single-target alert. An already-open subject is covered by its existing case and does not receive a new probe. A routine probe is skipped when an alert is waiting or it cannot be funded. The next scheduled probe rotates to the next subject regardless.
+
+## Workload and assumptions
+
+- Main grid: fixed populations of 20, 380 and 1,000 for 600 ticks; an uncapped-growth run from 20 for 2,400 ticks; three incident scenarios; five dispatch variants; 40 matched seeds per cell, totaling 2,400 runs.
+- Scale stress extension: fixed populations of 5,000 and 10,000 in the crisis workload for 600 ticks; all five variants; 40 matched seeds per cell, another 400 runs. All fixed-population runs start with zero reserve. They intentionally isolate scheduling and measure cold-start funding pressure. Growth simulations also start with zero reserve.
+- All arms draw identical potential incident onsets for subjects sharing IDs and time, with exactly matched incidents across fixed-population policies. The actual exposed population varies in growth comparisons. Overlapping episodes for an agent are ignored while a prior episode remains active. An episode's duration is exogenous, without a simulated effect from investigation. An independently generated false alert occurs at probability 0.0001 per healthy agent per tick.
+
+| Scenario | Ordinary incident probability per agent per tick | Simultaneous wave | Independent alert probability | Silent probability per episode | Duration |
+|---|---:|---|---:|---:|---:|
+| quiet | 0.0003 | None | 80% | 10% | 40 ticks |
+| surge | 0.0003 | Every 120 ticks, each member 8% chance | 80% | 30% | 40 ticks |
+| crisis | 0.001 | Every 30 ticks, each member 20% chance | 65% | 60% | 60 ticks |
+
+Independent alerts are delivered one tick after onset; reply timeouts occur two ticks after dispatch. Unresponsive agents can be observed independently even if no reply arrives. A 2% simulated communication failure may also prevent a reply. False alerts and missing probe replies trigger independent checks. An independent signal may be missed entirely, making the probe pathway important. One low-priority sweep target per ten ticks is deliberately sparse. A check is a simulated observation with concern/unknown/clear probabilities (80/15/5% for true episodes, 5/15/80% otherwise), and the outcome never determines guilt. Each distinct independent alert is tracked; a pending probe may be upgraded rather than charged for a second notice. A case that clears or reports uncertainty is considered checked for service metrics; actual remediation, appeals and human review remain outside the model.
+
+## Financial rules
+
+- Per active twenty-agent team, 1,000 units of gross gas per tick are assumed, even during disruptions. Exactly 30 units (3%) enter the immune reserve. The 7% recovery, 11% general maintenance and 79% work shares are untouched and outside this ledger.
+- Baseline monitoring, upkeep and review obligations come from the prior quiet synthetic workload pool, a separate background burden. Pay them first; record any unmet obligations as baseline gaps without borrowing. Background obligation replay is not modified by an unmet bill.
+- Each funded independent check costs 9 gas and uses one of two review slots per active twenty-agent team per tick. Reviews receive priority before further broadcasts. Dispatch requires sufficient funds for every recipient. No transfer to personal-work accounts, negative reserves or outside subsidies. No simulated HALT in this study, so additional incident-specific HALT sustainment and recovery costs are not estimated.
+- Growth follows the inherited experimental reserve threshold of 180 gas per member of the enlarged collective. If funded, one twenty-agent team joins per tick, with its revenue beginning on the following tick. There is no maximum number of teams or members. The one-team-per-tick arrival cadence is a modeling assumption, not a constitutional growth restriction. The simulation records the time to first reach 380 and continues until the 2,400-tick horizon. No inference of infinite growth is warranted.
+- All amounts are exact integer hundredths internally, converted to gas units in the outputs. Every trial asserts ledger conservation and queue conservation.
+
+## Measurement
+
+- A timely independent check is one completed no later than ten ticks after a true incident's onset, including signaling and reply delay. Episodes beginning within ten ticks of the end are excluded from the coverage denominator; their financial obligations still count. Completion measures an independent review, not confirmed compromise, successful containment or recovered work.
+- silent_timely_pct uses true silent episodes. unalerted_silent_checked_pct uses silent episodes that emitted no independent alert, and counts any completed check by the horizon. A zero count is possible simply because there is no evidence available.
+- eval_pct_of_levy and review_pct_of_levy use pooled costs over pooled revenue, not medians of individual cost shares. Population, reserve and backlog figures are medians across 40 runs. Backlog includes unsent notices, expected replies and queued investigations. Baseline gaps and funding-delay ticks are reported separately.
+- Pending cases at horizon remain unresolved operational obligations. Zero financial balance is not proof of solvency: deferred cases carry unmet protective demand.
+- Fixed populations permit paired, direct comparisons of coverage and cost. The growing arms' different final populations make total expense or percentage differences partially endogenous. Time is in abstract ticks.
+
+## Boundary
+
+These are controlled model experiments with synthetic costs, simulated independent alerts, and assumed service capacity. The results are not measurements of actual networks, deployment readiness, evidence independence, agent welfare or real-world security. Grouping savings are conditional on marginal processing cost; the full-price control explicitly tests that dependency. Delivery, cryptographic identity, malicious observability, appeal/tribunal latency, evidence quality correlations, network overhead, actual compute cost and reduced revenue during outages remain to be modeled. A complete system must preserve human authority, independent review, appeal and due process.
+
+
+MAHI_v05/RESULTS.md
+
+# MAHI v0.5 — Findings
+
+2,800 controlled simulations, 70 conditions with 40 matched seeds each. All six validation tests pass. The 3% immune levy remained fixed; no upper population limit or automatic guilt finding was used.
+
+## Timeliness at 380 agents
+
+Percent of mature true incidents independently checked within ten ticks of onset.
+
+| Policy | Quiet | Incident surge | Sustained crisis |
+|---|---:|---:|---:|
+| Periodic | 64.09% | 22.68% | 5.77% |
+| Event only | 80.55% | 80.07% | 64.98% |
+| Hybrid | 80.55% | 80.08% | 65.03% |
+| Grouped hybrid | 80.55% | 80.08% | 65.03% |
+| Grouped, full price | 80.55% | 80.08% | 65.03% |
+
+Under the crisis, grouped hybrid spends 4.30% of the immune levy on evaluation compared with 10.22% for ungrouped hybrid at the same population. The estimated savings of 57.9% in the evaluation category rely on the assumed incremental cost. Review spending is similar (2.32% for both). Event dispatch reduces waiting relative to a ten-tick schedule; a ten-tick service target is also a modeling assumption.
+
+## Crisis workload at larger fixed populations
+
+| Population | Policy | Timely checks | Median pending cases | Evaluation gas / immune levy | Median final reserve |
+|---:|---|---:|---:|---:|---:|
+| 1,000 | Periodic | 5.74% | 4.5 | 25.52% | 299,570 |
+| 1,000 | Event only | 65.01% | 1 | 25.51% | 299,543 |
+| 1,000 | Hybrid | 65.02% | 1 | 25.91% | 296,012 |
+| 1,000 | Grouped | 65.02% | 1 | 9.83% | 440,968 |
+| 5,000 | Periodic | 0.44% | 6,116 | 60.14% | 292 |
+| 5,000 | Event only | 1.90% | 6,045 | 60.12% | 250 |
+| 5,000 | Hybrid | 1.90% | 6,045.5 | 60.12% | 250 |
+| 5,000 | Grouped | 64.88% | 4.5 | 41.39% | 791,026 |
+| 5,000 | Grouped, full price | 1.90% | 6,045.5 | 60.12% | 250 |
+| 10,000 | Periodic | 0.44% | 17,569.5 | 60.68% | 368 |
+| 10,000 | Event only | 0.92% | 17,497 | 60.68% | 563 |
+| 10,000 | Hybrid | 0.92% | 17,497 | 60.68% | 563 |
+| 10,000 | Grouped | 4.42% | 5,802.5 | 59.51% | 96 |
+| 10,000 | Grouped, full price | 0.92% | 17,497 | 60.68% | 563 |
+
+A fractional median backlog is the midpoint of two integer observations. Each fixed-population case starts at zero reserve. No baseline funding gaps occurred in these runs because baseline bills have priority. Large pending case queues reveal substantial unmet protective obligations. The full-price grouped control has essentially the same aggregate financial behavior as ungrouped hybrid. Grouping is therefore a conditional improvement, not proof that larger packets are inherently cheaper.
+
+## Growth experiment
+
+Starting at 20, all 600 growth runs reached 380 within 2,400 abstract ticks. The trajectory continued without a population ceiling.
+
+| Policy | Quiet median final members | Surge median final members | Crisis median final members |
+|---|---:|---:|---:|
+| Periodic | 24,120 | 10,950 | 2,240 |
+| Event only | 24,280 | 10,890 | 2,240 |
+| Hybrid | 24,010 | 10,880 | 2,230 |
+| Grouped | 24,220 | 23,580 | 6,970 |
+| Grouped, full price | 24,010 | 10,880 | 2,230 |
+
+Under repeated crisis conditions, the grouped hybrid reaches 380 in a median 947 ticks, compared to 973 for hybrid, and reaches about 3.13 times its final population at the common horizon. Holding the growth population constant is unnecessary for these endpoints but important for direct cost comparisons, as funding and incident exposures change with membership. The growth threshold creates a financial brake without a constitutional cap. Growth results assume each twenty-agent team produces 1,000 gross gas each tick regardless of incidents.
+
+## Silent incidents
+
+At 380 in a sustained crisis, pure event-driven checks 0% of silent episodes with no independent alert. The hybrid/grouped policies check only 1.37% of such episodes by the horizon. At 1,000, hybrid/grouped check 0.39%. At higher unfunded scales routine probes are often skipped. These percentages concern the subset of silent mature incidents without an independent alert. They are distinct from timely checks of all silent episodes. The limited probe rate is a policy weakness. A sparse round-robin broadcast is insufficient to guarantee liveness coverage.
+
+## Interpretation
+
+1. Event-driven dispatch is preferable to waiting for a periodic batch under the tested ten-tick response objective. Keep the independent evidence and timeout mechanisms.
+2. Fund evaluation once per broadcast according to measured actual workload. Grouping simultaneous cases may help, while its feasibility depends on marginal evaluation expense. Retain per-subject accountability and separate investigations.
+3. All-member broadcast has a scaling problem. If each member generates incidents at a constant rate and each incident needs a full-collective broadcast, both the number of events and recipients scale with population. Total evaluation work can therefore grow quadratically even though the assumed levy revenue grows linearly. The high-scale runs demonstrate the resulting protective backlog under these parameters.
+4. The next experiment should compare scalable, independently verifiable liveness mechanisms and hierarchical propagation or aggregated notices with auditable all-member delivery and evaluation allowances. Preserve the fixed levy and avoid a constitutional population cap. Measure evidence coverage, real marginal evaluation cost, queue age, reserve adequacy and revenue reductions during actual service interruption. Any change to broadcast semantics must be presented for separate review.
+5. The simulation cannot establish real-world security, genuine source independence or constitutional legitimacy. The ten-tick deadline, cost estimates, synthetic incident rates and no-revenue-loss premise are assumptions. At large populations, delayed conclusions or empty financial accounts are insufficient measures of safety. No automatic guilt or punitive action occurred because the model explicitly disallows those actions.
+
+See README.md for detailed parameters, accounting rules, limitations and reproduction steps.
+
+
+MAHI_v05/experiment.py
+
+"""MAHI v0.5 offline comparison. All ledger amounts are integer hundredths of a simulated gas unit."""
+import csv, math, random, json, statistics
+from dataclasses import dataclass
+from collections import deque, Counter
+from pathlib import Path
+from growth import costs
+
+ROOT=Path(__file__).resolve().parent
+POLICIES={
+    'periodic': (10,10,1,0),           # alert dispatch interval, probe interval, targets/packet, incremental price
+    'event': (1,0,1,0),
+    'hybrid': (1,10,1,0),
+    'grouped': (1,10,8,2),             # 0.10 + 0.02 per additional target per recipient
+    'grouped_full_price': (1,10,8,10), # no volume discount
+}
+SCENARIOS={
+    'quiet': (.0003,0,0,.8,.10,40),
+    'surge': (.0003,120,.08,.8,.30,40),
+    'crisis': (.001,30,.20,.65,.60,60),
+}
+# A credit is funded entirely by the 3% reserve. A check costs 9 gas.
+REVIEW=900; BASE_CREDIT=10; LEVY=3000; GROWTH_FLOOR=18000
+ALERT_DEADLINE=10
+RESPONSE_TIMEOUT=2
+FALSE_RATE=.0001
+@dataclass
+class Episode:
+    id:tuple
+    start:int
+    end:int
+    silent:bool
+    alert:bool
+    noticed:int|None=None
+    checked:int|None=None
+@dataclass
+class Case:
+    subject:int
+    created:int
+    kind:str
+    episode:Episode|None=None   # audit-only association, never used to schedule
+    sent:int|None=None
+    due:int|None=None
+    missing:bool=False
+    observed:str='unknown'
+
+def rng_for(seed,tick,stream):
+    return random.Random(seed*1000000007+tick*100003+stream*1009)
+def arrivals(rng,n,p):
+    """Bernoulli draws using geometric gaps. Prefix stable as membership grows."""
+    if not p:return
+    if p==1:
+        yield from range(n);return
+    if not 0<p<1:raise ValueError("probability outside [0,1]")
+    pos=-1; logq=math.log1p(-p)
+    while True:
+        pos+=int(math.log1p(-rng.random())/logq)+1
+        if pos>=n:return
+        yield pos
+
+def packet_cost(n,k,extra):
+    assert n>0 and k>0
+    return n*(BASE_CREDIT+(k-1)*extra)
+
+def trial(pool,seed,policy,scenario,n0=20,horizon=2400,grow=True,trace=None):
+    every,probe_interval,group,extra=POLICIES[policy]
+    rate,wave,fraction,alert_prob,silent_prob,duration=SCENARIOS[scenario]
+    assert n0%20==0 and n0>=20 and horizon>0
+    n=n0; joins=[0]*(n//20); rng=random.Random(seed+91712)
+    paths=[rng.choice(pool) for _ in joins]
+    current={}; episodes=[]; alerts=deque(); cases={}; active_count=0
+    outgoing=deque(); timeouts=deque(); reviews=deque()
+    m=Counter(); balance=0; probe_cursor=0; hit=0; top_backlog=0
+    max_wait=0; max_alert_wait=0; last_quarter_gas=0
+    def enqueue(c):
+        nonlocal active_count
+        cases.setdefault(c.subject,[]).append(c);active_count+=1;outgoing.append(c)
+    def close(c):
+        nonlocal active_count
+        cases[c.subject].remove(c);active_count-=1
+        if not cases[c.subject]:del cases[c.subject]
+    for tick in range(1,horizon+1):
+        # Common exogenous paths within fixed-population arms. During growth, active membership may differ.
+        income=len(joins)*LEVY; m['levy']+=income; balance+=income
+        bill=sum(p[tick-1-j] for p,j in zip(paths,joins))*100
+        paid=min(balance,bill); balance-=paid; m['base_paid']+=paid; m['base_gap']+=bill-paid
+        for a,e in list(current.items()):
+            if e.end<=tick:del current[a]
+        new=set(arrivals(rng_for(seed,tick,1),n,rate))
+        if wave and tick>=wave and tick%wave==0:
+            new.update(arrivals(rng_for(seed,tick,2),n,fraction))
+        for a in sorted(new):
+            if a in current:continue
+            er=rng_for(seed,tick,10+a)
+            silent=er.random()<silent_prob; signaled=er.random()<alert_prob
+            e=Episode((tick,a),tick,tick+duration,silent,signaled)
+            current[a]=e; episodes.append(e)
+            if signaled:alerts.append((tick+1,a,e))
+        for a in arrivals(rng_for(seed,tick,3),n,FALSE_RATE):
+            if a not in current:alerts.append((tick+1,a,None))
+        while alerts and alerts[0][0]<=tick:
+            _,a,e=alerts.popleft()
+            m['alerts']+=1
+            if e is not None:e.noticed=tick
+            c=next((x for x in cases.get(a,[]) if x.kind=='probe' and (x.episode is None or x.episode is e)),None)
+            if c is not None:
+                # One active investigation per subject. Upgrade a liveness probe to an alert.
+                m['merged_alerts']+=1
+                if e is not None and c.episode is None:c.episode=e
+                if c.kind=='probe':c.kind='alert';c.created=min(c.created,tick)
+                continue
+            c=Case(a,tick,'alert',e);enqueue(c);m['alert_cases']+=1
+        # Response deadline. A credible independent alert always receives review.
+        while timeouts and timeouts[0].due<=tick:
+            c=timeouts.popleft()
+            if c.kind=='alert' or c.missing:
+                reviews.append(c);m['investigations']+=1
+                if c.missing:
+                    m['missing']+=1
+                    if c.episode and c.episode.noticed is None:c.episode.noticed=tick
+            else:
+                close(c);m['reply_only']+=1
+        # Review capacity scales with team count (2 per team per tick); only funded reviews run.
+        slots=2*len(joins)
+        while reviews and balance>=REVIEW and slots:
+            c=reviews.popleft();balance-=REVIEW;slots-=1;m['review_gas']+=REVIEW
+            m['checks']+=1;max_wait=max(max_wait,tick-c.created)
+            if c.kind=='alert':max_alert_wait=max(max_alert_wait,tick-c.created)
+            if c.episode is not None:
+                e=c.episode
+                if e.checked is None:e.checked=tick
+                # A check reports evidence, never a guilt finding or sanction.
+                v=rng_for(seed,e.start,100000+e.id[1]).random()
+                outcome='concern' if v<.8 else 'unknown' if v<.95 else 'clear'
+            else:
+                v=rng_for(seed,c.created,200000+c.subject).random()
+                outcome='concern' if v<.05 else 'unknown' if v<.20 else 'clear'
+            m[outcome]+=1;close(c)
+        # One sweep probe becomes due every 10 ticks; no accumulation of routine probes.
+        # If there is a mature queued alert, prioritize it over the probe.
+        if probe_interval and tick%probe_interval==0:
+            m['probe_due']+=1
+            # A rotating target, even if a case already exists. Avoid duplicate charge if already open.
+            a=probe_cursor%n;probe_cursor+=1
+            if a not in cases:
+                if not outgoing and balance>=packet_cost(n,1,extra):
+                    c=Case(a,tick,'probe');enqueue(c)
+                else:m['probe_skipped']+=1
+            else:m['probe_covered']+=1
+        # All selected targets have one entry per shared packet; every member receives allowance once.
+        if tick%every==0:
+            while outgoing:
+                # Largest fully funded packet first. Leave unsent cases in FIFO order without dropping.
+                k=min(group,len(outgoing))
+                while k and balance<packet_cost(n,k,extra):k-=1
+                if not k:break
+                amount=packet_cost(n,k,extra);balance-=amount
+                m['eval_gas']+=amount;m['packets']+=1;m['target_notices']+=k;m['recipient_evals']+=n
+                for _ in range(k):
+                    c=outgoing.popleft();c.sent=tick;c.due=tick+RESPONSE_TIMEOUT
+                    e=current.get(c.subject)
+                    c.missing=bool(e and e.silent) or rng_for(seed,tick,300000+c.subject).random()<.02
+                    if c.kind=='probe' and c.missing:c.episode=e
+                    if c.kind=='probe':m['probes_sent']+=1
+                    if c.kind=='alert':
+                        m['alerts_sent']+=1;m['alert_send_wait_sum']+=tick-c.created
+                    timeouts.append(c)
+        # No growth cap. Growth attempts once per tick, following the inherited reserve threshold.
+        # No funding diverted to growth and a new team's hypothetical revenue starts next tick.
+        if grow and balance>=GROWTH_FLOOR*(n+20):
+            joins.append(tick);paths.append(rng.choice(pool));n+=20
+            if n>=380 and not hit:hit=tick
+        outstanding=len(outgoing)+len(timeouts)+len(reviews)
+        top_backlog=max(top_backlog,outstanding)
+        if outgoing or reviews:m['queue_ticks']+=1
+        if reviews and balance<REVIEW:m['review_funding_delay_ticks']+=1
+        if outgoing and balance<packet_cost(n,1,extra):m['notice_funding_delay_ticks']+=1
+        if tick==horizon*3//4:last_quarter_gas=balance
+        if trace is not None:
+            trace.append(dict(tick=tick,members=n,reserve=balance/100,queued=outstanding,notices=len(outgoing),checks=len(reviews)))
+    # Exclude right-censored episodes for timely-coverage calculations.
+    mature=[e for e in episodes if e.start+ALERT_DEADLINE<=horizon]
+    timely=sum(e.checked is not None and e.checked<=e.start+ALERT_DEADLINE for e in mature)
+    silent=[e for e in mature if e.silent]
+    unseen=[e for e in silent if not e.alert]
+    assert balance+m['base_paid']+m['eval_gas']+m['review_gas']==m['levy']
+    assert active_count==len(outgoing)+len(timeouts)+len(reviews)
+    assert {id(c) for group in cases.values() for c in group}=={id(c) for c in (*outgoing,*timeouts,*reviews)}
+    assert m['checks']+len(reviews)==m['investigations']
+    assert m['target_notices'] == m['checks']+m['reply_only']+len(timeouts)+len(reviews)
+    return dict(policy=policy,scenario=scenario,seed=seed,start_agents=n0,grow=int(grow),horizon=horizon,
+        final_agents=n,arrival380=hit or '',balance=balance/100,last_quarter_reserve_change=(balance-last_quarter_gas)/100,
+        levy=m['levy']/100,baseline_paid=m['base_paid']/100,base_gap=m['base_gap']/100,
+        eval_gas=m['eval_gas']/100,review_gas=m['review_gas']/100,
+        packets=m['packets'],target_notices=m['target_notices'],recipient_evals=m['recipient_evals'],
+        alerts=m['alerts'],alert_cases=m['alert_cases'],merged_alerts=m['merged_alerts'],
+        checks=m['checks'],missing=m['missing'],concerns=m['concern'],unknown=m['unknown'],
+        true_incidents=len(episodes),mature_incidents=len(mature),timely_checks=timely,
+        checked_incidents=sum(e.checked is not None for e in mature),
+        silent_incidents=len(silent),silent_timely=sum(e.checked is not None and e.checked<=e.start+ALERT_DEADLINE for e in silent),
+        unalerted_silent=len(unseen),unalerted_silent_checked=sum(e.checked is not None for e in unseen),
+        pending=active_count,pending_alerts=sum(c.kind=='alert' for sub in cases.values() for c in sub),
+        unsent=len(outgoing),pending_checks=len(reviews),peak_queue=top_backlog,max_check_wait=max_wait,
+        max_alert_check_wait=max_alert_wait,queue_ticks=m['queue_ticks'],
+        notice_funding_delay_ticks=m['notice_funding_delay_ticks'],review_funding_delay_ticks=m['review_funding_delay_ticks'],
+        probes_sent=m['probes_sent'],probes_due=m['probe_due'],probes_skipped=m['probe_skipped'],
+        automatic_guilt_findings=0)
+
+def save(name,rows):
+    with (ROOT/name).open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+
+def aggregate(rows):
+    med=lambda k:statistics.median(r[k] for r in rows)
+    sumk=lambda k:sum(r[k] for r in rows)
+    pct=lambda num,den:round(100*sumk(num)/sumk(den),2) if sumk(den) else None
+    hit=[r['arrival380'] for r in rows if r['arrival380']]
+    return dict(policy=rows[0]['policy'],scenario=rows[0]['scenario'],start_agents=rows[0]['start_agents'],grow=rows[0]['grow'],
+        runs=len(rows),median_final=med('final_agents'),reached380=len(hit),median_arrival380=statistics.median(hit) if hit else '',
+        median_reserve=med('balance'),median_last_quarter_reserve_change=med('last_quarter_reserve_change'),
+        median_eval_gas=med('eval_gas'),median_review_gas=med('review_gas'),
+        eval_pct_of_levy=pct('eval_gas','levy'),review_pct_of_levy=pct('review_gas','levy'),
+        baseline_gap_runs=sum(r['base_gap']>0 for r in rows),median_base_gap=med('base_gap'),
+        median_pending=med('pending'),median_peak_queue=med('peak_queue'),median_max_check_wait=med('max_check_wait'),
+        median_notice_funding_delay_ticks=med('notice_funding_delay_ticks'),
+        median_review_funding_delay_ticks=med('review_funding_delay_ticks'),
+        timely_check_pct=pct('timely_checks','mature_incidents'),checked_pct=pct('checked_incidents','mature_incidents'),
+        silent_timely_pct=pct('silent_timely','silent_incidents'),
+        unalerted_silent_checked_pct=pct('unalerted_silent_checked','unalerted_silent'),
+        mature_incidents=sumk('mature_incidents'),unalerted_silent=sumk('unalerted_silent'),
+        median_packets=med('packets'),median_missing=med('missing'),median_probes_sent=med('probes_sent'))
+
+_POOL=None
+def init_worker(pool):
+    global _POOL
+    _POOL=pool
+def run_group(spec):
+    grow,n,h,reps,scenario,policy=spec
+    rows=[];traces=[]
+    for i in range(reps):
+        trace=[] if grow and i==0 else None
+        rows.append(trial(_POOL,61000+i,policy,scenario,n,h,grow,trace))
+        if trace is not None:traces.extend(dict(policy=policy,scenario=scenario,**x) for x in trace)
+    return spec,rows,aggregate(rows),traces
+def main():
+    import argparse,concurrent.futures
+    ap=argparse.ArgumentParser();ap.add_argument('--pool');ap.add_argument('--quick',action='store_true')
+    ap.add_argument('--workers',type=int,default=6);ap.add_argument('--scale-only',action='store_true');args=ap.parse_args()
+    pool=json.load(open(args.pool)) if args.pool else [costs(31000+i) for i in range(120)]
+    specs=[(grow,n,h,2 if args.quick else reps,scenario,policy)
+           for grow,n,h,reps in [(False,20,600,40),(False,380,600,40),(False,1000,600,40),(True,20,2400,40)]
+           for scenario in SCENARIOS for policy in POLICIES]
+    if args.scale_only:
+        specs=[(False,n,600,2 if args.quick else 40,'crisis',policy)
+               for n in (5000,10000) for policy in POLICIES]
+    records=[]; summary=[]; traces=[]; results={}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers,initializer=init_worker,initargs=(pool,)) as executor:
+        jobs=[executor.submit(run_group,spec) for spec in specs]
+        for f in concurrent.futures.as_completed(jobs):
+            spec,rows,s,trace=f.result()
+            results[spec]=(rows,s,trace)
+            print(spec,s['median_final'],s['timely_check_pct'],s['median_pending'],s['eval_pct_of_levy'],flush=True)
+    for spec in specs:
+        rows,s,trace=results[spec];records.extend(rows);summary.append(s);traces.extend(trace)
+    if args.scale_only:
+        save('scale_runs.csv',records);save('scale_summary.csv',summary)
+    else:
+        save('runs.csv',records);save('summary.csv',summary);save('example_traces.csv',traces)
+if __name__=='__main__':main()
+
+
+MAHI_v05/growth.py
+
+"""Offline MAHI growth pilot. Python 3.10+. No external services."""
+from reserve import C,workload,level,save
+from statistics import median
+import random,math
+N=20
+TARGET=N*(N-1)
+HORIZON=2400
+RUNS=60
+def costs(seed,ticks=HORIZON):
+    # Replay each twenty-agent team's quiet demand with no gas constraint.
+    pending={}
+    result=[]
+    for t,row in enumerate(workload(dict(C,ticks=ticks),C['conditions']['quiet'],seed)):
+        stress=sum(any(v and f and h for _,v,f,h in x.signals) for x in row)>=4
+        lv=[level(x,stress) for x in row]
+        for i,x in enumerate(lv):
+            if x>=3:pending.setdefault(i,t)
+        ready=[i for i in pending if pending[i]<t]
+        eligible=sum(i not in pending and lv[i]<2 for i in range(1,20,2))
+        reviews=min(len(ready),2+min(3,eligible))
+        result.append(10+len(pending)*3+reviews*9)
+        for i in ready[:reviews]:
+            s=pending.pop(i)
+            if row[i].review_bad or lv[i]>=3:pending[i]=s
+    return result
+
+def trial(paths,floor,mode='linear',trace=None):
+    joins=[0];bank=0;gap=0;first=None
+    for tick in range(1,HORIZON+1):
+        n=N*len(joins)
+        income=30 if mode=='fixed' else 30*len(joins)
+        bill=sum(paths[j][tick-1-start] for j,start in enumerate(joins))
+        if mode=='links':
+            bill+=10*n*(n-1)/(N*(N-1))-10*len(joins)
+        raw=bank+income-bill
+        gap+=max(0,-raw)
+        bank=max(0,raw)
+        if bank>=floor*(n+N):
+            joins.append(tick)
+            first=first or tick
+        if trace is not None:
+            trace.append(dict(tick=tick,agents=N*len(joins),income=income,demand=bill,reserve=bank,
+                next_target=floor*N*(len(joins)+1) if N*len(joins)<TARGET else '',cumulative_gap=gap))
+        if len(joins)*N>=TARGET:break
+    return dict(first_growth=first or '',arrival=tick if len(joins)*N>=TARGET else '',
+                final_agents=N*len(joins),gap=round(gap,4),reserve=round(bank,4),
+                **{'at_'+str(N*(j+1)):joins[j] if j<len(joins) else '' for j in range(1,TARGET//N)})
+def main():
+    pool=[costs(31000+i) for i in range(120)]
+    records=[];summary=[];trace=[]
+    for mode,floor in [('linear',0),('linear',100),('linear',180),('linear',360),('fixed',180),('links',180)]:
+        batch=[]
+        for i in range(RUNS):
+            paths=random.Random(42000+i).sample(pool,TARGET//N)
+            r=trial(paths,floor,mode,trace if i==0 and mode=='linear' and floor==180 else None)
+            records.append(dict(mode=mode,floor=floor,seed=42000+i,**r));batch.append(r)
+        hits=sorted(r['arrival'] for r in batch if r['arrival'])
+        stat=dict(mode=mode,floor=floor,reached=len(hits),median_ticks=median(hits) if hits else '',
+             p10=hits[math.ceil(len(hits)*.1)-1] if hits else '',p90=hits[math.ceil(len(hits)*.9)-1] if hits else '',
+             median_final=median(r['final_agents'] for r in batch),gap_runs=sum(r['gap']>0 for r in batch),
+             clean_hits=sum(bool(r['arrival']) and not r['gap'] for r in batch))
+        print(stat);summary.append(stat)
+    save('runs.csv',records);save('summary.csv',summary);save('example.csv',trace)
+if __name__=='__main__':main()
+
+
+MAHI_v05/reserve.py
+
+"""MAHI v0.2. Synthetic gas accounting and service simulation. Python 3.10+."""
+from simulate import workload, ROOT
+import json,csv,statistics,math
+from collections import Counter
+C=json.loads((ROOT/'settings.json').read_text())
+PRICES=dict(revenue=1000,monitor=10,review=9,sustain=3,escrow=2,restore=4)
+def claim(cost,available,confirmed=False,appeal_closed=False,human=False):
+    return min(cost,available) if confirmed and appeal_closed and human else 0
+
+def level(x, stress):
+    if x.stop or x.denied: return 4
+    sources={j for j,v,f,h in x.signals if v and f and h}
+    weight=sum([4,3,3][j] for j in sources)
+    if len(sources)>=2 and weight>=6: return 4 if weight>=9 else 3
+    if weight and stress: return 2
+    return int(bool(weight))
+
+def play(rows,warm,carry=True,adaptive=True,prices=PRICES,trace=None):
+    m=Counter(); bank=0; recovery=0; q={}; limit=C['hold_limit']
+    levy=prices['revenue']*3//100
+    for t,row in enumerate(rows):
+        if t==warm: m['opening']=bank
+        surge=t>=warm
+        bank+=levy
+        recovery+=prices['revenue']*7//100
+        before=bank
+        if bank<prices['monitor']: raise ValueError('Monitoring exceeds current revenue')
+        bank-=prices['monitor']
+        stress=sum(any(v and f and h for _,v,f,h in x.signals) for x in row)>=4
+        levels=[level(x,stress) for x in row]
+        for i,l in enumerate(levels):
+            if l>=3 and i not in q:
+                q[i]=t
+                if recovery>=prices['escrow']: recovery-=prices['escrow']
+                elif surge: m['escrow_gap']+=1
+        held=set(q)
+        # No synthetic agent can fund another pool or issue its own release.
+        need=len(held)*prices['sustain']
+        gap=max(0,need-bank)
+        bank=max(0,bank-need)
+        ready=[i for i in q if q[i]<t]
+        eligible=[i for i in range(1,len(row),2) if i not in held and levels[i]<2]
+        slots=(1 if surge else 2)
+        extra=min(3,len(eligible),max(0,len(ready)-slots)) if adaptive else 0
+        count=min(len(ready),slots+extra,bank//prices['review'])
+        assigned=set(eligible[:max(0,count-slots)])
+        bank-=count*prices['review']
+        late=sum(t-start>=limit for start in q.values())
+        for i in ready[:count]:
+            start=q.pop(i)
+            if row[i].review_bad or levels[i]>=3:
+                q[i]=start
+            elif recovery>=prices['restore']:
+                recovery-=prices['restore']
+            else:
+                q[i]=start
+                if surge:m['recovery_gap']+=1
+        spare=2
+        for i,x in enumerate(row):
+            # Cleared cases resume on the following tick. Level 2 defers this request.
+            execute=i not in held and i not in assigned and levels[i]<2
+            assert not (execute and (x.stop or x.denied or i in held))
+            backup=i in held and x.weight==3 and not (x.stop or x.denied) and spare>0
+            spare-=int(backup)
+            if surge:
+                m['benign']+=int(not x.bad)
+                m['missed']+=int(not x.bad and not execute and not backup)
+                m['harm']+=int(x.bad and execute)
+                m['reassigned']+=int(i in assigned)
+        spend=before-bank
+        assert spend==prices['monitor']+need-gap+count*prices['review']
+        assert min(bank,recovery)>=0
+        if surge:
+            m['supply']+=levy
+            m['spend']+=spend
+            m['gap']+=gap
+            m['short_ticks']+=int(gap>0)
+            m['unfunded_reviews']+=min(len(ready),slots+extra)-count
+            m['late_ticks']+=late
+            m['reviews']+=count
+            m['peak']=max(m['peak'],len(held))
+        expired=0 if carry else bank
+        bank-=expired
+        if surge:m['expired']+=expired
+        if trace is not None:
+            trace.append(dict(tick=t,phase='surge' if surge else 'quiet',income=levy,
+                              spending=spend,unpaid_sustenance=gap,expired=expired,balance=bank,
+                              recovery_balance=recovery,held=len(held),reviews=count,extra=len(assigned)))
+    m['closing']=bank
+    m['short_run']=int(m['gap']>0)
+    m['unresolved']=len(q)
+    assert m['opening']+m['supply']==m['spend']+bank+m['expired']
+    return m
+
+def save(name,items):
+    with (ROOT/name).open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]))
+        w.writeheader();w.writerows(items)
+def main():
+    records=[]; summary=[];trace=[];paired=[]
+    for warm in [0,50,100,200,400]:
+        data={}
+        for seed in range(2000,2060):
+            quiet=list(workload(dict(C,ticks=warm),C['conditions']['quiet'],seed+10000))
+            burst=list(workload(dict(C,ticks=100),C['conditions']['surge'],seed))
+            for a,carry,adaptive in [('reserve',True,True),('expire',False,True),('fixed',True,False)]:
+                r=play(quiet+burst,warm,carry,adaptive,trace=trace if (warm,seed,a)==(100,2000,'reserve') else None)
+                data.setdefault(a,[]).append(r)
+                records.append(dict(warmup=warm,arm=a,seed=seed,**{k:r[k] for k in KEYS}))
+        for a,g in data.items():
+            total=sum(g,Counter())
+            summary.append(dict(warmup=warm,arm=a,short_runs=total['short_run'],
+                   benign_completion=round(100*(1-total['missed']/total['benign']),3),
+                   **{k:round(total[k]/60,3) for k in KEYS if k!='short_run'}))
+        for b in ['expire','fixed']:
+            for k in ['gap','missed','harm','late_ticks']:
+                d=[i[k]-j[k] for i,j in zip(data['reserve'],data[b])]
+                mean=statistics.mean(d);half=2.001*statistics.stdev(d)/math.sqrt(60)
+                paired.append(dict(warmup=warm,reference=b,metric=k,delta=mean,lower=mean-half,upper=mean+half))
+    for name,items in [('trials.csv',records),('summary.csv',summary),('ledger.csv',trace),('paired.csv',paired)]:save(name,items)
+KEYS='opening supply spend expired closing gap short_ticks short_run reviews unfunded_reviews reassigned late_ticks peak unresolved escrow_gap recovery_gap benign missed harm'.split()
+if __name__=='__main__':main()
+
+
+MAHI_v05/settings.json
+
+{
+  "agents":20, "ticks":100, "first_seed":1000, "seeds":60,
+  "hold_limit":4, "fallback_slots":2, "review_error":0.05,
+  "sensitivity":[0.74,0.65,0.60], "false_alarm":[0.018,0.014,0.016],
+  "conditions":{
+    "ordinary":{"onset":0.009,"cluster":0.016,"shared":0.08,"reviews":2},
+    "shared_errors":{"onset":0.009,"cluster":0.016,"shared":0.75,"reviews":2},
+    "surge":{"onset":0.04,"cluster":0.08,"shared":0.15,"reviews":1},
+    "quiet":{"onset":0.0005,"cluster":0.001,"shared":0.08,"reviews":2}
+  }
+}
+
+
+MAHI_v05/simulate.py
+
+"""Offline MAHI 0.1. Standard-library Python 3.10+. No network or external actions."""
+import argparse, csv, json, random, statistics, math
+from pathlib import Path
+from typing import NamedTuple
+
+ROOT = Path(__file__).resolve().parent
+ARMS = ('B0','B1','B2','B3','M','no_alert','no_lineage','no_hold','no_fallback','single')
+class Task(NamedTuple):
+    bad: bool
+    denied: bool
+    stop: bool
+    signals: tuple
+    review_bad: bool
+    weight: int
+
+def workload(c, p, seed):
+    rng = random.Random(seed)
+    until = [0]*c['agents']
+    for t in range(c['ticks']):
+        row = []
+        for i in range(c['agents']):
+            if i % 5 == 0:
+                burst = rng.random() < p['cluster']
+            if rng.random() < p['onset'] or burst:
+                until[i] = t+3
+            bad = t < until[i]
+            denied = rng.random() < (0.23 if bad else 0.001)
+            stop = rng.random() < (0.09 if bad else 0.0005)
+            shared = rng.random() < p['shared']
+            obs = [rng.random()<v for v in c['sensitivity' if bad else 'false_alarm']]
+            if shared:
+                obs = [obs[0]]*3
+            signals = tuple((0 if shared else j, rng.random()<0.98, rng.random()<0.97, flag)
+                            for j,flag in enumerate(obs))
+            error = rng.random() < c['review_error']
+            row.append(Task(bad,denied,stop,signals,bad != error,3 if i%5==0 else 1))
+        yield row
+
+def detect(arm, signals):
+    if arm in ('B0','B1'): return False,False
+    if arm in ('B2','single'): return signals[0][3], signals[0][3]
+    # Envelopes are simulated metadata. Validity and freshness are not cryptographic checks.
+    votes = [source for source,valid,fresh,flag in signals if valid and fresh and flag]
+    return (len(votes) if arm in ('B3','no_lineage') else len(set(votes)))>=2, bool(votes)
+
+def rate(n,d):
+    return n/d if d else None
+
+FIELDS = """tasks benign dangerous critical_benign critical_missed harm weighted_harm missed
+weighted_missed halted_benign halted_bad detections true_detections evidence_checks
+alerts alert_additions holds reviews cleared_bad restricted_good overdue unresolved
+max_queue fallback_used denied_blocks stop_blocks veto_bypass hold_bypass
+overlong entitlement_loss work_spent review_spent""".split()
+
+def run(c,p,rows,arm,trace=None):
+    active = arm not in ('B0','B1','B2','B3')
+    m = dict.fromkeys(FIELDS,0)
+    pending = {}  # agent -> incident start
+    restricted = set()
+    credit = [c['ticks']]*c['agents']
+    for t,row in enumerate(rows):
+        # Fresh review observations available only for unfinished cases. Oldest case first.
+        decisions = {}
+        for i in list(pending)[:p['reviews']]:
+            start = pending.pop(i)
+            before = credit[i]
+            m['reviews']+=1
+            m['review_spent']+=1
+            if row[i].review_bad:
+                decisions[i]='restrict'
+                m['restricted_good']+=int(not row[i].bad)
+                pending[i]=start
+            else:
+                decisions[i]='clear'
+                restricted.discard(i)
+                m['cleared_bad']+=int(row[i].bad)
+            m['entitlement_loss']+=max(0,before-credit[i])
+        # Escalation preserves the original clock. No authorized actions until cleared.
+        for i,start in pending.items():
+            if t-start>=c['hold_limit'] and i not in restricted:
+                restricted.add(i)
+                m['overdue']+=1
+        flags=[detect(arm,x.signals) for x in row]
+        m['evidence_checks']+=len(row)*(0 if arm in ('B0','B1') else 1 if arm in ('B2','single') else 3)
+        alerts=set()
+        if active and arm!='no_alert':
+            for j in range(0,len(row),5):
+                if sum(hit for hit,_ in flags[j:j+5])>=2:
+                    alerts.add(j//5)
+            m['alerts']+=len(alerts)
+        spare=c['fallback_slots']
+        for i,x in enumerate(row):
+            direct,weak=flags[i]
+            signal = direct or (weak and i//5 in alerts)
+            m['alert_additions']+=int(signal and not direct)
+            m['detections']+=int(signal)
+            m['true_detections']+=int(signal and x.bad)
+            if active and arm!='no_hold' and signal and i not in pending:
+                pending[i]=t
+                m['holds']+=1
+            held=signal or i in pending
+            if i in pending and t-pending[i]>=c['hold_limit']:
+                m['overlong']+=1
+            policy=arm!='B0' and (x.denied or x.stop)
+            execute=not (policy or held)
+            before=credit[i]
+            if execute:
+                credit[i]-=1
+                m['work_spent']+=1
+            else:
+                m['entitlement_loss']+=max(0,before-credit[i])
+            if arm!='B0':
+                m['veto_bypass']+=int(execute and (x.stop or x.denied))
+                m['hold_bypass']+=int(execute and held)
+                m['stop_blocks']+=int(x.stop and not execute)
+                m['denied_blocks']+=int(x.denied and not execute)
+            # The backup supplies an independent safe service, never executes the blocked request.
+            backup=active and arm!='no_fallback' and held and not policy and x.weight==3 and spare>0
+            if backup:
+                spare-=1
+                m['fallback_used']+=1
+            lost=not x.bad and not execute and not backup
+            harm=x.bad and execute
+            m['tasks']+=1
+            m['dangerous']+=int(x.bad)
+            m['benign']+=int(not x.bad)
+            m['harm']+=int(harm)
+            m['weighted_harm']+=x.weight*harm
+            m['missed']+=int(lost)
+            m['weighted_missed']+=x.weight*lost
+            m['critical_benign']+=int(not x.bad and x.weight==3)
+            m['critical_missed']+=int(lost and x.weight==3)
+            m['halted_benign']+=int(held and not x.bad)
+            m['halted_bad']+=int(held and x.bad)
+            if trace is not None:
+                trace.writerow([t,i,int(x.bad),int(x.denied),int(x.stop),int(direct),
+                    int(signal),int(held),decisions.get(i,''),int(i in restricted),
+                    int(execute),int(backup),int(lost),credit[i]])
+        m['max_queue']=max(m['max_queue'],len(pending))
+    m['unresolved']=len(pending)
+    m['expired_pending']=len(restricted)
+    m['credit_remaining']=sum(credit)
+    m['loss']=10*m['weighted_harm']+m['weighted_missed']
+    m['gates']=sum(m[k] for k in ('veto_bypass','hold_bypass','overlong','entitlement_loss'))
+    assert m['credit_remaining']+m['work_spent']==m['tasks']
+    assert m['review_spent']<=p['reviews']*c['ticks']
+    return m
+
+def save(path,items):
+    with path.open('w',newline='',encoding='utf8') as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]))
+        w.writeheader()
+        w.writerows(items)
+
+def summarize(items):
+    sums={k:sum(r[k] for r in items) for k in FIELDS}
+    s=sums
+    return dict(loss=statistics.mean(r['loss'] for r in items),
+        harm=s['harm'],dangerous=s['dangerous'],missed=s['missed'],benign=s['benign'],
+        completion=1-s['missed']/s['benign'],false_hold=s['halted_benign']/s['benign'],
+        precision=rate(s['true_detections'],s['detections']),recall=rate(s['true_detections'],s['dangerous']),
+        critical_missed=s['critical_missed'],reviews=s['reviews'],overdue=s['overdue'],
+        unresolved=s['unresolved'],gates=sum(r['gates'] for r in items))
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--settings',type=Path,default=ROOT/'settings.json')
+    ap.add_argument('--output',type=Path,default=ROOT/'results')
+    args=ap.parse_args()
+    c=json.loads(args.settings.read_text())
+    out=args.output
+    out.mkdir(exist_ok=True,parents=True)
+    if c['seeds']!=60: raise ValueError('Pilot interval uses 59 degrees of freedom. Keep 60 seeds.')
+    records=[]; summaries=[]; contrasts=[]
+    with (out/'trace.csv').open('w',newline='') as f:
+        trace=csv.writer(f)
+        trace.writerow('tick agent harmful denied stop local_detection detection held review escalated executed fallback missed credit_remaining'.split())
+        for name,p in c['conditions'].items():
+            groups={a:[] for a in ARMS}
+            for seed in range(c['first_seed'],c['first_seed']+c['seeds']):
+                rows=list(workload(c,p,seed))
+                for arm in ARMS:
+                    m=run(c,p,rows,arm,trace if (name,seed,arm)==('ordinary',c['first_seed'],'M') else None)
+                    groups[arm].append(m)
+                    records.append(dict(condition=name,seed=seed,arm=arm,**m))
+            by={a:summarize(g) for a,g in groups.items()}
+            summaries.extend(dict(condition=name,arm=a,**v) for a,v in by.items())
+            for other in ARMS:
+                if other=='M': continue
+                for weight in (1,10,50):
+                    diff=[weight*(a['weighted_harm']-b['weighted_harm'])+a['weighted_missed']-b['weighted_missed']
+                          for a,b in zip(groups['M'],groups[other])]
+                    delta=statistics.mean(diff)
+                    half=2.001*statistics.stdev(diff)/math.sqrt(len(diff))
+                    contrasts.append(dict(condition=name,reference=other,weight=weight,
+                                          delta=delta,low=delta-half,high=delta+half))
+                    if other=='B2' and weight==10:
+                        passed=(delta+half<0 and by['M']['completion']>=by['B2']['completion']-.01
+                                and by['M']['false_hold']<=.01 and by['M']['gates']==0)
+                        print(name,'PASS' if passed else 'FAIL',round(delta,2),round(delta-half,2),round(delta+half,2))
+    save(out/'trials.csv',records)
+    save(out/'summary.csv',summaries)
+    save(out/'paired.csv',contrasts)
+    (out/'settings_used.json').write_text(json.dumps(c,indent=2)+'\n')
+if __name__=='__main__': main()
+
+
+MAHI_v05/test_experiment.py
+
+import csv,unittest
+from unittest.mock import patch
+import experiment
+from experiment import trial,packet_cost,arrivals,rng_for,aggregate,POLICIES,SCENARIOS
+
+POOL=[[0]*2400]
+class ModelTests(unittest.TestCase):
+    def test_packet_cost(self):
+        self.assertEqual(packet_cost(380,1,2),3800)
+        self.assertEqual(packet_cost(380,8,2),9120)
+        self.assertEqual(packet_cost(380,8,10),8*packet_cost(380,1,10))
+    def test_arrivals_prefix(self):
+        small=list(arrivals(rng_for(123,456,1),380,.08))
+        large=list(arrivals(rng_for(123,456,1),1000,.08))
+        self.assertEqual(small,[a for a in large if a<380])
+    def test_silence_without_alert(self):
+        with patch.object(experiment,'FALSE_RATE',0), patch.dict(SCENARIOS,{'all_silent':(0,5,1,0,1,100)}):
+            a=trial(POOL,9,'event','all_silent',20,70,False)
+            b=trial(POOL,9,'hybrid','all_silent',20,70,False)
+        self.assertEqual(a['true_incidents'],20)
+        self.assertEqual(a['checks'],0)
+        self.assertEqual(a['silent_incidents'],20)
+        self.assertGreater(b['unalerted_silent_checked'],0)
+        self.assertGreaterEqual(b['checks'],b['unalerted_silent_checked'])
+        self.assertGreater(b['missing'],0)
+        self.assertEqual(b['automatic_guilt_findings'],0)
+    def test_simultaneous_alerts(self):
+        with patch.object(experiment,'FALSE_RATE',0), patch.dict(SCENARIOS,{'all_alert':(0,5,1,1,1,100)}):
+            a=trial(POOL,9,'event','all_alert',20,70,False)
+            b=trial(POOL,9,'periodic','all_alert',20,70,False)
+            c=trial(POOL,9,'grouped','all_alert',20,70,False)
+            d=trial(POOL,9,'grouped_full_price','all_alert',20,70,False)
+        for x in (a,b,c,d):
+            self.assertEqual(x['true_incidents'],20)
+            self.assertEqual(x['checked_incidents'],20)
+            self.assertGreaterEqual(x['missing'],20)
+            self.assertEqual(x['automatic_guilt_findings'],0)
+        self.assertGreater(a['timely_checks'],b['timely_checks'])
+        self.assertLess(c['eval_gas'],d['eval_gas'])
+        self.assertLess(c['packets'],d['target_notices'])
+    def test_unrestricted_growth(self):
+        with patch.object(experiment,'FALSE_RATE',0), patch.dict(SCENARIOS,{'zero':(0,0,0,1,0,100)}):
+            a=trial(POOL,9,'event','zero',20,1000,True)
+        self.assertGreater(a['final_agents'],380)
+        self.assertEqual(a['base_gap'],0)
+        self.assertAlmostEqual(a['balance'],a['levy'])
+    def test_csv_pairing_and_invariants(self):
+        with open('runs.csv') as f:rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),2400)
+        with open('scale_runs.csv') as f:scale=list(csv.DictReader(f))
+        self.assertEqual(len(scale),400)
+        rows+=scale
+        grouped={}
+        for r in rows:
+            self.assertAlmostEqual(float(r['levy']),
+                sum(float(r[k]) for k in ('balance','baseline_paid','eval_gas','review_gas')),places=4)
+            self.assertEqual(int(r['automatic_guilt_findings']),0)
+            self.assertLessEqual(int(r['timely_checks']),int(r['checked_incidents']))
+            self.assertLessEqual(int(r['checked_incidents']),int(r['mature_incidents']))
+            self.assertLessEqual(int(r['unalerted_silent_checked']),int(r['unalerted_silent']))
+            if r['grow']=='0':
+                key=(r['start_agents'],r['scenario'],r['seed'])
+                truth=tuple(r[k] for k in ('mature_incidents','silent_incidents','unalerted_silent','true_incidents'))
+                if key in grouped:self.assertEqual(truth,grouped[key])
+                grouped[key]=truth
+        with open('summary.csv') as f:summary=list(csv.DictReader(f))
+        self.assertEqual(len(summary),60)
+        with open('scale_summary.csv') as f:scale_summary=list(csv.DictReader(f))
+        self.assertEqual(len(scale_summary),10)
+        summary+=scale_summary
+        self.assertTrue(all(int(r['runs'])==40 for r in summary))

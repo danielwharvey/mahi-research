@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSE v0.1 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-127.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Simulation engine and replication</a></p><h1>MSE v0.1</h1><p>PY · 2 KB · <a download href="files/MAHI_MSE_v0.1.py">Download file</a></p><pre><code>&quot;&quot;&quot;MAHI MSE v0.1: deterministic aggregate economic scenario, not live agents.&quot;&quot;&quot;
+import argparse, csv, math
+
+def simulate(initial=10000, cap=1000000, cycles=459, revenue=10., work=5., infra=.4, recovery=.2, immune=2., duty=1., qualified_fraction=.02, min_reserve=0.):
+    rates=(.60,.08,.05,.27)
+    reserves=[0.,0.,0.,0.]; n=initial; rows=[]
+    for cycle in range(cycles+1):
+        qualified=int(n*qualified_fraction)
+        staffed=qualified&gt;=198
+        active=18 if staffed else 0
+        income=(n-active)*revenue
+        costs=[(n-active)*work,n*infra+active*duty,n*recovery,n*immune]
+        balances=[income*r-c for r,c in zip(rates,costs)]
+        feasible=staffed and all(a+b&gt;=min_reserve for a,b in zip(reserves,balances))
+        # Deficits are reported as unmet obligations, not borrowed from other funds.
+        unmet=[max(0.,-a-b) for a,b in zip(reserves,balances)]
+        reserves=[max(0.,a+b) for a,b in zip(reserves,balances)]
+        target=min(cap,math.floor(initial*2**((cycle+1)/69)))
+        # No catch-up surge: growth bounded by next cycle&#x27;s proportional target.
+        admitted=min(cap-n,max(0,math.floor(n*(2**(1/69)-1)))) if feasible else 0
+        rows.append(dict(cycle=cycle,population=n,qualified_proxy=qualified,cac_staffed_proxy=staffed,revenue=income,work_balance=balances[0],infra_balance=balances[1],recovery_balance=balances[2],immune_balance=balances[3],infra_reserve=reserves[1],recovery_reserve=reserves[2],immune_reserve=reserves[3],unmet=sum(unmet),admitted_next=admitted,ideal_next=target))
+        n+=admitted
+    return rows
+
+if __name__==&#x27;__main__&#x27;:
+    p=argparse.ArgumentParser(description=__doc__)
+    for name,default in [(&#x27;initial&#x27;,10000),(&#x27;cap&#x27;,1000000),(&#x27;cycles&#x27;,459),(&#x27;revenue&#x27;,10.),(&#x27;work&#x27;,5.),(&#x27;infra&#x27;,.4),(&#x27;recovery&#x27;,.2),(&#x27;immune&#x27;,2.),(&#x27;duty&#x27;,1.),(&#x27;qualified_fraction&#x27;,.02),(&#x27;min_reserve&#x27;,0.)]:
+        p.add_argument(&#x27;--&#x27;+name.replace(&#x27;_&#x27;,&#x27;-&#x27;),type=type(default),default=default)
+    p.add_argument(&#x27;--output&#x27;,default=&#x27;mahi_results.csv&#x27;); args=vars(p.parse_args()); output=args.pop(&#x27;output&#x27;)
+    if args[&#x27;initial&#x27;]&lt;1 or args[&#x27;cap&#x27;]&lt;args[&#x27;initial&#x27;] or args[&#x27;cycles&#x27;]&lt;0 or not 0&lt;=args[&#x27;qualified_fraction&#x27;]&lt;=1 or any(args[k]&lt;0 for k in (&#x27;revenue&#x27;,&#x27;work&#x27;,&#x27;infra&#x27;,&#x27;recovery&#x27;,&#x27;immune&#x27;,&#x27;duty&#x27;,&#x27;min_reserve&#x27;)): p.error(&#x27;Invalid scenario parameters&#x27;)
+    rows=simulate(**args)
+    with open(output,&#x27;w&#x27;,newline=&#x27;&#x27;) as f:
+        w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+    print(rows[0]);print(rows[-1])
+</code></pre><details><summary>SHA-256 of this download</summary><code>c416e30c33a9207c4de4eebdca654b4ce3359dd6ff6923b4ee10fd8727289628</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

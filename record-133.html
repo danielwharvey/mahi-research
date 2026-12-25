@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Routing Recovery v0.7 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-133.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p><a href="library.html">Research library</a></p><h1>Routing Recovery v0.7</h1><p>Text edition · Original formatting, binary attachments and separate data files omitted</p><a download href="files/MAHI_Routing_Recovery_v0.7-public-text.txt">Download text</a><pre><code>
+
+v07/sim.py
+
+import random,csv,statistics,itertools
+from pathlib import Path
+ROOT=Path(__file__).parent
+# 1 root, 4 regions, 20 domains; three candidates and three independent lease voters per jurisdiction.
+PARENTS=[None]+[0]*4+[1+i//5 for i in range(20)]
+N=len(PARENTS); T=240
+
+def run(seed,scenario,fenced,selective):
+ r=random.Random(seed); down=[[0]*3 for _ in range(N)]; active=[0]*N; lease=[0]*N; expiry=[0]*N; reserve=0; cost=0; denied=0; overlap=0; healthy_lost=0; affected_lost=0; affected_total=0; restored=0; failovers=0; partition=[0]*N; pending=set(); minreserve=0; unfunded=0
+ for t in range(T):
+  # fixed random draws independent of policy; healthy work yields 100 gas/tick, recovery receives 7.
+  reserve+=7
+  for j in range(N):
+   for k in range(3):
+    if r.random()&lt;(.002 if scenario==&#x27;ordinary&#x27; else .008): down[j][k]=max(down[j][k],t+r.randint(4,15)); pending.add((j,k))
+   if r.random()&lt;(.001 if scenario==&#x27;ordinary&#x27; else .012): partition[j]=max(partition[j],t+r.randint(4,12))
+  if scenario==&#x27;simultaneous&#x27; and t in (50,120,180):
+   for j in (0,1,2,5,6,10): down[j][0]=t+12; pending.add((j,0)); partition[j]=t+8
+  # recovery costs 12 per candidate, including validation; no debt or immune borrowing
+  for j,k in sorted(pending):
+   if down[j][k]&lt;=t:
+    if reserve&gt;=12: reserve-=12;cost+=12;pending.remove((j,k))
+    else: unfunded+=1
+  valid=[]
+  for j in range(N):
+   eligible=[k for k in range(3) if down[j][k]&lt;=t and (j,k) not in pending]
+   split=partition[j]&gt;t
+   # partition isolates preferred candidate from majority; majority side has candidates 1,2.
+   majority=[k for k in eligible if not split or k!=0]
+   old=active[j]; desired=min(majority,default=-1)
+   if fenced:
+    # exclusive quorum lease, 3 ticks; old holder cannot be replaced before expiry.
+    if t&gt;=expiry[j]: lease[j]=desired; expiry[j]=t+3 if desired&gt;=0 else t+1
+    holder=lease[j]; live=[holder] if holder in eligible else []
+   else:
+    live=([0] if split and 0 in eligible else [])+([desired] if desired&gt;=0 else [])
+   if len(live)&gt;1: overlap+=1
+   active[j]=min(live,default=-1)
+   if old&gt;=0 and active[j]&gt;=0 and old!=active[j]:
+    if active[j]==0: restored+=1
+    else: failovers+=1
+   valid.append(len(live)==1)
+  # 20 local routes + 20 regional uplinks + 4 root uplinks; each independent route depends on its own captain.
+  affected=[not valid[j] for j in range(5,25)]+[not(valid[j] and valid[PARENTS[j]]) for j in range(5,25)]+[not(valid[j] and valid[0]) for j in range(1,5)]
+  a=sum(affected); affected_total+=a; affected_lost+=a
+  if a and not selective: healthy_lost+=len(affected)-a
+  minreserve=min(minreserve,reserve)
+ return dict(seed=seed,scenario=scenario,fenced=fenced,selective=selective,overlap=overlap,healthy_lost=healthy_lost,affected_lost=affected_lost,route_ticks=T*44,restored=restored,failovers=failovers,recovery_cost=cost,reserve=reserve,unfunded=unfunded,pending_end=len(pending))
+
+def main():
+ rows=[run(s,c,f,p) for c,f,p,s in itertools.product([&#x27;ordinary&#x27;,&#x27;partition&#x27;,&#x27;simultaneous&#x27;],[False,True],[False,True],range(100))]
+ with (ROOT/&#x27;runs.csv&#x27;).open(&#x27;w&#x27;) as f: w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+ for c,f,p in itertools.product([&#x27;ordinary&#x27;,&#x27;partition&#x27;,&#x27;simultaneous&#x27;],[False,True],[False,True]):
+  x=[a for a in rows if (a[&#x27;scenario&#x27;],a[&#x27;fenced&#x27;],a[&#x27;selective&#x27;])==(c,f,p)]; print(c,f,p,*[round(statistics.mean(a[k] for a in x),2) for k in [&#x27;overlap&#x27;,&#x27;healthy_lost&#x27;,&#x27;affected_lost&#x27;,&#x27;recovery_cost&#x27;,&#x27;reserve&#x27;,&#x27;unfunded&#x27;,&#x27;restored&#x27;]])
+ assert all(a[&#x27;overlap&#x27;]==0 for a in rows if a[&#x27;fenced&#x27;]); assert all(a[&#x27;healthy_lost&#x27;]==0 for a in rows if a[&#x27;selective&#x27;]); assert all(a[&#x27;reserve&#x27;]&gt;=0 for a in rows); assert all(a[&#x27;reserve&#x27;]+a[&#x27;recovery_cost&#x27;]==7*T for a in rows)
+if __name__==&#x27;__main__&#x27;:main()
+
+
+v07/README.md
+
+# MAHI v0.7 — isolated routing recovery pilot
+Run `python sim.py` (standard library). 100 matched seeds per 12 conditions, 240 ticks, 25 jurisdictions (1 root, 4 regions, 20 domains), 3 candidates each. Four policies: exclusive lease vs unfenced local election, selective withdrawal vs global withdrawal. 44 abstract route dependencies. Priority 0 is preferred, 1 and 2 standby. Partition isolates preferred candidate from a modeled majority; exclusive 3-tick leases are serialized by an ideal authority, not an implemented distributed consensus protocol. A valid old lease can survive partition until expiry. Recovered candidates are eligible only after a modeled repair interval and 12 gas payment for remediation/validation. Preferred candidate resumes on lease renewal. Restoration count measures direct active standby-to-preferred transitions only. Failure probabilities per candidate/tick .002 ordinary, .008 stressed; partition probabilities per jurisdiction .001 ordinary, .012 stressed. Simultaneous scenario adds six preferred failures at ticks 50,120,180. Recovery revenue 7 gas/tick from assumed 100 gross, zero initial reserve; no borrowing. 3% levy unchanged conceptually but immune workload, real revenue feedback, growth and routing packet propagation are not modeled. Unfunded is candidate-ticks waiting for recovery payment, not unique cases. Overlap is jurisdiction-ticks with competing claims; affected routes are unavailable or ambiguous in this model. Healthy lost is additional route-ticks withdrawn by global policy. Selective withdrawal assumes perfect dependency information. Four assertions check exclusivity, no collateral withdrawals, nonnegative balances and accounting conservation; these are model checks, not protocol proofs. This is a standalone pilot, not an integration into v0.6. No membership cap is proposed; topology is fixed for controlled comparison. Next test should implement actual quorum votes, persistent fencing at receivers, clock bounds, stale messages, Byzantine voters, topology propagation and variable revenue/growth.
+
+
+v07/summary.txt
+
+ordinary False False 47.28 1758.58 124.62 410.76 1269.24 0 11.08
+ordinary False True 47.28 0 124.62 410.76 1269.24 0 11.08
+ordinary True False 0 460.94 32.3 410.76 1269.24 0 16.39
+ordinary True True 0 0 32.3 410.76 1269.24 0 16.39
+partition False False 500.6 7990.96 1342.76 1517.16 162.84 87.14 41.41
+partition False True 500.6 0 1342.76 1517.16 162.84 87.14 41.41
+partition True False 0 1876.39 144.53 1517.16 162.84 87.14 90.91
+partition True True 0 0 144.53 1517.16 162.84 87.14 90.91
+simultaneous False False 467.29 7956.91 1294.53 1639.08 40.92 441.87 54.38
+simultaneous False True 467.29 0 1294.53 1639.08 40.92 441.87 54.38
+simultaneous True False 0 2427.69 208.79 1639.08 40.92 441.87 98.04
+simultaneous True True 0 0 208.79 1639.08 40.92 441.87 98.04
+</code></pre></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

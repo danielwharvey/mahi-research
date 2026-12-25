@@ -1,0 +1,80 @@
+"""Synthetic individual lifecycle simulator; no live AI, cryptography or human approvals.
+MSE 0.2.1. Requires numpy. Total human deposit in gas, split once before day 1.
+Reproduce the funded example with
+python MAHI_MSE_v0.2.1.py --human-deposit 9000000 --failure .02 --compromise .005 --immune 3
+Use --human-deposit 0 for the unfunded control. The opening deposit is excluded
+from earned revenue. Unfunded costs are recorded without reducing detection.
+ One cycle = one day for this experiment only.
+"""
+import argparse,csv,math
+import numpy as np
+
+def simulate(seed=42,cycles=459,initial=10000,cap=1000000,failure=.001,compromise=.0002,immune=2.,bootstrap=40,human_deposit=0.):
+    rng=np.random.default_rng(seed)
+    # Array index is persistent simulation identity. 0 active, 1 failed, 2 contained.
+    state=np.zeros(cap,np.int8); remaining=np.zeros(cap,np.int16)
+    history=np.zeros(cap,np.int64); discipline=np.arange(cap,dtype=np.int32)%6
+    cooldown=np.zeros(cap,np.int32); council=np.array([],dtype=np.int64)
+    # Synthetic pre-existing work records, not evidence of real qualification.
+    for d in range(6): history[d:6*bootstrap:6]=65536
+    n=initial; reserve=np.zeros(4); rows=[]; carry=0.; total_fail=total_halt=total_recovered=0
+    rates=np.array([.60,.08,.05,.27]); growth=2**(1/69)-1
+    if not math.isfinite(human_deposit) or human_deposit < 0:
+        raise ValueError("Expected a finite nonnegative human deposit")
+    reserve = human_deposit * rates
+    for day in range(1,cycles+1):
+        if (day-1)%7==0:
+            cooldown[council]=day+69; council=np.array([],dtype=np.int64)
+        # Recovery is paid before progress; no unfunded countdown.
+        active=np.flatnonzero(state[:n]==0)
+        draw=rng.random(len(active)); failed=active[draw<failure]; halted=active[(draw>=failure)&(draw<failure+compromise)]
+        state[failed]=1; remaining[failed]=3; state[halted]=2; remaining[halted]=5
+        total_fail+=len(failed); total_halt+=len(halted)
+        # Unavailable representatives lose simulated credentials; cooldown starts now.
+        removed=council[state[council]!=0]; cooldown[removed]=day+69; council=council[state[council]==0]
+        # Random appointment is explicitly a proxy, not a collective election.
+        for d in range(6):
+            need=3-int(np.sum(discipline[council]==d))
+            if need:
+                pool=np.flatnonzero((state[:n]==0)&(history[:n]>=65536)&(discipline[:n]==d)&(cooldown[:n]<=day))
+                pool=np.setdiff1d(pool,council,assume_unique=True)
+                if len(pool)>=need: council=np.append(council,rng.choice(pool,need,replace=False))
+        productive=np.flatnonzero(state[:n]==0); productive=np.setdiff1d(productive,council,assume_unique=True)
+        tasks=rng.poisson(10,len(productive)); income=float(tasks.sum()); costs=np.array([income*.5,n*.4+len(council),0.,n*immune])
+        opening = float(reserve[3])
+        reserve+=income*rates
+        # Pay work, infrastructure and immune obligations; record any shortfall.
+        unmet=np.maximum(costs-reserve,0); reserve-=np.minimum(costs,reserve)
+        reserve[3]=round(float(reserve[3]), 8)
+        unmet[3]=round(float(unmet[3]), 8)
+        if unmet[0]==0: history[productive]+=tasks
+        # Recovery budget: ordinary failures and contained agents cost 2 gas/day.
+        waiting=np.flatnonzero(state[:n]!=0); affordable=min(len(waiting),int(reserve[2]//2)); funded=waiting[:affordable]
+        reserve[2]-=2*affordable; remaining[funded]-=1
+        restored=funded[remaining[funded]==0]; state[restored]=0; total_recovered+=len(restored)
+        unmet[2]=2*(len(waiting)-affordable)
+        qualified=int(np.count_nonzero(history[:n]>=65536)); available=int(np.count_nonzero(state[:n]==0))
+        healthy=bool(np.all(unmet<1e-8) and len(council)==18 and available/n>=.98)
+        # Admission costs 1 gas per new agent from infrastructure (synthetic assumption).
+        carry=carry+n*growth if healthy else 0.; proposed=min(cap-n,int(carry)) if healthy else 0
+        admitted=min(proposed,int(reserve[1]//1)); carry=carry-int(carry) if healthy else 0.
+        reserve[1]-=admitted; before=n; n+=admitted
+        assert np.all(reserve>=-1e-7) and len(np.unique(council))==len(council)
+        assert n<=cap and total_fail+total_halt-total_recovered==np.count_nonzero(state[:n])
+        rows.append(dict(cycle=day,
+            human_deposit=human_deposit if day==1 else 0.,
+            immune_deposit=human_deposit*rates[3] if day==1 else 0.,
+            immune_opening=opening, immune_from_work=round(income*rates[3],2),
+            immune_required=costs[3], immune_unfunded=unmet[3],
+            population=n,productive=len(productive),qualified=qualified,council=len(council),failures=len(failed),containments=len(halted),restored=len(restored),unavailable=int(np.count_nonzero(state[:n])),admitted=admitted,healthy=int(healthy),revenue=income,work_reserve=reserve[0],infra_reserve=reserve[1],recovery_reserve=reserve[2],immune_reserve=reserve[3],unmet=float(unmet.sum()),total_failures=total_fail,total_containments=total_halt,total_restored=total_recovered))
+    return rows
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for k,v in dict(seed=42,cycles=459,initial=10000,cap=1000000,failure=.001,compromise=.0002,immune=2.,bootstrap=40,human_deposit=0.).items(): p.add_argument('--'+k.replace('_','-'),type=type(v),default=v)
+    p.add_argument('--output',default='mahi_v021.csv'); a=vars(p.parse_args()); out=a.pop('output')
+    if not (a['cap']>=a['initial']>=6*a['bootstrap'] and a['initial']>0 and a['cycles']>0 and 0<=a['failure'] and 0<=a['compromise'] and a['failure']+a['compromise']<=1 and a['immune']>=0 and a['bootstrap']>=0): p.error('invalid scenario')
+    rows=simulate(**a)
+    with open(out,'w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+    print(rows[-1]); print('healthy cycles',sum(r['healthy'] for r in rows))

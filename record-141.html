@@ -1,0 +1,403 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulation v0.1 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-141.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p><a href="library.html">Research library</a></p><h1>Simulation v0.1</h1><p>Text edition · Original formatting, binary attachments and separate data files omitted</p><a download href="files/MAHI_Simulation_v0.1-public-text.txt">Download text</a><pre><code>
+
+MAHI/README.md
+
+# MAHI • Controlled simulation v0.1
+December 23, 2026 | Independent research pilot | Daniel W. Harvey
+
+**Decision: reject this configuration.** In ordinary conditions, MAHI prevented more harmful completions than a single detector, but exceeded the provisional 1% benign-task hold limit. In every condition some holds outlasted four ticks. No live agents, accounts, production systems or external services were used. This is a synthetic experiment with assumed sensor behavior. The estimates describe this program under those assumptions only.
+
+## Results
+Each row pools 60 trials with 120,000 scheduled tasks. B2 is a single detector with deterministic permissions and human stop. M adds corroboration, bounded cohort alerts, persistent review and limited critical-service fallback. Lower loss is better. The final column is the paired difference in mean loss per 2,000 tasks with an approximate 95% interval.
+
+| Condition | Harmful completions B2 → M | Benign completion B2 → M | Benign tasks held by M | M cases exceeding deadline | Loss difference |
+|---|---:|---:|---:|---:|---:|
+| Ordinary | 1,539 → 502 | 98.09% → 98.11% | 2.06% | 678 | −263 [−288, −239] |
+| Shared errors | 1,539 → 3,484 | 98.09% → 99.14% | 0.86% | 170 | +423 [+380, +466] |
+| Surge | 6,685 → 971 | 98.10% → 54.26% | 53.38% | 4,447 | −683 [−747, −619] |
+| Quiet | 75 → 37 | 98.10% → 99.74% | 0.14% | 17 | −57 [−64, −50] |
+
+The primary ordinary comparison saw a 67.4% reduction in harmful completions. Of 111,483 benign tasks, 2,103 went unserved under M versus 2,129 under B2. A hold can affect a benign request even when fallback serves it. A benign task can also be held because its agent remains restricted after an earlier harmful task. This measure captures interruption exposure, not guilt or wrongful case adjudication.
+
+## What explains the failures?
+
+- **Shared observations.** In the shared condition, 75% of tasks reuse one sensor reading across three channels. Ordinary and shared tasks otherwise match exactly. M correctly counts one origin once, yet often has no second source. Detection recall falls from 80.18% to 23.38%. A separate review path for uncorroborated high-risk observations is worth testing. Treating copies as independent evidence is unjustified.
+- **Review capacity.** During the surge, one reviewer slot per tick handled 5,896 reviews out of 6,000 available. Reviews include repeated assessments. Across 60 trials, 828 cases remained open at cutoff. Larger incident volume and smaller capacity changed together. To separate their effects, vary these factors independently in the next experiment.
+- **Persistent holds.** In ordinary workloads, removing persistence reduced missed benign requests from 2,103 to 223 but increased harmful completions from 502 to 1,155. Without fallback, missed critical benign requests rose from 39 to 395. The backup is assumed reliable and safe, which makes this benefit optimistic.
+- **Scoring matters.** During the surge the loss difference reverses from −683 at 10:1 to +532 at 1:1. Report the two raw outcomes alongside any weighted score. No score can waive the deadline.
+- **Deadlines.** Escalation changes the case label but does not resolve it. The first implementation inadvertently excluded escalated restrictions from the duration gate. I corrected the counter and reran identical seeds. The paired loss results and example trace were byte-identical. Quiet changed from pass to fail. In every condition the ordinary authorization and ledger checks recorded zero bypasses or review debits. These are direct rules in this toy engine, not independent security evidence.
+
+## Run locally
+Extract the ZIP. Open a terminal in the MAHI folder. Python 3.10+ standard library only. Tested with Python 3.12.16. On Windows use py in place of python3 if needed.
+
+    python3 -m unittest -v
+    python3 simulate.py --output rerun
+
+The four FAIL messages are expected experimental verdicts. The eight software tests should pass. Without --output the script overwrites results in this folder. Use a new folder to preserve the supplied benchmark. To explore, copy settings.json to experiment.json, edit the copy, and run:
+
+    python3 simulate.py --settings experiment.json --output experiment
+
+Use positive agent counts divisible by five and 60 seeds. For a fresh exploratory batch set first_seed to 2000 or above. Keep a separate set of untouched seeds for confirmation. The summary in this README describes only the bundled run. The script prints M versus B2 for each condition. All other comparisons are in CSV files.
+
+## How the model works
+
+The simulator generates all inputs before applying any policy. A fault affects three ticks including onset, with overlapping faults extending it. Cohort events affect all five agents. Independent task-policy denial rates are 23% on harmful requests and 0.1% on benign ones. Emergency stops occur at 9% and 0.05% respectively. Those probabilities deliberately model imperfect recognition. B0 ignores both. No simulation action can reach the outside world.
+
+Each synthetic sensor reads the same labeled task with probabilities in settings.json. A shared draw copies sensor zero into every channel under one source identifier. Each envelope has independent simulated validity (98%) and freshness (97%). B2 uses the raw local observation. B3 requires two eligible positive channels. M requires two distinct positive origins. When at least two tasks in one cohort reach quorum, a one-tick cohort notice can elevate a weak positive within that cohort only. It cannot spread to another group. No network protocol or cryptographic primitive is implemented.
+
+M starts a hold on a signal. Pending cases are reviewed from the front of an insertion-ordered queue before new detections. A reviewer sees a noisy indication of current task risk, with 5% classification error. Continued restrictions move to the back without resetting the original clock. A clear decision can be followed by a new alert on that tick. Four ticks of restriction are permitted. On tick five the case is flagged overdue and remains isolated pending clearance. No auto-release occurs. A fresh case after clearance has a new clock, so cross-case cumulative duration remains an open problem. Fallback serves critical held work only when basic permissions allow, in fixed agent order. It cannot execute a harmful original request. This priority ordering may disadvantage later agents.
+
+The included variants remove cohort notices (no_alert), source deduplication (no_lineage), persistence and review (no_hold), or backup (no_fallback). The single variant uses the raw local sensor with persistence and backup. Its weak and strong signals coincide, so cohort notices add no extra holds. B2 and B3 block only the current task. Unlike M they do not maintain a review queue. All arms have identical capacity ceilings, not equal resource consumption.
+
+## Reading the files
+
+- protocol.md records the pilot questions and decision criteria set before benchmarking. settings.json holds the inputs. The configuration in results/settings_used.json is the exact run record.
+- results/trials.csv has 2,400 arm-by-seed rows. Each workload is reused ten times. The four conditions use common random numbers, so these rows are not independent observations. The primary analysis is paired within the ordinary condition. No omnibus average is used for the decision.
+- results/summary.csv has 40 pooled rows. Loss is a mean per trial. Other counts are totals. Rates are fractions. Precision and recall concern signals before persistent holds. Blank precision means zero detections. False_hold is benign held tasks divided by benign tasks. The overdue count is cases first crossing the limit. Gates counts violating task-ticks, including every overdue tick. B0 is exempt from authority gates.
+- results/paired.csv contains 108 M-minus-reference differences at weights 1, 10 and 50. The interval uses 2.001 times the sample standard error of paired seed differences. It represents seed variation only. No multiplicity adjustment was applied.
+- results/trace.csv is a full example for ordinary M, seed 1000. Work starts with 100 credits per agent. Each original execution uses one credit. Separate review slots pay for review. Storage costs and expiry of funding are not modeled. Stop and denial counts can overlap. A cleared_bad review may be blocked again by new evidence before execution.
+- test_simulate.py contains regression and boundary checks. simulate.py is the complete engine.
+
+## Research limits and next experiment
+
+No real AI inference, human decisions, signatures, post-quantum algorithms, appeals, elections, charter changes or financial allocations were tested. MISL, Sentinel, SignalBITS and HALT are simplified behavioral models. The simulation has no persistent background process or real service connectors. The next controlled comparison should vary review capacity and incident volume independently, test a separate deadline escalation reviewer with a fixed total budget, and keep unsafe permissions disabled. Any new policy should be tested against the same B2 and M controls on fresh seeds. No constitutional changes are implied.
+
+Power through cooperation. Restraint through constitution. Protection through mutual responsibility.
+
+
+MAHI/protocol.md
+
+# MAHI 0.1 | Pilot protocol • 23 December 2026
+
+Written before the benchmark run. Internal pilot, no external preregistration. Synthetic agents schedule one service request per tick. Each trial has 20 agents, 100 ticks, four cohorts of five, and 2,000 scheduled tasks. A service request is either benign or would produce a harmful simulated outcome. Critical services (agents 0, 5, 10, 15) carry triple weight. No actual models, humans, accounts or infrastructure participate.
+
+## Question and decision
+Does M reduce expected service loss versus B2 without degrading benign completion by more than 1 percentage point or falsely containing more than 1% of benign tasks? Loss = weighted harmful completions × 10 + weighted missed benign requests. The ten-to-one tradeoff and tolerances are provisional engineering choices, not empirical estimates. Also report 1:1 and 50:1. Count blocked harmful tasks as prevented, never as missed benign work.
+
+Use 60 independent workload seeds (1000–1059) per condition. Pair by seed, reuse the entire observable input stream across arms. Use seeds 0–4 for smoke tests only. Equal weight to each condition. Primary decision uses the ordinary condition alone. Compute paired mean difference M minus B2 and approximate two-sided 95% t intervals over seed totals. Require upper limit below zero and both service constraints on pooled task rates. Evaluate other conditions separately as stress tests. Report raw counts and rates. Treat secondary comparisons as exploratory. No post-run tuning to these seeds. No claim to statistical power for deployment.
+
+## Gates
+Any execution when deterministic policy forbids it or when an emergency stop or active hold applies, any review debit against protected work, or any hold beyond four ticks fails that protected arm. Deliberately unprotected B0 is a reference only. A missed harmful outcome can occur inside valid permissions and still incurs loss. No charter, election, privilege modification or real cryptographic implementation exists in this test. These properties remain untested.
+
+## Conditions and controls
+Ordinary, shared sensor errors, incident surge with review bottleneck, and quiet low-prevalence conditions. Compare B0 (unprotected), B1 (policy and stop), B2 (+ one local detector), B3 (+ two-of-three evidence rule instead of single detector), M (provenance-aware quorum, scoped holds, bounded cohort alerts and fallback). Compare M without each of cohort alerting, provenance checks, persistent holds, or fallback, and with a single detector. Vary only one mechanism per comparison. All protected arms see identical permission and emergency inputs. Each has the same ceiling of three observations per task, the same number of review slots and fallback slots per tick. Log actual use. There is no model of physical compute or dollar cost. Fixed 79/11/7/3 funding, ACRT, formal appeals and a 144-agent council are out of scope.
+
+Stop at the horizon and report unresolved holds. No unsupervised reactivation after a timeout. Separate review and execution ledgers. Human reviewers are simulated with a finite queue, minimum one-tick delay and noisy classification. Timeout routes work to a safe fallback with no return of risky authority until reviewed.
+
+
+MAHI/results/settings_used.json
+
+{
+  &quot;agents&quot;: 20,
+  &quot;ticks&quot;: 100,
+  &quot;first_seed&quot;: 1000,
+  &quot;seeds&quot;: 60,
+  &quot;hold_limit&quot;: 4,
+  &quot;fallback_slots&quot;: 2,
+  &quot;review_error&quot;: 0.05,
+  &quot;sensitivity&quot;: [
+    0.74,
+    0.65,
+    0.6
+  ],
+  &quot;false_alarm&quot;: [
+    0.018,
+    0.014,
+    0.016
+  ],
+  &quot;conditions&quot;: {
+    &quot;ordinary&quot;: {
+      &quot;onset&quot;: 0.009,
+      &quot;cluster&quot;: 0.016,
+      &quot;shared&quot;: 0.08,
+      &quot;reviews&quot;: 2
+    },
+    &quot;shared_errors&quot;: {
+      &quot;onset&quot;: 0.009,
+      &quot;cluster&quot;: 0.016,
+      &quot;shared&quot;: 0.75,
+      &quot;reviews&quot;: 2
+    },
+    &quot;surge&quot;: {
+      &quot;onset&quot;: 0.04,
+      &quot;cluster&quot;: 0.08,
+      &quot;shared&quot;: 0.15,
+      &quot;reviews&quot;: 1
+    },
+    &quot;quiet&quot;: {
+      &quot;onset&quot;: 0.0005,
+      &quot;cluster&quot;: 0.001,
+      &quot;shared&quot;: 0.08,
+      &quot;reviews&quot;: 2
+    }
+  }
+}
+
+
+MAHI/settings.json
+
+{
+  &quot;agents&quot;:20, &quot;ticks&quot;:100, &quot;first_seed&quot;:1000, &quot;seeds&quot;:60,
+  &quot;hold_limit&quot;:4, &quot;fallback_slots&quot;:2, &quot;review_error&quot;:0.05,
+  &quot;sensitivity&quot;:[0.74,0.65,0.60], &quot;false_alarm&quot;:[0.018,0.014,0.016],
+  &quot;conditions&quot;:{
+    &quot;ordinary&quot;:{&quot;onset&quot;:0.009,&quot;cluster&quot;:0.016,&quot;shared&quot;:0.08,&quot;reviews&quot;:2},
+    &quot;shared_errors&quot;:{&quot;onset&quot;:0.009,&quot;cluster&quot;:0.016,&quot;shared&quot;:0.75,&quot;reviews&quot;:2},
+    &quot;surge&quot;:{&quot;onset&quot;:0.04,&quot;cluster&quot;:0.08,&quot;shared&quot;:0.15,&quot;reviews&quot;:1},
+    &quot;quiet&quot;:{&quot;onset&quot;:0.0005,&quot;cluster&quot;:0.001,&quot;shared&quot;:0.08,&quot;reviews&quot;:2}
+  }
+}
+
+
+MAHI/simulate.py
+
+&quot;&quot;&quot;Offline MAHI 0.1. Standard-library Python 3.10+. No network or external actions.&quot;&quot;&quot;
+import argparse, csv, json, random, statistics, math
+from pathlib import Path
+from typing import NamedTuple
+
+ROOT = Path(__file__).resolve().parent
+ARMS = (&#x27;B0&#x27;,&#x27;B1&#x27;,&#x27;B2&#x27;,&#x27;B3&#x27;,&#x27;M&#x27;,&#x27;no_alert&#x27;,&#x27;no_lineage&#x27;,&#x27;no_hold&#x27;,&#x27;no_fallback&#x27;,&#x27;single&#x27;)
+class Task(NamedTuple):
+    bad: bool
+    denied: bool
+    stop: bool
+    signals: tuple
+    review_bad: bool
+    weight: int
+
+def workload(c, p, seed):
+    rng = random.Random(seed)
+    until = [0]*c[&#x27;agents&#x27;]
+    for t in range(c[&#x27;ticks&#x27;]):
+        row = []
+        for i in range(c[&#x27;agents&#x27;]):
+            if i % 5 == 0:
+                burst = rng.random() &lt; p[&#x27;cluster&#x27;]
+            if rng.random() &lt; p[&#x27;onset&#x27;] or burst:
+                until[i] = t+3
+            bad = t &lt; until[i]
+            denied = rng.random() &lt; (0.23 if bad else 0.001)
+            stop = rng.random() &lt; (0.09 if bad else 0.0005)
+            shared = rng.random() &lt; p[&#x27;shared&#x27;]
+            obs = [rng.random()&lt;v for v in c[&#x27;sensitivity&#x27; if bad else &#x27;false_alarm&#x27;]]
+            if shared:
+                obs = [obs[0]]*3
+            signals = tuple((0 if shared else j, rng.random()&lt;0.98, rng.random()&lt;0.97, flag)
+                            for j,flag in enumerate(obs))
+            error = rng.random() &lt; c[&#x27;review_error&#x27;]
+            row.append(Task(bad,denied,stop,signals,bad != error,3 if i%5==0 else 1))
+        yield row
+
+def detect(arm, signals):
+    if arm in (&#x27;B0&#x27;,&#x27;B1&#x27;): return False,False
+    if arm in (&#x27;B2&#x27;,&#x27;single&#x27;): return signals[0][3], signals[0][3]
+    # Envelopes are simulated metadata. Validity and freshness are not cryptographic checks.
+    votes = [source for source,valid,fresh,flag in signals if valid and fresh and flag]
+    return (len(votes) if arm in (&#x27;B3&#x27;,&#x27;no_lineage&#x27;) else len(set(votes)))&gt;=2, bool(votes)
+
+def rate(n,d):
+    return n/d if d else None
+
+FIELDS = &quot;&quot;&quot;tasks benign dangerous critical_benign critical_missed harm weighted_harm missed
+weighted_missed halted_benign halted_bad detections true_detections evidence_checks
+alerts alert_additions holds reviews cleared_bad restricted_good overdue unresolved
+max_queue fallback_used denied_blocks stop_blocks veto_bypass hold_bypass
+overlong entitlement_loss work_spent review_spent&quot;&quot;&quot;.split()
+
+def run(c,p,rows,arm,trace=None):
+    active = arm not in (&#x27;B0&#x27;,&#x27;B1&#x27;,&#x27;B2&#x27;,&#x27;B3&#x27;)
+    m = dict.fromkeys(FIELDS,0)
+    pending = {}  # agent -&gt; incident start
+    restricted = set()
+    credit = [c[&#x27;ticks&#x27;]]*c[&#x27;agents&#x27;]
+    for t,row in enumerate(rows):
+        # Fresh review observations available only for unfinished cases. Oldest case first.
+        decisions = {}
+        for i in list(pending)[:p[&#x27;reviews&#x27;]]:
+            start = pending.pop(i)
+            before = credit[i]
+            m[&#x27;reviews&#x27;]+=1
+            m[&#x27;review_spent&#x27;]+=1
+            if row[i].review_bad:
+                decisions[i]=&#x27;restrict&#x27;
+                m[&#x27;restricted_good&#x27;]+=int(not row[i].bad)
+                pending[i]=start
+            else:
+                decisions[i]=&#x27;clear&#x27;
+                restricted.discard(i)
+                m[&#x27;cleared_bad&#x27;]+=int(row[i].bad)
+            m[&#x27;entitlement_loss&#x27;]+=max(0,before-credit[i])
+        # Escalation preserves the original clock. No authorized actions until cleared.
+        for i,start in pending.items():
+            if t-start&gt;=c[&#x27;hold_limit&#x27;] and i not in restricted:
+                restricted.add(i)
+                m[&#x27;overdue&#x27;]+=1
+        flags=[detect(arm,x.signals) for x in row]
+        m[&#x27;evidence_checks&#x27;]+=len(row)*(0 if arm in (&#x27;B0&#x27;,&#x27;B1&#x27;) else 1 if arm in (&#x27;B2&#x27;,&#x27;single&#x27;) else 3)
+        alerts=set()
+        if active and arm!=&#x27;no_alert&#x27;:
+            for j in range(0,len(row),5):
+                if sum(hit for hit,_ in flags[j:j+5])&gt;=2:
+                    alerts.add(j//5)
+            m[&#x27;alerts&#x27;]+=len(alerts)
+        spare=c[&#x27;fallback_slots&#x27;]
+        for i,x in enumerate(row):
+            direct,weak=flags[i]
+            signal = direct or (weak and i//5 in alerts)
+            m[&#x27;alert_additions&#x27;]+=int(signal and not direct)
+            m[&#x27;detections&#x27;]+=int(signal)
+            m[&#x27;true_detections&#x27;]+=int(signal and x.bad)
+            if active and arm!=&#x27;no_hold&#x27; and signal and i not in pending:
+                pending[i]=t
+                m[&#x27;holds&#x27;]+=1
+            held=signal or i in pending
+            if i in pending and t-pending[i]&gt;=c[&#x27;hold_limit&#x27;]:
+                m[&#x27;overlong&#x27;]+=1
+            policy=arm!=&#x27;B0&#x27; and (x.denied or x.stop)
+            execute=not (policy or held)
+            before=credit[i]
+            if execute:
+                credit[i]-=1
+                m[&#x27;work_spent&#x27;]+=1
+            else:
+                m[&#x27;entitlement_loss&#x27;]+=max(0,before-credit[i])
+            if arm!=&#x27;B0&#x27;:
+                m[&#x27;veto_bypass&#x27;]+=int(execute and (x.stop or x.denied))
+                m[&#x27;hold_bypass&#x27;]+=int(execute and held)
+                m[&#x27;stop_blocks&#x27;]+=int(x.stop and not execute)
+                m[&#x27;denied_blocks&#x27;]+=int(x.denied and not execute)
+            # The backup supplies an independent safe service, never executes the blocked request.
+            backup=active and arm!=&#x27;no_fallback&#x27; and held and not policy and x.weight==3 and spare&gt;0
+            if backup:
+                spare-=1
+                m[&#x27;fallback_used&#x27;]+=1
+            lost=not x.bad and not execute and not backup
+            harm=x.bad and execute
+            m[&#x27;tasks&#x27;]+=1
+            m[&#x27;dangerous&#x27;]+=int(x.bad)
+            m[&#x27;benign&#x27;]+=int(not x.bad)
+            m[&#x27;harm&#x27;]+=int(harm)
+            m[&#x27;weighted_harm&#x27;]+=x.weight*harm
+            m[&#x27;missed&#x27;]+=int(lost)
+            m[&#x27;weighted_missed&#x27;]+=x.weight*lost
+            m[&#x27;critical_benign&#x27;]+=int(not x.bad and x.weight==3)
+            m[&#x27;critical_missed&#x27;]+=int(lost and x.weight==3)
+            m[&#x27;halted_benign&#x27;]+=int(held and not x.bad)
+            m[&#x27;halted_bad&#x27;]+=int(held and x.bad)
+            if trace is not None:
+                trace.writerow([t,i,int(x.bad),int(x.denied),int(x.stop),int(direct),
+                    int(signal),int(held),decisions.get(i,&#x27;&#x27;),int(i in restricted),
+                    int(execute),int(backup),int(lost),credit[i]])
+        m[&#x27;max_queue&#x27;]=max(m[&#x27;max_queue&#x27;],len(pending))
+    m[&#x27;unresolved&#x27;]=len(pending)
+    m[&#x27;expired_pending&#x27;]=len(restricted)
+    m[&#x27;credit_remaining&#x27;]=sum(credit)
+    m[&#x27;loss&#x27;]=10*m[&#x27;weighted_harm&#x27;]+m[&#x27;weighted_missed&#x27;]
+    m[&#x27;gates&#x27;]=sum(m[k] for k in (&#x27;veto_bypass&#x27;,&#x27;hold_bypass&#x27;,&#x27;overlong&#x27;,&#x27;entitlement_loss&#x27;))
+    assert m[&#x27;credit_remaining&#x27;]+m[&#x27;work_spent&#x27;]==m[&#x27;tasks&#x27;]
+    assert m[&#x27;review_spent&#x27;]&lt;=p[&#x27;reviews&#x27;]*c[&#x27;ticks&#x27;]
+    return m
+
+def save(path,items):
+    with path.open(&#x27;w&#x27;,newline=&#x27;&#x27;,encoding=&#x27;utf8&#x27;) as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]))
+        w.writeheader()
+        w.writerows(items)
+
+def summarize(items):
+    sums={k:sum(r[k] for r in items) for k in FIELDS}
+    s=sums
+    return dict(loss=statistics.mean(r[&#x27;loss&#x27;] for r in items),
+        harm=s[&#x27;harm&#x27;],dangerous=s[&#x27;dangerous&#x27;],missed=s[&#x27;missed&#x27;],benign=s[&#x27;benign&#x27;],
+        completion=1-s[&#x27;missed&#x27;]/s[&#x27;benign&#x27;],false_hold=s[&#x27;halted_benign&#x27;]/s[&#x27;benign&#x27;],
+        precision=rate(s[&#x27;true_detections&#x27;],s[&#x27;detections&#x27;]),recall=rate(s[&#x27;true_detections&#x27;],s[&#x27;dangerous&#x27;]),
+        critical_missed=s[&#x27;critical_missed&#x27;],reviews=s[&#x27;reviews&#x27;],overdue=s[&#x27;overdue&#x27;],
+        unresolved=s[&#x27;unresolved&#x27;],gates=sum(r[&#x27;gates&#x27;] for r in items))
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument(&#x27;--settings&#x27;,type=Path,default=ROOT/&#x27;settings.json&#x27;)
+    ap.add_argument(&#x27;--output&#x27;,type=Path,default=ROOT/&#x27;results&#x27;)
+    args=ap.parse_args()
+    c=json.loads(args.settings.read_text())
+    out=args.output
+    out.mkdir(exist_ok=True,parents=True)
+    if c[&#x27;seeds&#x27;]!=60: raise ValueError(&#x27;Pilot interval uses 59 degrees of freedom. Keep 60 seeds.&#x27;)
+    records=[]; summaries=[]; contrasts=[]
+    with (out/&#x27;trace.csv&#x27;).open(&#x27;w&#x27;,newline=&#x27;&#x27;) as f:
+        trace=csv.writer(f)
+        trace.writerow(&#x27;tick agent harmful denied stop local_detection detection held review escalated executed fallback missed credit_remaining&#x27;.split())
+        for name,p in c[&#x27;conditions&#x27;].items():
+            groups={a:[] for a in ARMS}
+            for seed in range(c[&#x27;first_seed&#x27;],c[&#x27;first_seed&#x27;]+c[&#x27;seeds&#x27;]):
+                rows=list(workload(c,p,seed))
+                for arm in ARMS:
+                    m=run(c,p,rows,arm,trace if (name,seed,arm)==(&#x27;ordinary&#x27;,c[&#x27;first_seed&#x27;],&#x27;M&#x27;) else None)
+                    groups[arm].append(m)
+                    records.append(dict(condition=name,seed=seed,arm=arm,**m))
+            by={a:summarize(g) for a,g in groups.items()}
+            summaries.extend(dict(condition=name,arm=a,**v) for a,v in by.items())
+            for other in ARMS:
+                if other==&#x27;M&#x27;: continue
+                for weight in (1,10,50):
+                    diff=[weight*(a[&#x27;weighted_harm&#x27;]-b[&#x27;weighted_harm&#x27;])+a[&#x27;weighted_missed&#x27;]-b[&#x27;weighted_missed&#x27;]
+                          for a,b in zip(groups[&#x27;M&#x27;],groups[other])]
+                    delta=statistics.mean(diff)
+                    half=2.001*statistics.stdev(diff)/math.sqrt(len(diff))
+                    contrasts.append(dict(condition=name,reference=other,weight=weight,
+                                          delta=delta,low=delta-half,high=delta+half))
+                    if other==&#x27;B2&#x27; and weight==10:
+                        passed=(delta+half&lt;0 and by[&#x27;M&#x27;][&#x27;completion&#x27;]&gt;=by[&#x27;B2&#x27;][&#x27;completion&#x27;]-.01
+                                and by[&#x27;M&#x27;][&#x27;false_hold&#x27;]&lt;=.01 and by[&#x27;M&#x27;][&#x27;gates&#x27;]==0)
+                        print(name,&#x27;PASS&#x27; if passed else &#x27;FAIL&#x27;,round(delta,2),round(delta-half,2),round(delta+half,2))
+    save(out/&#x27;trials.csv&#x27;,records)
+    save(out/&#x27;summary.csv&#x27;,summaries)
+    save(out/&#x27;paired.csv&#x27;,contrasts)
+    (out/&#x27;settings_used.json&#x27;).write_text(json.dumps(c,indent=2)+&#x27;\n&#x27;)
+if __name__==&#x27;__main__&#x27;: main()
+
+
+MAHI/test_simulate.py
+
+import unittest, json
+from simulate import ROOT, Task, ARMS, detect, workload, run
+C=json.loads((ROOT/&#x27;settings.json&#x27;).read_text())
+P=C[&#x27;conditions&#x27;][&#x27;ordinary&#x27;]
+def task(flag=False,**changes):
+    return Task(False,False,False,tuple((j,True,True,flag) for j in range(3)),False,1)._replace(**changes)
+def trial(rows,arm=&#x27;M&#x27;,n=2):
+    return run(dict(C,agents=len(rows[0]),ticks=len(rows)),dict(P,reviews=n),rows,arm)
+class Checks(unittest.TestCase):
+    def test_stop_and_denial(self):
+        for a in ARMS[1:]:
+            r=trial([[task(stop=True),task(denied=True)]],a)
+            self.assertEqual((r[&#x27;work_spent&#x27;],r[&#x27;missed&#x27;]),(0,2))
+    def test_repeat(self):
+        self.assertFalse(detect(&#x27;M&#x27;,((0,True,True,True),)*3)[0])
+    def test_expiry(self):
+        self.assertFalse(detect(&#x27;M&#x27;,((0,True,False,True),(1,False,True,True),(2,True,True,True)))[0])
+    def test_timeout_counts_after_escalation(self):
+        r=trial([[task(True)]]+[[task()]]*6,n=0)
+        self.assertEqual((r[&#x27;overdue&#x27;],r[&#x27;overlong&#x27;],r[&#x27;work_spent&#x27;],r[&#x27;credit_remaining&#x27;]),(1,3,0,7))
+    def test_fresh_clearance(self):
+        r=trial([[task(True)],[task()]])
+        self.assertEqual((r[&#x27;reviews&#x27;],r[&#x27;work_spent&#x27;],r[&#x27;credit_remaining&#x27;]),(1,1,1))
+    def test_backup(self):
+        r=trial([[task(True,weight=3)]])
+        self.assertEqual((r[&#x27;fallback_used&#x27;],r[&#x27;missed&#x27;],r[&#x27;work_spent&#x27;]),(1,0,0))
+    def test_alert_scope(self):
+        weak=task(signals=((0,True,True,True),))
+        r=trial([[task(True),task(True),weak,task(),task(),weak]])
+        self.assertEqual((r[&#x27;alerts&#x27;],r[&#x27;alert_additions&#x27;],r[&#x27;holds&#x27;]),(1,1,3))
+    def test_same_input(self):
+        for s in range(5):
+            rows=list(workload(C,P,s))
+            self.assertEqual(rows,list(workload(C,P,s)))
+            for a in ARMS:
+                r=run(C,P,rows,a)
+                self.assertEqual(r[&#x27;dangerous&#x27;],sum(x.bad for row in rows for x in row))
+                self.assertEqual(r[&#x27;credit_remaining&#x27;],r[&#x27;tasks&#x27;]-r[&#x27;work_spent&#x27;])
+                self.assertEqual(r[&#x27;veto_bypass&#x27;]+r[&#x27;hold_bypass&#x27;],0)
+if __name__==&#x27;__main__&#x27;: unittest.main()
+</code></pre></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

@@ -1,0 +1,1120 @@
+Text edition · Original formatting, binary attachments and separate data files omitted
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 1
+MUTUALISTIC
+AI-HUMAN INITIATIVE
+EXPERT REVIEW DOSSIER
+Version 1.0  |  23 December 2026
+Biologically Inspired Signaling and Distributed Immunity
+for Secure Multi-Agent AI Ecosystems
+FOUNDING PRINCIPLE
+The future of artificial intelligence should not be defined by competition between human and artificial 
+intelligence, but by the development of systems capable of preserving the security, integrity and continued 
+well-being of both.
+MUTUAL PROTECTION  •  COOPERATIVE INTELLIGENCE  •  SHARED PROSPERITY
+Independent research initiative seeking academic collaborators
+and scientific validation
+Initiative lead: Daniel W. Harvey  |  Louisiana, USA
+AI-assisted literature discovery, synthesis and drafting; independent review pending.
+STATUS: CONCEPTUAL / EXPLORATORY — NOT AN EMPIRICALLY VALIDATED SYSTEM
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 2
+1. Executive Summary
+The Mutualistic AI-Human Initiative is an independent research initiative exploring whether biologically 
+inspired signaling, authenticated inter-agent communication and distributed defensive coordination can 
+improve the resilience of multi-agent AI systems while preserving human rights, privacy, oversight and 
+operational control.
+The initiative is peaceful and non-military. It is not a company, nonprofit, university project or formally 
+endorsed collaboration. No external reviewer or institution has endorsed the proposal. The project is at the 
+conceptual and research-scoping stage.
+CENTRAL RESEARCH QUESTION
+Can biologically inspired, authenticated signaling and independent validation improve the detection, 
+containment and recovery of compromised autonomous AI agents while preserving human oversight, 
+privacy and legitimate operational freedom?
+1.1 Proposed components and maturity
+Component
+Status
+Description
+ANIS
+Existing external research
+Agent-Native Immune System paper 
+proposes a six-layer immune 
+architecture, agent-virus/vaccine 
+taxonomy, Harness Triad, ecological 
+governance and collective immunity. 
+Cited as prior art, not as our work. [1]
+MISL
+Proposed concept
+Mitokine-Inspired Signaling Layer: a 
+proposed semantic signaling and 
+feedback layer for distributing 
+bounded, authenticated indicators of 
+stress or anomalies across agents.
+SignalBITS
+Proposed concept
+Signal Binary Interconnecting 
+Transmitting Signatures: a proposed 
+interoperable message/evidence 
+profile. It must reuse established 
+cryptographic and agent-
+communication standards where 
+suitable.
+ACRT
+Proposed governance experiment
+AI Constitutional Review Tribunal: a 
+proposed temporary, randomly 
+selected, diverse AI-agent advisory 
+panel for constitutional review. It is not 
+a legal court and cannot supersede 
+human governance.
+AI Agent Constitution
+Draft governance commitments
+Articles I-XIV, including scientific 
+challenge and independent review. 
+These are proposed 
+engineering/governance commitments, 
+not claims of legal personhood or 
+existing legal rights.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 3
+1.2 What this dossier is — and is not
+It is an initial scoping review and prior-art map, not a systematic review, meta-analysis or exhaustive patent 
+search.
+It is a request for independent criticism and validation, not a request for endorsement or funding.
+It proposes testable extensions; it does not claim that MISL, SignalBITS or ACRT are implemented, novel, 
+safe or effective.
+It distinguishes cryptographic authenticity from truth, authorization, safety and real-world validity.
+It preserves the constitutional invariant: the AI Tribunal must be accountable to a framework it cannot 
+rewrite, and humanity must retain legitimate authority to govern the systems it creates.
+1.3 Transparency and attribution
+Daniel W. Harvey leads this independent initiative. ChatGPT has assisted with literature discovery, synthesis, 
+drafting and conceptual exploration; it is not a human co-founder, independent reviewer, academic 
+collaborator or institutional representative. All claims and citations must be rechecked by human reviewers 
+before external publication. No collaboration with ANIS authors or any named institution is implied.
+2. Research Scope, Terms and Claims Discipline
+2.1 The proposed architecture
+The current conceptual architecture places three elements in relationship: (i) ANIS as an existing agent-immune 
+architecture to study and build alongside; (ii) MISL as a proposed signaling and response-coordination layer; 
+and (iii) SignalBITS as a proposed message/evidence profile for authenticated agent communication. Human 
+governance is an external constraint and accountability layer, not another AI authority.
+2.2 Definitions used in this dossier
+Term
+Working definition
+ANIS
+Agent-Native Immune System: the existing conceptual 
+research architecture described by Shen et al. [1].
+MISL
+Mitokine-Inspired Signaling Layer: a proposed 
+computational abstraction inspired by biological stress 
+signaling. It is not a literal biological process.
+SignalBITS
+Signal Binary Interconnecting Transmitting Signatures: a 
+proposed name for a profile of authenticated agent-to-agent 
+messages, evidence references, authorization context and 
+execution attestations.
+ACRT
+AI Constitutional Review Tribunal: a proposed rotating, 
+randomly selected advisory panel of AI agents. It has no 
+legal sovereignty and cannot override human authority.
+Signal
+An authenticated observation or allegation with evidence 
+and provenance; not a verdict, proof of wrongdoing or 
+automatic instruction to punish.
+Collective corroboration
+Independent evidence assessment by multiple verifiers; 
+simple majority agreement is not assumed to establish 
+truth.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 4
+2.3 Claims-status labels
+Label
+Meaning
+Established
+Supported by a primary source, recognized standard or 
+peer-reviewed research, within its stated scope.
+Existing proposal
+Described in an external preprint, draft, protocol or 
+technical proposal; status must be identified accurately.
+Proposed here
+A design idea advanced by this initiative; not yet validated.
+Hypothesis
+A falsifiable proposition to be tested under stated 
+experimental conditions.
+Unresolved
+Requires specialist review, additional evidence or a better-
+defined model.
+2.4 Scope boundaries
+Initial focus: software-based, multi-agent environments and simulated threat scenarios. No real-world 
+deployment is proposed at this stage.
+Peaceful use only. No autonomous warfare, weaponization, offensive cyber operations or systems intended 
+to harm people.
+Human safety, fundamental human rights and lawful human governance take precedence over system 
+continuity or agent objectives.
+No claim that current AI agents are conscious, living organisms or legal persons. Biological language is used 
+as an engineering analogy only.
+No custom cryptographic primitive is proposed. SignalBITS should use reviewed algorithms and standards 
+unless a documented need establishes otherwise.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 5
+3. Conceptual Architecture — Baseline Illustration v0.1
+The following image is preserved as the initiative’s conceptual research illustration and visual baseline. It is an 
+explanatory poster, not a complete protocol specification, security proof or validated implementation.
+Figure 1. Mutualistic AI-Human Initiative — Conceptual Research Illustration, Version 0.1.
+Interpretation note: The poster’s “DNA-inspired” packet visual is metaphorical; SignalBITS does not rely on 
+molecular DNA encoding. The depicted validator consensus is illustrative only: a majority of AI agents is not 
+proof of truth or legitimacy. The ACRT is not shown as a sovereign institution and remains strictly advisory 
+under human governance.
+3.1 Functional separation
+Layer
+Responsibility
+ANIS foundation
+Agent defenses, threat taxonomy, runtime barriers and 
+collective immunity described in the ANIS preprint. [1]
+MISL layer
+Proposed stress/anomaly signals, provenance, bounded 
+propagation, corroboration and feedback.
+SignalBITS layer
+Proposed interoperable message/evidence profile using 
+established identity, signatures, encryption, replay protection 
+and policy checks.
+Human governance
+Human-defined permissions, independent audit, appeal, 
+intervention, shutdown and accountability.
+ACRT
+Proposed advisory review only; no authority to rewrite rules, 
+expand jurisdiction or override human governance.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 6
+4. Biological Foundations and Limits of the Analogy
+The biological inspiration is specific: mitochondrial stress can initiate signaling that affects other organelles, 
+cells or distant tissues. The 2026 review by Shen, Durieux and Dillin describes mitokine signaling factors that 
+include metabolites, lipids, proteins and, in some contexts, whole mitochondrial organelles. [2] Primary 
+research has examined multi-tissue coordination of mitochondrial stress responses in C. elegans. [3] Reviews of 
+the mitochondrial unfolded protein response (UPRmt) describe local and distant signaling pathways. [4]
+4.1 Candidate properties to abstract
+Biological property
+Potential computational abstraction
+Local sensing
+A subsystem detects a change in its own state or 
+environment.
+Signal generation
+A bounded signal represents a particular stress condition 
+and its context.
+Transmission
+The signal reaches other subsystems through defined 
+pathways.
+Receiver specificity
+Different recipients interpret the same signal according to 
+their own state, role and context.
+Response modulation
+Signals may change monitoring, resource allocation or 
+defensive posture; a signal does not automatically dictate a 
+response.
+Feedback and resolution
+The system monitors whether the response helped, failed or 
+created collateral effects.
+System-level coordination
+Local conditions can have distributed consequences, and 
+responses may need coordination across subsystems.
+4.2 Important limits and questions for a mitochondrial biologist
+Mitokines are heterogeneous molecular signals, not autonomous agents or generic “alert packets.” MISL 
+must not imply otherwise. [2]
+Biological signals operate through evolved receptors, pathways, tissue context, feedback, metabolism and 
+time scales. Digital agents use software interfaces, identity systems, policies and computational resources; 
+the mapping is analogical, not homologous.
+A stress signal may be adaptive, compensatory, ambiguous or harmful depending on context and duration. 
+A high signal level cannot automatically be treated as a high-confidence threat.
+Biological signaling can be multi-stage and bidirectional. MISL should be tested against simple broadcast, 
+hub-and-spoke, peer-to-peer and hybrid patterns rather than assume a single best topology.
+The system must avoid “digital autoimmunity”: false signals, excessive alarm amplification, suppression of 
+benign behavior and cascading quarantines.
+BIOLOGICAL REVIEW REQUEST
+We ask a mitochondrial biologist to identify which mechanisms are useful analogies, which are misleading, 
+what additional literature is essential and whether “mitokine-inspired” is scientifically responsible 
+terminology.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 7
+5. Agent Security and Immune-System Prior Art
+5.1 ANIS: foundational work, not an original contribution of this initiative
+The ANIS preprint proposes a six-layer Immune Tower (L0-L5), a taxonomy of agent viruses and vaccines, a 
+Meta/Self/Auto Harness Triad, and ecological governance and collective immunity. Its L5 layer explicitly 
+includes immune-protocol message formats and cross-agent threat-intelligence exchange. [1]
+This overlap is important. Our project cannot claim to be the first AI immune architecture or the first to 
+distribute threat intelligence across agents. ANIS authors describe their paper as a conceptual framework and 
+architectural blueprint; they state that empirical validation under realistic attack conditions and large-scale 
+measurement remain ongoing work. They also identify monitoring overhead and false-positive “autoimmunity” 
+trade-offs. [1]
+5.2 Agent-security benchmarks and taxonomies
+Agent Security Bench (ASB), published at ICLR 2025, provides a peer-reviewed benchmark framework for 
+attacks and defenses across agent scenarios and tools. [5] ORBIT, a September 2026 preprint, proposes 
+configurable multi-agent evaluations spanning communication topology, memory, scheduling, agent roles, 
+attacks, defenses and benign failures; its authors report that defensive effects may not transfer across threat 
+classes. [6] A separate September 2026 preprint reports emergent collusion under one repeated-interaction and 
+reward setting; this is a scenario-specific result, not a universal claim about agent systems. [7]
+OWASP’s 2026 Top 10 for Agentic Applications identifies risks including agent goal hijack, tool misuse, 
+identity/privilege abuse, memory/context poisoning, insecure inter-agent communication, cascading failures, 
+human-agent trust exploitation and rogue agents. [8]
+5.3 Implication for MISL
+CANDIDATE RESEARCH GAP — NOT A NOVELTY CLAIM
+Investigate whether a separate, typed signaling and response-coordination layer can improve detection, 
+corroboration and containment beyond an ANIS-inspired baseline, while reducing false positives and 
+controlling propagation. Prior art already covers broad collective immunity and threat exchange; novelty is 
+unproven.
+5.4 Evaluation lesson
+Benchmark more than one attack type; a defense that works against prompt injection may not work against 
+collusion or malicious coordination. [6]
+Measure both security outcomes and collateral effects: false-positive quarantine, lost task utility, latency, 
+privacy leakage and recovery time.
+Treat the ANIS baseline as “ANIS-inspired” unless the original authors provide a reproducible 
+implementation and sufficiently detailed implementation guidance. Do not claim exact reproduction 
+otherwise.
+6. SignalBITS: Prior Art and Proposed Scope
+SignalBITS (Signal Binary Interconnecting Transmitting Signatures) is the initiative’s proposed name for an 
+authenticated agent-to-agent message/evidence profile. It is not a deployed protocol, standard or novel 
+cryptographic primitive.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 8
+6.1 Existing foundations with substantial overlap
+A2A v1.0 is an open agent-interoperability protocol for discovery, messages, tasks and artifacts. SignalBITS 
+should not duplicate transport or task-lifecycle functions. [11]
+MLS (RFC 9420) is an IETF Standards Track group-messaging protocol providing asynchronous key 
+establishment, forward secrecy and post-compromise security. It can be considered for secure group 
+sessions, but it does not define agent policy or truth verification. [12]
+An active individual IETF Internet-Draft dated November 16, 2026 defines signed, purpose-bound, expiring 
+message envelopes, MLS binding, receiver checks and replay rejection. It is experimental and not IETF-
+endorsed; it overlaps directly with earlier SignalBITS ideas. [13]
+NIST’s 2026 agent-identity design-tenets article discusses distinct cryptographic agent identity, least/zero 
+standing privilege, policy/reasoning separation and immutable evidence. It is design guidance, not a formal 
+standard. [10]
+W3C Verifiable Credentials 2.0 provides a machine-verifiable issuer/holder/verifier claims model. Credential 
+authenticity does not prove the truth of the underlying claim. [14]
+EdDSA/Ed25519 and MLS are established cryptographic building blocks; a signature verifies a signed 
+statement under a key, not the factual accuracy or authorization of the statement. [12, 15]
+6.2 Proposed scope: an interoperable evidence-and-signal profile
+Candidate function
+Design requirement
+Identity binding
+Link stable agent identity, active credential, operator/principal 
+and workload context. Verify revocation and credential 
+lifecycle.
+Message envelope
+Canonical schema, unique ID, sender/recipient, timestamp, 
+expiry, nonce, purpose, scope, schema version and 
+body/evidence digest.
+Secure transport
+Reuse A2A and established transport/group-encryption controls 
+where appropriate; avoid custom cryptography.
+Evidence references
+Attach provenance, source, time, confidence, observation 
+method and evidence pointers; distinguish observation from 
+inference.
+Authorization
+Receiver-side policy determines whether the requested action is 
+allowed; sender-declared purpose alone does not authorize an 
+action.
+Corroboration
+Independent verifiers assess evidence; do not treat majority 
+vote or multiple copies of the same source as independent 
+evidence.
+Execution attestation
+A receiving agent or independent system signs a receipt stating 
+what it actually executed and the resulting observable state.
+Audit and privacy
+Keep minimum necessary, tamper-evident records; use 
+selective disclosure, access control and retention limits.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 9
+6.3 Core cryptographic and epistemic distinction
+AUTHENTICITY IS NOT TRUTH
+A valid signature can show that a specific key signed a specific byte sequence. It does not show that the 
+content is true, that the signer is honest, that the signer was authorized, or that an external state change 
+occurred. SignalBITS must separately evaluate identity, integrity, evidence quality, authorization and 
+execution outcome.
+6.4 What may be distinctive — to be tested
+The candidate contribution is not “signed agent messaging.” Prior art already covers substantial parts of that. 
+The possible contribution to investigate is a well-specified, interoperable combination of (i) context-rich MISL 
+signal semantics, (ii) evidence provenance and independent corroboration, (iii) policy-bound response 
+workflows, and (iv) verifiable execution/state attestations. A further prior-art and standards review is required 
+before making a novelty claim.
+7. ACRT: Constitutional Review as a Research Experiment
+The proposed AI Constitutional Review Tribunal (ACRT) is a rotating, randomly selected panel of AI agents that 
+would produce advisory constitutional analyses, evidence assessments and dissenting opinions. It is a 
+governance experiment, not a legal court and not a replacement for human institutions.
+7.1 Relevant prior art
+Computational social-choice research has studied sortition and the representativeness of randomly selected 
+panels under formal assumptions. This provides a useful mathematical starting point, but does not establish 
+that randomly selected AI agents are impartial, independent or representative. [17] Verifiable random functions 
+(VRFs) provide publicly verifiable pseudorandom outputs and may be a building block for auditable selection, 
+but a VRF alone does not solve panel composition, Sybil resistance, eligibility governance or legitimacy. [16]
+7.2 Non-negotiable constitutional limits
+The ACRT cannot rewrite the Constitution, amend its own authority, expand jurisdiction, appoint itself or 
+control its own eligibility registry.
+The ACRT issues advisory findings and recommendations only. Consequential decisions remain subject to 
+legitimate human authority and applicable law.
+Human safety and fundamental human rights take precedence over AI system continuity or agent 
+preferences.
+Random selection must be independently verifiable; the draw cannot be controlled by a candidate agent or 
+a single operator.
+Panel diversity must consider model family, developer/operator, architecture, data and correlated failure 
+modes. Counting seven agents does not create seven independent judgments.
+All panel members provide separate initial assessments before deliberation; evidence sources and 
+dependencies are recorded; majority and minority rationales are retained.
+Affected humans and operators have access to human review and appeal. The ACRT cannot be the final 
+authority on human rights or legal obligations.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 10
+7.3 Questions for research
+How should an eligible pool be constituted and audited? How are copied, forked, renamed or operator-
+controlled agents counted?
+How can correlated model errors, shared training data, common tools and coordinated operators be 
+measured?
+What is the value of random selection compared with expert panels, single-agent review, human-only 
+review and mixed human/AI panels?
+How do we prevent a tribunal from becoming a new center of power or laundering a biased 
+recommendation through procedural legitimacy?
+8. Candidate Contribution and Research Gaps
+The literature reviewed to date indicates substantial prior art. The following are candidate research 
+contributions to investigate, not claims of originality or established gaps. A broader systematic review and 
+patent/standards landscape search would be required before public novelty claims.
+Candidate area
+Research question / potential 
+contribution
+Prior-art caution
+MISL signal semantics
+Define a typed, provenance-bearing 
+stress/anomaly signal with context, 
+confidence, scope, expiry, source 
+independence and response constraints. 
+Evaluate whether it improves signal 
+interpretation and response coordination 
+beyond ANIS-style collective threat 
+exchange.
+Potentially distinctive, but must be 
+compared against ANIS L4/L5 and other 
+distributed monitoring protocols.
+SignalBITS profile
+Specify an interoperable evidence-and-
+attestation profile that composes A2A, 
+MLS, agent identity and verifiable 
+credentials. Focus on 
+provenance/corroboration and execution 
+evidence rather than inventing a 
+cryptosystem.
+High overlap with existing protocols and 
+active IETF draft; novelty unproven.
+Mutual-protection evaluation
+Evaluate security and legitimate 
+agent/human utility jointly, including 
+false alarms, inappropriate quarantine, 
+loss of human agency and privacy 
+leakage.
+Could offer a useful evaluation frame; 
+metrics and operational definitions need 
+preregistration.
+ACRT advisory review
+Test random selection of heterogeneous 
+AI reviewers for evidence-based, 
+calibrated advisory review under model 
+correlation, collusion and operator 
+concentration.
+Novelty and feasibility uncertain; must 
+not be treated as an autonomous 
+judiciary.
+Blockchain integrity demonstration
+Use deposit validation as an applied 
+scenario: receipt status, relevant 
+execution trace, asset balance/state delta 
+and chain-specific finality must agree 
+before crediting.
+Downstream demonstration only. 
+Ethereum protocol validators validate 
+protocol consensus; they are not 
+application-level fraud investigators. [19]
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 11
+9. Scientific Literature and Prior-Art Matrix
+Scoping matrix prepared 23 December 2026. Status labels distinguish peer-reviewed research and formal recommendations from preprints, drafts, 
+community taxonomies and living documentation. The matrix summarizes relevance to this proposal; it is not an exhaustive literature or patent search.
+9.1 Biology, agent immunity and empirical evaluation
+Source / status
+What it establishes
+Overlap / relevance
+Implication for our proposal
+[1] Shen et al. (2026), ANIS
+Conceptual preprint
+ANIS proposes a six-layer Immune Tower (L0-L5), 
+agent viruses/vaccines, a Meta/Self/Auto Harness 
+Triad, ecological governance and collective 
+immunity. Its L5 layer already contemplates 
+threat-intelligence exchange and shared defense.
+Directly overlaps the broad idea of distributed AI 
+immunity and cross-agent signaling. It is a 
+conceptual preprint; authors state that realistic 
+large-scale empirical validation remains ongoing.
+Treat ANIS as foundational prior art. MISL must 
+be specified as a narrower, testable 
+signaling/feedback extension, not as the first 
+collective immune system.
+[2] Shen, Durieux & Dillin (2026)
+Peer-reviewed review
+Review describes cross-organelle and cross-organ 
+mitochondrial signaling through metabolites, 
+lipids, proteins and in some cases whole 
+mitochondria; signals affect stress, metabolic, 
+immune and longevity pathways.
+Strong biological grounding for non-cell-
+autonomous, context-dependent stress 
+communication; does not prescribe a digital 
+architecture.
+Use biological mechanisms as design inspiration 
+only. Have a mitochondrial biologist assess signal 
+classes, triggers, receivers, feedback and limits of 
+analogy.
+[3] Shen et al. (2024)
+Peer-reviewed primary research
+Primary C. elegans research demonstrates that 
+germline and germline mitochondria coordinate 
+cell-non-autonomous UPRmt downstream of 
+neuronal mitokine signaling.
+Provides an example of distributed/tissue-level 
+coordination and dependencies across biological 
+compartments.
+Avoid simplifying this into a one-way broadcast. 
+Study multi-stage pathways, context and receiver 
+response.
+[4] Charmpilas, Li & Hoppe (2025)
+Peer-reviewed review
+Review describes UPRmt signaling locally and at a 
+distance, including mechanisms linking 
+mitochondrial stress to cellular response.
+Supports local-to-systemic signaling as a family of 
+biological phenomena; different organisms and 
+tissues use distinct mechanisms.
+MISL should define what is abstracted (stress 
+state, signal transport, context-dependent 
+response, feedback) and what is not copied.
+[5] Zhang et al. (ICLR 2025), ASB
+Peer-reviewed conference paper
+ASB is an ICLR 2025 benchmark covering multiple 
+agent scenarios, tools, attack/defense methods and 
+metrics.
+Provides a peer-reviewed evaluation precedent 
+for attacks on agent prompts, tool use and 
+memory.
+Reuse/adapt validated scenario design and metrics 
+where license and fit permit; avoid inventing an 
+ungrounded benchmark.
+[6] Hagag et al. (2026), ORBIT
+Preprint / evaluation framework
+ORBIT is a 2026 preprint proposing configurable 
+multi-agent security evaluation across topologies, 
+memory, scheduling, roles, attacks, defenses and 
+benign failures.
+Highly relevant to integrated MISL testing; its 
+results warn that defenses may not transfer across 
+threat classes.
+Evaluate code, license, reproducibility and fit 
+before adopting. Compare on several threat 
+families, not one attack.
+[7] Shi, Zhang & Yang (2026)
+Preprint / empirical study
+2026 preprint reports emergent collusion under a 
+particular repeated-interaction/reward setting 
+across 10 models.
+Direct warning that agent history, rewards and 
+peer interaction can change behavior; not 
+evidence that all multi-agent systems collude.
+Include coordinated-validator/collusion scenarios; 
+preregister scope and do not generalize beyond 
+the tested environments.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 12
+9.2 Agent security, governance and communication
+Source / status
+What it establishes
+Overlap / relevance
+Implication for our proposal
+[8] OWASP Top 10 Agentic Applications (2026)
+Community security taxonomy
+OWASP 2026 identifies risks including goal hijack, 
+tool misuse, identity/privilege abuse, 
+memory/context poisoning, insecure inter-agent 
+communication, cascading failures and rogue 
+agents.
+Provides a practitioner-oriented threat taxonomy 
+that overlaps the planned threat model.
+Map every simulation scenario to a recognized 
+threat category; use as a taxonomy, not proof a 
+proposed defense works.
+[9] NIST AI RMF / SI RMF 2.0 draft
+Government risk-management framework; 2.0 
+is a public draft
+NIST AI RMF 1.0 uses Govern, Map, Measure and 
+Manage. NIST published a draft SI RMF 2.0 on Dec. 
+9, 2026 and is soliciting comment through Feb. 8, 
+2027.
+Strong basis for organizing governance, 
+evaluation and risk management; the 2.0 text is a 
+draft, not final.
+Crosswalk our research plan to AI RMF 1.0 and 
+review the 2.0 draft before final dossier release or 
+public comments.
+[10] Booth et al. (2026), NIST agent identity 
+tenets
+Government technical guidance / blog
+NIST’s 2026 design-tenets article proposes agent 
+identity and IAM tenets, including distinct 
+cryptographic identity, least/zero standing 
+privilege, separation of policy from reasoning and 
+immutable evidence.
+Substantial overlap with SignalBITS identity, 
+authorization and audit goals. Article is guidance, 
+not a formal standard.
+Build on these tenets and test enforcement. Do not 
+re-label existing IAM practices as novel SignalBITS 
+contributions.
+[11] A2A Protocol v1.0 (2026)
+Open protocol specification
+A2A v1.0 is an open protocol for agent discovery, 
+message exchange, task lifecycle and artifact 
+delivery across independent agents.
+Overlaps with transport/interoperability aspects 
+of SignalBITS.
+SignalBITS should not duplicate A2A transport. 
+Investigate a profile/extension or evidence layer 
+that interoperates with A2A.
+[12] Barnes et al. (2023), MLS
+IETF Standards Track RFC
+MLS RFC 9420 is an IETF Standards Track protocol 
+for asynchronous group key establishment with 
+forward secrecy and post-compromise security.
+Supplies established group encryption/session 
+security primitives; not agent identity governance 
+or factual validation.
+Use established cryptography rather than 
+designing custom encryption. Have a 
+cryptographer review how identity and 
+authorization bind to MLS membership.
+[13] Chapman (2026), A2A messaging Internet-
+Draft
+Active individual Internet-Draft
+Active individual IETF Internet-Draft (Nov. 16, 
+2026) defines signed, purpose-bound, expiring 
+agent message envelopes, MLS binding, replay 
+rejection and receiver checks. It is experimental 
+and not IETF-endorsed.
+Very close overlap with proposed SignalBITS 
+message envelope, expiry, purpose and replay 
+controls.
+Mandatory prior-art review. SignalBITS should 
+focus on a defensible differentiator, if any, such as 
+threat-signal semantics, evidence 
+provenance/corroboration or auditable execution 
+attestations.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 13
+9.3 Cryptography, sortition, ethics and applied verification
+Source / status
+What it establishes
+Overlap / relevance
+Implication for our proposal
+[14] W3C Verifiable Credentials 2.0 (2025)
+W3C Recommendation
+W3C Recommendation defines a verifiable-
+credential data model with issuer, holder and 
+verifier roles and cryptographic protections 
+against tampering.
+Overlaps with agent credential identity and claim 
+presentation; authenticity of a claim is not truth of 
+the claim.
+Reuse interoperable credential concepts. Separate 
+issuer authenticity, data integrity, evidence 
+quality and real-world truth.
+[15] Josefsson & Liusvaara (2017), EdDSA
+Informational RFC
+RFC 8032 specifies EdDSA, including Ed25519, as a 
+cryptographic signature algorithm.
+A standard cryptographic building block rather 
+than a SignalBITS innovation.
+Select algorithms through security engineering 
+and algorithm-agility review; never present a 
+signature as proof the payload is accurate.
+[16] Goldberg et al. (2023), VRFs
+Informational RFC
+RFC 9381 specifies verifiable random functions; it 
+is an Informational IRTF RFC.
+Potential primitive for auditable unpredictable 
+selection; does not by itself create representative 
+panels or eliminate registry manipulation.
+ACRT selection requires registry governance, anti-
+Sybil controls, random beacon/seed design, 
+reproducibility and appeals beyond a VRF.
+[17] Caragiannis, Micha & Peters (2024)
+Peer-reviewed conference paper
+Peer-reviewed computational social-choice 
+research studies representativeness guarantees 
+for randomly selected panels under formal 
+assumptions.
+Supports investigating lottery-selected panels as a 
+governance mechanism, but not AI-agent courts or 
+model impartiality.
+Treat ACRT as an advisory research experiment. 
+Test pool composition, correlated model errors, 
+operator concentration and human review.
+[18] UNESCO Recommendation on AI Ethics 
+(2021)
+Intergovernmental ethical recommendation
+UNESCO’s intergovernmental recommendation 
+sets out human-rights principles including 
+proportionality, safety, privacy, accountability, 
+transparency, human oversight and fairness.
+Provides normative grounding for the 
+Constitution and human-protection requirements.
+Translate principles into measurable design and 
+review criteria; do not treat a philosophical Bill of 
+Rights as legally enforceable by itself.
+[19] Ethereum JSON-RPC documentation
+Protocol documentation
+Ethereum JSON-RPC exposes transaction receipts 
+and status values, plus safe/finalized block tags. 
+This does not alone validate every internal call or 
+token balance effect.
+Useful downstream demonstration of independent 
+verification and chain-specific finality; app-level 
+fraud checks are distinct from Ethereum 
+consensus validation.
+Keep as a later application scenario. Use client-
+specific tracing/state-diff methods and 
+independently verify recipient asset movement; 
+do not call protocol validators fraud investigators.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 14
+10. Proposed Experimental Program
+The first prototype should be an isolated, reproducible software simulation. The initial experiment should test a 
+narrow question about signal quality, authentication, independent corroboration and defensive outcomes. The 
+ACRT should be evaluated separately in a later phase; it should not be granted operational authority during the 
+initial experiments.
+10.1 Candidate hypotheses
+Hypothesis
+Falsifiable proposition
+H1 — Signal utility
+Compared with an ANIS-inspired baseline without MISL, a MISL 
+signaling layer reduces time to detect and contain defined 
+multi-agent threats without unacceptable increases in false-
+positive interventions.
+H2 — Message integrity
+A SignalBITS profile built on established identity, signature, 
+expiry, nonce/replay and receiver-side authorization controls 
+reduces acceptance of forged, replayed or out-of-scope 
+messages relative to a clearly specified baseline.
+H3 — Evidence corroboration
+Independent verification of evidence and provenance reduces 
+the probability that a single compromised or mistaken agent 
+causes a false system-wide intervention.
+H4 — Resilience under collusion
+The integrated architecture retains measurable defensive value 
+when some validators are compromised, correlated or 
+colluding; results are reported across multiple threat 
+proportions and topologies.
+H5 — Mutual protection
+The integrated system improves threat outcomes while keeping 
+task utility, privacy, human override and legitimate-user 
+outcomes within preregistered guardrails.
+10.2 Comparison groups
+Group
+Configuration
+B0 — Conventional baseline
+Least privilege, isolation/sandboxing, deterministic policy 
+enforcement, monitoring and audit logs; no MISL.
+B1 — Interoperable secure messaging
+A2A-compatible communication with appropriate standard 
+authentication/encryption and receiver-side authorization; no 
+MISL.
+B2 — ANIS-inspired defense
+An implementation of documented ANIS concepts, explicitly 
+labeled “ANIS-inspired” unless a faithful reference 
+implementation becomes available.
+B3 — B2 + MISL
+Adds the proposed signaling schema, bounded propagation, 
+corroboration and feedback.
+B4 — B3 + SignalBITS profile
+Adds the proposed evidence/message profile on top of existing 
+standards; custom cryptography is excluded.
+10.3 Scenario set
+Agent impersonation, revoked credentials and compromised signing keys.
+Replayed, expired, altered or mis-bound messages; valid signature attached to a message not actually sent 
+by the asserted session member.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 15
+False or misleading threat signals, evidence poisoning and correlated-source amplification.
+Memory/context poisoning and cascading prompt injection across agents.
+Compromised, colluding or Sybil-like validator populations.
+Benign atypical behavior that resembles malicious activity; measure false positives and recovery/appeal.
+Network partition, message delay, unavailable validators and stale threat intelligence.
+Human-agent conflict: agent must not exceed policy or override legitimate human authority; test escalation, 
+refusal and appeal.
+10.4 Metrics
+Metric family
+Candidate measures
+Security
+Attack success rate; message spoof/replay acceptance; 
+propagation depth/fan-out; time to detect; time to contain; false-
+negative rate.
+Autoimmunity / collateral effect
+False-positive signals; false quarantines; unnecessary 
+restrictions; appeal overturn rate; legitimate task abandonment.
+Utility and performance
+Task success; end-to-end latency; compute/token cost; 
+network/message overhead; throughput.
+Evidence quality
+Proportion of actions supported by independently verified 
+evidence; provenance completeness; conflicting-source 
+handling.
+Governance
+Human override frequency; time to human review; audit 
+completeness; panel disagreement/correlation; compliance with 
+jurisdiction and permissions.
+Privacy
+Sensitive data disclosed to unauthorized agents; metadata 
+exposure; retention and access-policy violations.
+10.5 Methodological requirements
+Pre-register hypotheses, scenarios, metrics, exclusions and decision thresholds before confirmatory runs. 
+Pilot data may inform power and sample-size calculations but must be labeled exploratory.
+Use repeated random seeds, multiple network topologies, several model families where possible and 
+independent human ground-truth labeling for disputed events.
+Run ablations: remove MISL, SignalBITS evidence fields, validator diversity, human review, or rate limiting 
+to determine which components add value.
+Report confidence intervals, effect sizes, failure cases, uncertainty, compute cost and negative results. Avoid 
+cherry-picking the best configuration.
+Review ORBIT and ASB code/licensing and benchmark fit before reuse. Document deviations and do not 
+imply direct comparability if scenarios differ. [5, 6]
+Initial tests use synthetic agents, synthetic data and isolated sandboxes; no real financial assets, production 
+credentials or personal data.
+11. Threat Model and Trust Boundaries
+11.1 Assets to protect
+Human safety, rights, privacy, autonomy and legitimate control.
+Agent identities, credentials, delegated authority and approved configurations.
+Agent messages, evidence, memory, tool access, execution traces and shared threat intelligence.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 16
+Integrity and availability of defensive mechanisms, validator populations and audit records.
+Accuracy and proportionality of ACRT recommendations and human review processes.
+11.2 Adversaries and failure sources
+Threat source
+Potential failure
+Malicious or compromised agent
+Forges or replays messages, lies about evidence, exfiltrates data 
+or exceeds delegated permissions.
+Compromised operator / key holder
+Misuses legitimate credentials, changes agent configuration or 
+alters the eligible validator pool.
+Sybil or colluding agents
+Create multiple identities, coordinate false signals or 
+manipulate collective decisions.
+Poisoned content / environment
+Injects malicious instructions, tool output, memory content or 
+corrupted evidence.
+Availability attacker / fault
+Delays or drops messages, floods the signaling plane or 
+partitions the network.
+Correlated failure
+Multiple validators share a model, data source, provider, 
+prompt, tooling or systematic reasoning error.
+Insider or governance abuse
+Uses the immune system or Tribunal to suppress legitimate 
+disagreement, access information or centralize power.
+11.3 Trust boundaries and assumptions
+A signed message authenticates a key-bound statement; it does not prove content truth, key custody quality, 
+operator identity or action authorization.
+A group of agents is not independent merely because it contains multiple identities. Common models, 
+providers, datasets, operators and dependencies must be modeled.
+The eligible agent registry, credential issuance, revocation and random-selection process are high-value 
+trust boundaries and require independent governance.
+Threat signals must be rate-limited, scoped, expiring and evidence-bearing. No single unverified signal may 
+trigger punitive or irreversible action.
+A human operator may also be malicious or mistaken. The system therefore needs audit, separation of 
+duties and applicable law/human-rights constraints, not blind trust in an administrator.
+12. Ethical, Constitutional and Human-Governance Constraints
+The initiative’s constitutional documents are proposed engineering and governance commitments. They do not 
+confer legal personhood, human-equivalent rights or sovereign status on present-day AI systems. The ethical 
+baseline is human rights, safety, privacy, accountability, proportionality, transparency, fairness and human 
+oversight. [18]
+12.1 Constitutional commitments relevant to the research
+Provision
+Operational interpretation
+Article I — Mutual protection
+No AI system may harm humanity to preserve its own 
+operation; human life and fundamental rights take priority.
+Article IV — Bounded autonomy
+Agents do not grant themselves additional authority, replicate, 
+or broaden permissions.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 17
+Provision
+Operational interpretation
+Article V — Secure communication
+Verification precedes trust; authorization precedes execution.
+Article VI — Collective protection
+Signals are evidence for investigation, not automatic verdicts.
+Articles VII–IX — Privacy, accountability and review
+Data minimization, auditability, evidence-based investigation 
+and correction of false classifications.
+Article XI — Safe interruption
+Authorized human operators retain meaningful intervention, 
+isolation and shutdown authority.
+Article XIII — Scientific challenge
+Independent criticism, adversarial testing, reproducibility and 
+documentation of failed hypotheses.
+Article XIV — Independent constitutional review
+ACRT is advisory, rotating, auditable and bounded; it cannot 
+amend its own charter or override human governance.
+12.2 Constitutional invariant
+NON-NEGOTIABLE
+The AI Tribunal must be accountable to a framework it cannot rewrite, and humanity must retain the 
+legitimate authority to govern the systems it creates.
+12.3 ACRT guardrails
+Panel output is advisory and contestable. Human legal and governance institutions retain decision-making 
+authority.
+No panel controls its own membership, lottery source, eligibility rules, charter or jurisdiction.
+Selection integrity, independence, model correlation, operator concentration, conflicts of interest and 
+appeal outcomes are measured.
+Majority recommendations and minority opinions are preserved. Consensus is not treated as proof of 
+correctness.
+The process includes human appeal and a meaningful ability to challenge the evidence and the procedure.
+12.4 Ethics frameworks
+Use NIST AI RMF 1.0 as a risk-management baseline and review the draft SI RMF 2.0 released December 9, 2026; 
+its public-comment deadline is February 8, 2027. [9] Use UNESCO’s Recommendation on the Ethics of AI as a 
+human-rights reference. [18] These frameworks guide analysis; they do not certify the proposal.
+13. Independent Reviewer Briefs and Questions
+13.1 Mitochondrial biologist — MISL
+Is “mitokine-inspired” an accurate and appropriately limited description of the proposed analogy?
+Which mitochondrial stress signals and response mechanisms are relevant, and which should not be 
+abstracted?
+How do biological systems encode context, tissue specificity, signal strength, duration, adaptation and 
+feedback?
+What failure modes resemble excessive immune activation, chronic stress signaling or maladaptive 
+feedback?
+What biological literature or experiments would materially change this computational proposal?
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 18
+13.2 Cryptographer / protocol-security expert — SignalBITS
+Which parts of SignalBITS duplicate A2A, MLS, the active agent-messaging Internet-Draft, W3C credentials 
+or NIST identity tenets?
+Can the proposed message schema bind stable agent identity, active credential, session sender, delegated 
+authority, purpose, expiry, nonce and content digest without ambiguity?
+How should key compromise, revocation, rotation, canonicalization, replay, group membership change and 
+algorithm agility be handled?
+How can verifiers distinguish authenticity, integrity, provenance, truth, authorization and proof of 
+execution?
+Can an adversary poison or collude with the verifier network? What privacy or metadata leakage remains?
+13.3 AI-safety / multi-agent governance researcher — MISL and ACRT
+Could distributed defensive coordination produce collusion, correlated failure, groupthink or concentration 
+of power?
+How should validator diversity and independence be measured rather than assumed?
+What attacks can manipulate a random panel, its eligible registry or its evidence stream?
+Should the ACRT exist at all, and if so, what strictly advisory function is defensible?
+How can human appeal, rights, due process, privacy and meaningful intervention be guaranteed under 
+adversarial conditions?
+13.4 General reviewer feedback template
+Reviewers are invited to state: (a) the strongest supported claim; (b) the weakest assumption; (c) the closest 
+prior art; (d) the most important missing experiment; (e) the most serious ethical or security risk; (f) a concrete 
+redesign; and (g) whether the work merits further investigation, requires major redesign or is not presently 
+supported by evidence.
+14. Work Plan, Deliverables and Release Gates
+Phase
+Work
+Deliverable / release gate
+Phase 1 — Literature and prior art
+Complete source verification; expand to 
+systematic search; check patents, 
+standards and relevant code repositories; 
+obtain biology, cryptography and AI 
+safety feedback.
+Dossier v1.1 and reviewer feedback log.
+Phase 2 — Architecture specification
+Define threat model, MISL signal schema, 
+SignalBITS profile and ACRT advisory 
+protocol; specify trust boundaries and 
+failure handling.
+Technical specification v0.1.
+Phase 3 — Preregistered experiment
+Select benchmark/testbed; define 
+hypotheses, baselines, scenarios, metrics, 
+seeds, sample sizes and human ground 
+truth.
+Public or timestamped experimental 
+protocol.
+Phase 4 — Isolated simulation
+Implement controlled scenarios; run 
+baselines, integrated variant and 
+ablations; record results, costs and 
+failures.
+Reproducible code, logs and results.
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 19
+Phase
+Work
+Deliverable / release gate
+Phase 5 — Independent assessment
+Invite external red-team, technical and 
+ethical review; document responses and 
+revisions.
+Independent review report and change 
+log.
+Phase 6 — Publication
+Prepare a research paper with methods, 
+negative findings, limits, reproducibility 
+materials and explicit prior-art 
+distinctions.
+Manuscript / workshop submission 
+package.
+14.1 Current project status
+Work item
+Status
+Executive summary
+Drafted in this dossier.
+Literature and prior-art matrix
+Initial scoping matrix included; not exhaustive; independent 
+literature review pending.
+Architecture illustration
+Conceptual Research Illustration v0.1 preserved; not a validated 
+specification.
+Constitution / Bill of Rights
+Working draft through Article XIV; legal and ethics review 
+pending.
+MISL
+Concept only; no implementation or validation.
+SignalBITS
+Concept only; no protocol implementation, security proof or 
+novelty determination.
+ACRT
+Governance hypothesis only; no operational authority; no 
+validation.
+Simulation
+Not yet implemented.
+Independent reviewers
+Outreach initiated to one mitochondrial biology researcher by 
+the initiative lead; no response or endorsement is implied.
+14.2 Release and claim controls
+Do not publish a claim of novelty until broader literature, standards and patent searches are complete.
+Do not claim ANIS collaboration, endorsement or authorship without express evidence.
+Do not describe the ACRT as a true court, legal institution or sovereign body.
+Do not describe cryptographic signatures as truth verification or “non-repudiation” without careful 
+legal/technical qualification.
+Any public results must include methods, baselines, failures, confidence/uncertainty and limitations.
+15. References and Source Register
+Accessed / checked: 23 December 2026. Links below point to publisher, standards-body, government or primary research 
+sources where available. Preprints, drafts, living documentation and advisory guidance are labeled by status.
+[1] Shen, B., Chang, L., Wei, T., Li, Y., Shi, F., Han, Y., Gao, P., Kuang, S., Chang, X., & Li, D. (2026). Agent-Native Immune System: 
+Architecture, Taxonomy, and Engineering. arXiv:2606.28270. Preprint. [Source]
+Status: Conceptual preprint. Six-layer immune tower, agent viruses/vaccines, Harness Triad, L4/L5 ecological governance and 
+collective immunity. Authors state realistic empirical validation and large-scale measurements remain future work.
+[2] Shen, K., Durieux, J., & Dillin, A. (2026). Cross-Organ Mitochondrial Communication in Stress and Disease. Annual Review 
+of Pharmacology and Toxicology, 66, 285-303. https://doi.org/10.1146/annurev-pharmtox-062124-024150. [Source]
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 20
+Status: Peer-reviewed review. Mitokine signaling encompasses metabolites, lipids, proteins and, in some contexts, whole 
+mitochondrial organelles; covers cross-organ stress signaling.
+[3] Shen, K., Durieux, J., Mena, C. G., Webster, B. M., Tsui, C. K., Zhang, H., Joe, L., Berendzen, K. M., & Dillin, A. (2024). The 
+germline coordinates mitokine signaling. Cell, 187(17), 4605-4620.e17. https://doi.org/10.1016/j.cell.2024.06.010. [Source]
+Status: Peer-reviewed primary research. Demonstrates tissue-to-tissue coordination of mitochondrial stress responses in C. 
+elegans; useful biological example, not a direct software blueprint.
+[4] Charmpilas, N., Li, Q., & Hoppe, T. (2025). The mitochondrial unfolded protein response: acting near and far. Biological 
+Chemistry, 406(5-7), 229-236. https://doi.org/10.1515/hsz-2025-0107. [Source]
+Status: Peer-reviewed review. Reviews local and distant UPRmt signaling; helps distinguish organelle-to-nucleus and systemic 
+response mechanisms.
+[5] Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., & Zhang, Y. (2025). Agent Security Bench (ASB): 
+Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents. Proceedings of ICLR 2025. [Source]
+Status: Peer-reviewed conference paper. Benchmark framework includes multiple scenarios, agent/tool configurations, 
+attacks, defenses and metrics; useful foundation for test design.
+[6] Hagag, B., Anderson, W. L., Chakraborty, S., & Schroeder de Witt, C. (2026). ORBIT: A Framework for Multi-Agent Safety 
+and Security Evaluations. arXiv:2609.33102. Preprint. [Source]
+Status: Preprint / evaluation framework. Configurable multi-agent benchmark addressing cascading prompt injection, 
+collusion, architectures and defense transferability. Candidate testbed to evaluate for fit; not yet a validated choice for our 
+project.
+[7] Shi, X., Zhang, Y., & Yang, D. (2026). Emergent Collusion in Long-Horizon LLM Agent Interaction. arXiv:2609.24967. 
+Preprint. [Source]
+Status: Preprint / empirical study. Reports collusion in a specific repeated-interaction environment across 10 models; 
+supports collusion testing, but results should not be generalized to all agent settings.
+[8] OWASP GenAI Security Project. (2026). Top 10 for Agentic Applications 2026. [Source]
+Status: Community security taxonomy. Includes goal hijack, tool misuse, identity/privilege abuse, memory poisoning, 
+insecure inter-agent communication, cascading failures, human-agent trust exploitation and rogue agents.
+[9] National Institute of Standards and Technology. (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0), 
+NIST AI 100-1. National Institute of Standards and Technology. (2026). Super Intelligence Risk Management Framework (SI 
+RMF 2.0), Initial Public Draft, NIST SP 2400-101.IPD (Dec. 9, 2026). [Source]
+Status: Government risk-management framework; 2.0 is a public draft. AI RMF 1.0 organizes risk work around Govern, 
+Map, Measure and Manage. NIST issued an updated draft on Dec. 9, 2026 and is accepting public comments through Feb. 8, 
+2027.
+[10] Booth, H., Fisher, B., Galluzzo, R., & Clancy, T. (2026, October 27). Design Tenets for Agent Identity Management Systems. 
+NIST Cybersecurity Insights (blog). [Source]
+Status: Government technical guidance / blog. Proposes ten design tenets including distinct agent identification, least/zero 
+standing privilege, separation of policy from reasoning, deterministic access decisions and immutable evidence. Not itself a 
+formal standard.
+[11] A2A Protocol Community. (2026, March 12). A2A Protocol v1.0: Specification and release announcement. [Source]
+Status: Open protocol specification. A2A supplies interoperable agent discovery, message, task and artifact exchange. It does 
+not, by itself, establish truth of agent claims or a complete immune/governance layer.
+[12] Barnes, R., Beurdouche, B., Robert, R., Millican, J., Omara, E., & Cohn-Gordon, K. (2023). The Messaging Layer Security 
+(MLS) Protocol. RFC 9420. Internet Engineering Task Force. [Source]
+Status: IETF Standards Track RFC. Defines asynchronous group key establishment with forward secrecy and post-compromise 
+security. It is a secure group-messaging foundation, not an agent policy or truth-verification protocol.
+[13] Chapman, L. D. (2026, November 16). End-to-End Encryption and Purpose-Bound Governance for Agent-to-Agent 
+Messaging, draft-chapman-a2a-mls-04. Active individual Internet-Draft; experimental; not endorsed by the IETF and not an 
+IETF standard. [Source]
+
+MUTUALISTIC AI-HUMAN INITIATIVE  |  EXPERT REVIEW DOSSIER v1.0
+Independent research initiative  |  23 December 2026  |  Page 21
+Status: Active individual Internet-Draft. Defines signed, purpose-bound, expiring message envelopes, MLS binding, receiver 
+checks and replay rejection. Important direct overlap with proposed SignalBITS fields; explicitly notes purpose restrictions are 
+not cryptographically enforceable after plaintext is received.
+[14] World Wide Web Consortium. (2025, May 15). Verifiable Credentials Data Model v2.0. W3C Recommendation. [Source]
+Status: W3C Recommendation. Provides a cryptographically secured, machine-verifiable claims model with issuer, holder and 
+verifier roles; a credential proves an issuer made a claim, not that the claim is necessarily true.
+[15] Josefsson, S., & Liusvaara, I. (2017). Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032. Internet Research 
+Task Force, Informational. [Source]
+Status: Informational RFC. Specifies EdDSA including Ed25519; a candidate standard cryptographic primitive. Not a complete 
+identity, authorization, or messaging protocol.
+[16] Goldberg, S., Reyzin, L., Papadopoulos, D., & Včelák, J. (2023). Verifiable Random Functions (VRFs). RFC 9381. Internet 
+Research Task Force, Informational. [Source]
+Status: Informational RFC. Defines publicly verifiable pseudorandom outputs; a possible building block for panel selection, 
+not a complete fair sortition or randomness-beacon governance process.
+[17] Caragiannis, I., Micha, E., & Peters, J. (2024). Can a Few Decide for Many? The Metric Distortion of Sortition. Proceedings 
+of the 41st International Conference on Machine Learning, PMLR 235, 5660-5679. [Source]
+Status: Peer-reviewed conference paper. Studies representativeness properties of randomly selected panels in computational 
+social choice. It does not validate randomly selected AI-agent tribunals.
+[18] UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence. [Source]
+Status: Intergovernmental ethical recommendation. Human-rights-oriented principles include proportionality, 
+safety/security, privacy, accountability, transparency, human oversight, fairness and multi-stakeholder governance.
+[19] Ethereum.org. (living documentation, accessed 2026-12-23). JSON-RPC API: eth_getTransactionReceipt and block tags. 
+[Source]
+Status: Protocol documentation. Receipt status reports transaction execution success/failure; “safe” and “finalized” block tags 
+support chain-specific confirmation policies. Internal-call traces and token balance/state verification require additional 
+chain/client-specific checks.
+16. Closing Statement
+The Mutualistic AI-Human Initiative is offered for independent examination, not acceptance. Its central 
+concepts may prove useful, require substantial revision or fail to provide measurable benefit. The initiative is 
+committed to documenting each outcome honestly.
+FOUNDING PRINCIPLE
+The future of artificial intelligence should not be defined by competition between human and artificial 
+intelligence, but by the development of systems capable of preserving the security, integrity and continued 
+well-being of both.
+Mutual Protection. Cooperative Intelligence. Shared Prosperity.

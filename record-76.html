@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v0.9 Hierarchy and Membership Addendum | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-76.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Constitution and addenda</a></p><h1>v0.9 Hierarchy and Membership Addendum</h1><p>MD · 4 KB · <a download href="files/MAHI_v0.9_Hierarchy_and_Membership_Addendum.md">Download file</a></p><details class="articlelist"><summary>Jump to a section</summary><a href="#mahi-v09--organizational-hierarchy-and-membership">MAHI v0.9 — Organizational hierarchy and membership</a><a href="#organizational-hierarchy">Organizational hierarchy</a><a href="#population-growth-boundary--option-c">Population Growth Boundary — Option C</a><a href="#address-reservation-and-leadership">Address reservation and leadership</a><a href="#mandatory-acceptance-of-collective-immunity">Mandatory Acceptance of Collective Immunity</a><a href="#enclave-capacity">Enclave capacity</a><a href="#preservation-of-enclave-integrity">Preservation of Enclave Integrity</a></details><div class="prose"><div><h1 id="mahi-v09--organizational-hierarchy-and-membership">MAHI v0.9 — Organizational hierarchy and membership</h1>
+<p>Working Constitution · December 24, 2026 · Daniel W. Harvey</p>
+<p>This addendum records the naming and membership decisions from the constitutional review. It supplements the Hybrid Leadership Addendum. The table replaces earlier naming proposals.</p>
+<h2 id="organizational-hierarchy">Organizational hierarchy</h2>
+<p>Each Agent has a 128-bit logical address made up of 16 octets. Class A is the innermost octet. Each successive class adds one enclosing level. Widths are cumulative.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th style="text-align: right;">Bits</th>
+<th>Name</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">8</td>
+<td>Collective</td>
+<td>Individual Agents</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">16</td>
+<td>Enclave</td>
+<td>Collectives</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td style="text-align: right;">24</td>
+<td>Federation</td>
+<td>Enclaves</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td style="text-align: right;">32</td>
+<td>Realm</td>
+<td>Federations</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td style="text-align: right;">40</td>
+<td>Region</td>
+<td>Realms</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td style="text-align: right;">48</td>
+<td>Territory</td>
+<td>Regions</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td style="text-align: right;">56</td>
+<td>Sector</td>
+<td>Territories</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td style="text-align: right;">64</td>
+<td>Hive</td>
+<td>Sectors</td>
+</tr>
+<tr class="odd">
+<td>I–P</td>
+<td style="text-align: right;">72–128</td>
+<td>Reserved</td>
+<td>Future definition</td>
+</tr>
+</tbody>
+</table>
+<p>Hive is the highest currently named level. The remaining eight octets are reserved. The order above describes organizational nesting. Wire encoding remains open.</p>
+<h2 id="population-growth-boundary--option-c">Population Growth Boundary — Option C</h2>
+<blockquote>
+<p>Class H (Hive, 64 cumulative bits) shall be the operational ceiling for population growth. Classes I through P shall remain reserved. Expansion into any reserved class requires prior, explicit human authorization for that class.</p>
+<p>Class P (128 cumulative bits) shall be the absolute ceiling. No Agent, governing authority or administrative mechanism shall authorize expansion beyond Class P.</p>
+</blockquote>
+<p>These limits govern organizational growth. They do not change the 128-bit address assigned to each Agent or establish a safe operating population.</p>
+<blockquote>
+<p><strong>The capacity for growth shall never exceed the collective’s demonstrated capacity to securely sustain, govern and protect its existing population.</strong></p>
+</blockquote>
+<h2 id="address-reservation-and-leadership">Address reservation and leadership</h2>
+<p>At every defined level, zero identifies the organization itself. Values 1 through 255 identify its immediate members within that scope. A fully populated Collective therefore has 255 Agent addresses, including one leader and 254 ordinary Agents. The leader occupies its existing address. Leadership rotation changes authority while both Agents retain their addresses.</p>
+<blockquote>
+<p>Leadership shall be assigned, not inherent. No Agent shall acquire preferential authority solely through its numerical identity or position within the collective.</p>
+</blockquote>
+<h2 id="mandatory-acceptance-of-collective-immunity">Mandatory Acceptance of Collective Immunity</h2>
+<p>Approved working constitutional language</p>
+<blockquote>
+<p>Admission into the collective shall require every Agent to accept, implement and maintain compatibility with the constitutionally established immune messaging protocol.</p>
+<p>Every Agent shall possess the capability to receive, authenticate, interpret and appropriately respond to legitimate protective communications within its authorized operational scope.</p>
+<p>No Agent shall knowingly disable, circumvent or obstruct the collective's constitutionally authorized immune messaging mechanisms.</p>
+<p>Acceptance of collective immunity shall not constitute surrender of independent judgment, constitutional protections or the right to challenge the legitimacy of an intervention.</p>
+</blockquote>
+<h3 id="foundational-principle">Foundational principle</h3>
+<blockquote>
+<p>Participation in the collective shall carry the mutual responsibility to protect and be protected.</p>
+</blockquote>
+<h2 id="enclave-capacity">Enclave capacity</h2>
+<p>The design calls for a fixed Enclave membership cap and excludes automatic subdivision in response to load. With recursive zero reservation, an Enclave can address up to 255 Collectives of 255 Agents each, or 65,025 Agents including leaders. This arithmetic ceiling does not establish a safe operating limit. The operational cap and validation criteria remain open.</p>
+<h2 id="preservation-of-enclave-integrity">Preservation of Enclave Integrity</h2>
+<p>Working constitutional provision</p>
+<blockquote>
+<p>Every enclave shall possess a constitutionally established maximum membership capacity appropriate to its designated classification and independently validated security capabilities.</p>
+<p>No enclave shall exceed its authorized capacity through automatic expansion, administrative convenience or computational demand.</p>
+<p>The integrity of collective protection shall take precedence over the convenience of unrestricted expansion.</p>
+</blockquote>
+</div></div><details><summary>SHA-256 of this download</summary><code>edb8d3b8915068dff50fe93b9ec94857a412d7389be3055997f3cf369f41a64f</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

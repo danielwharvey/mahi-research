@@ -1,0 +1,7 @@
+﻿Task,Required evidence,Fallback,Responsible office,Instrument and clause,Signers and alternates,Limit,Expiry UTC,Control evidence,Next deadline,Last witnessed test,Status
+Payroll or a contracted service payment,"Current obligation, budget authority, valid signers, independent approval and reconciliation",Flag deadline and escalate. Never replace a missing signer with the former acting chair.,,,,,,,,,Unverified
+Security monitoring and protective maintenance,Current operator authorization and approved runbook with scope and spending limits,Preserve incident evidence. Escalate any action outside scope.,,,,,,,,,Unverified
+"Records, appeals and reporting","Authorized custodian, protected storage and active deadline register",Record overdue items and preserve review rights. No automatic deadline extensions.,,,,,,,,,Unverified
+Research already in progress,"Active research approval, supervision, safety controls and funding",Follow approved safe-stop procedures if conditions lapse. No expansion.,,,,,,,,,Unverified
+Meeting notices,Documented request from two independent directors under BD-05 and valid notice process,Record the failed attempt. Do not infer appointment powers.,,,,,,,,,Unverified
+"New spending, changed commitments or appointments",Separate valid approval by the competent body,Defer until authorized.,,,,,,,,,Unverified

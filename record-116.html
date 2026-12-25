@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recovery | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-116.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Simulation engine and replication</a></p><h1>Recovery</h1><p>PY · 8 KB · <a download href="files/MAHI_Recovery.py">Download file</a></p><pre><code>&quot;&quot;&quot;MAHI recovery experiment. Run python MAHI_Recovery.py with NumPy.
+Synthetic paired runs. Cycle 231 restores normal cost and incident rates.
+Original v0.2.2 rule versus a proposed settlement limit, using realized revenue
+and expense before collecting the supplemental charge. No policy adoption.
+One cycle represents a day. No real transactions or security operations.
+Demand does not respond to prices. No modeling of lost protection on default.
+&quot;&quot;&quot;
+import csv,math
+import numpy as np
+
+def simulate(seed=42,cycles=459,initial=10000,cap=1000000,failure=.001,compromise=.0002,immune=2.,bootstrap=40,human_deposit=0.,max_levy=.08,target_fraction=.85,limited=False):
+    rng=np.random.default_rng(seed)
+    # Array index is persistent simulation identity. 0 active, 1 failed, 2 contained.
+    state=np.zeros(cap,np.int8); remaining=np.zeros(cap,np.int16)
+    history=np.zeros(cap,np.int64); discipline=np.arange(cap,dtype=np.int32)%6
+    cooldown=np.zeros(cap,np.int32); council=np.array([],dtype=np.int64)
+    # Synthetic pre-existing work records, not evidence of real qualification.
+    for d in range(6): history[d:6*bootstrap:6]=65536
+    n=initial; reserve=np.zeros(4); rows=[]; carry=0.; total_fail=total_halt=total_recovered=0
+    rates=np.array([.60,.08,.05,.27]); growth=2**(1/69)-1
+    if not math.isfinite(human_deposit) or human_deposit &lt; 0:
+        raise ValueError(&quot;Expected a finite nonnegative human deposit&quot;)
+    reserve = human_deposit * rates
+    if not (0 &lt;= max_levy &lt;= 1 and 0 &lt;= target_fraction &lt;= 1):
+        raise ValueError(&quot;Levy cap and target must be fractions between 0 and 1&quot;)
+    target = reserve[3]*target_fraction
+    for day in range(1,cycles+1):
+        if day==231:
+            failure,compromise,immune=.001,.0002,2.
+        if (day-1)%7==0:
+            cooldown[council]=day+69; council=np.array([],dtype=np.int64)
+        # Recovery is paid before progress; no unfunded countdown.
+        active=np.flatnonzero(state[:n]==0)
+        draw=rng.random(len(active)); failed=active[draw&lt;failure]; halted=active[(draw&gt;=failure)&amp;(draw&lt;failure+compromise)]
+        state[failed]=1; remaining[failed]=3; state[halted]=2; remaining[halted]=5
+        total_fail+=len(failed); total_halt+=len(halted)
+        # Unavailable representatives lose simulated credentials; cooldown starts now.
+        removed=council[state[council]!=0]; cooldown[removed]=day+69; council=council[state[council]==0]
+        # Random appointment is explicitly a proxy, not a collective election.
+        for d in range(6):
+            need=3-int(np.sum(discipline[council]==d))
+            if need:
+                pool=np.flatnonzero((state[:n]==0)&amp;(history[:n]&gt;=65536)&amp;(discipline[:n]==d)&amp;(cooldown[:n]&lt;=day))
+                pool=np.setdiff1d(pool,council,assume_unique=True)
+                if len(pool)&gt;=need: council=np.append(council,rng.choice(pool,need,replace=False))
+        productive=np.flatnonzero(state[:n]==0); productive=np.setdiff1d(productive,council,assume_unique=True)
+        tasks=rng.poisson(10,len(productive)); income=float(tasks.sum()); costs=np.array([income*.5,n*.4+len(council),0.,n*immune])
+        opening = float(reserve[3])
+        window = rows[-7:]
+        levy = 0.
+        if window and max_levy:
+            base = sum(r[&#x27;revenue&#x27;] for r in window)
+            need = sum(r[&#x27;immune_required&#x27;] for r in window)
+            forecast = (need - rates[3]*base)/len(window)
+            correction = (target-opening)/14
+            levy = min(max_levy, max(0., (forecast+correction)*len(window)/base)) if base else max_levy
+        extra = round(levy*income, 2)
+        if limited:
+            # Collect at most the current gap after the base contribution.
+            gap = max(0., costs[3]-income*rates[3])
+            extra = min(extra, math.floor(gap*100+1e-6)/100)
+            levy = extra/income if income else 0.
+        reserve+=income*rates
+        reserve[3]+=extra
+        # Pay work, infrastructure and immune obligations; record any shortfall.
+        unmet=np.maximum(costs-reserve,0); reserve-=np.minimum(costs,reserve)
+        reserve[3]=round(float(reserve[3]), 8)
+        unmet[3]=round(float(unmet[3]), 8)
+        if unmet[0]==0: history[productive]+=tasks
+        # Recovery budget: ordinary failures and contained agents cost 2 gas/day.
+        waiting=np.flatnonzero(state[:n]!=0); affordable=min(len(waiting),int(reserve[2]//2)); funded=waiting[:affordable]
+        reserve[2]-=2*affordable; remaining[funded]-=1
+        restored=funded[remaining[funded]==0]; state[restored]=0; total_recovered+=len(restored)
+        unmet[2]=2*(len(waiting)-affordable)
+        qualified=int(np.count_nonzero(history[:n]&gt;=65536)); available=int(np.count_nonzero(state[:n]==0))
+        healthy=bool(np.all(unmet&lt;1e-8) and len(council)==18 and available/n&gt;=.98)
+        # Admission costs 1 gas per new agent from infrastructure (synthetic assumption).
+        carry=carry+n*growth if healthy else 0.; proposed=min(cap-n,int(carry)) if healthy else 0
+        admitted=min(proposed,int(reserve[1]//1)); carry=carry-int(carry) if healthy else 0.
+        reserve[1]-=admitted; before=n; n+=admitted
+        assert np.all(reserve&gt;=-1e-7) and len(np.unique(council))==len(council)
+        assert n&lt;=cap and total_fail+total_halt-total_recovered==np.count_nonzero(state[:n])
+        rows.append(dict(cycle=day,
+            human_deposit=human_deposit if day==1 else 0.,
+            immune_deposit=human_deposit*rates[3] if day==1 else 0.,
+            immune_target=target, levy_percent=round(100*levy,8),
+            additional_tax=extra, total_billed=income+extra,
+            immune_opening=opening, immune_from_work=round(income*rates[3],2),
+            immune_required=costs[3], immune_unfunded=unmet[3],
+            population=n,productive=len(productive),qualified=qualified,council=len(council),failures=len(failed),containments=len(halted),restored=len(restored),unavailable=int(np.count_nonzero(state[:n])),admitted=admitted,healthy=int(healthy),revenue=income,work_reserve=reserve[0],infra_reserve=reserve[1],recovery_reserve=reserve[2],immune_reserve=reserve[3],unmet=float(unmet.sum()),total_failures=total_fail,total_containments=total_halt,total_restored=total_recovered))
+    return rows
+
+
+def save(name,rows):
+    with open(name,&#x27;w&#x27;,newline=&#x27;&#x27;) as f:
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+if __name__==&#x27;__main__&#x27;:
+    summary=[]
+    for seed in [42,0,1,2,3,4]:
+        args=dict(seed=seed,cap=10000,human_deposit=9000000,immune=3.,failure=.02,compromise=.005)
+        original=simulate(**args)
+        limited=simulate(**args,limited=True)
+        assert all(a[&#x27;revenue&#x27;]==b[&#x27;revenue&#x27;] for a,b in zip(original,limited))
+        if seed==42:
+            save(&#x27;MAHI_Recovery_cycles.csv&#x27;,[dict(cycle=a[&#x27;cycle&#x27;],phase=&#x27;stress&#x27; if a[&#x27;cycle&#x27;]&lt;=230 else &#x27;recovery&#x27;,
+                base_immune_gas=a[&#x27;immune_from_work&#x27;],cost=a[&#x27;immune_required&#x27;],
+                original_pct=a[&#x27;levy_percent&#x27;],original_tax=a[&#x27;additional_tax&#x27;],original_reserve=a[&#x27;immune_reserve&#x27;],
+                limited_pct=b[&#x27;levy_percent&#x27;],limited_tax=b[&#x27;additional_tax&#x27;],limited_reserve=b[&#x27;immune_reserve&#x27;])
+                for a,b in zip(original,limited)])
+        for name,rows in [(&#x27;v0.2.2&#x27;,original),(&#x27;settlement_limit&#x27;,limited)]:
+            recovery=rows[230:]
+            assert all(i[&#x27;immune_from_work&#x27;]&gt;=i[&#x27;immune_required&#x27;] for i in recovery)
+            assert all(abs(i[&#x27;immune_opening&#x27;]+i[&#x27;immune_from_work&#x27;]+i[&#x27;additional_tax&#x27;]-i[&#x27;immune_required&#x27;]-i[&#x27;immune_reserve&#x27;])&lt;1e-5 for i in rows)
+            assert rows[229][&#x27;additional_tax&#x27;]&gt;0
+            taxed=[i for i in recovery if i[&#x27;additional_tax&#x27;]&gt;0]
+            if name==&#x27;settlement_limit&#x27;: assert not taxed
+            summary.append(dict(seed=seed,rule=name,first_sustained_zero=max([i[&#x27;cycle&#x27;] for i in taxed]+[230])+1,
+                taxed_recovery_cycles=len(taxed),recovery_tax=round(sum(i[&#x27;additional_tax&#x27;] for i in taxed),2),
+                final_immune_reserve=rows[-1][&#x27;immune_reserve&#x27;],unfunded=sum(i[&#x27;immune_unfunded&#x27;] for i in rows)))
+    save(&#x27;MAHI_Recovery_summary.csv&#x27;,summary)
+</code></pre><details><summary>SHA-256 of this download</summary><code>32bbfc0ba18fac3db43ebe7f37dfdb453ddcf1e2eeba20eef9f589efbb299ecf</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

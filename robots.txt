@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://danielwharvey.github.io/mahi-research/sitemap.xml

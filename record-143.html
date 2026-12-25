@@ -1,0 +1,449 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SignalBITS Cryptography Review Annex v0.1 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-143.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p><a href="library.html">Research library</a></p><h1>SignalBITS Cryptography Review Annex v0.1</h1><p>Text edition · Original formatting, binary attachments and separate data files omitted</p><a download href="files/SignalBITS_Cryptography_Review_Annex_v0.1-public-text.txt">Download text</a><pre><code>MUTUALISTIC AI-HUMAN INITIATIVE
+SignalBITS
+Technical Annex for Independent Cryptographic Review
+Signal Binary Interconnecting Transmitting Signatures
+AUTHENTICATED COMMUNICATION  •  EVIDENCE PROVENANCE  •  BOUNDED AUTHORIZATION
+A request for adversarial technical review — not an implementation or security claim
+Independent research initiative seeking academic collaborators and scientific validationInitiative lead: Daniel W. Harvey  |  Louisiana, USAAI-assisted literature discovery, synthesis and drafting; independent review pendingVersion 0.1  |  23 December 2026
+REVIEWER’S MANDATE
+Identify flaws, prior art, attack paths, protocol-composition errors and reasons this proposal should be rejected or redesigned. No endorsement is requested or presumed.
+
+Mutual Protection. Cooperative Intelligence. Shared Prosperity.
+
+1. Purpose and Review Request
+This annex asks an independent cryptographer or protocol-security researcher to assess whether SignalBITS is a coherent, useful and safe application-layer message/evidence profile for agent-to-agent communications. The reviewer is asked to identify overlaps with existing standards, attack paths, design gaps and the minimum changes required before a prototype is attempted.
+STATUS AND CLAIMS DISCIPLINE
+SignalBITS is a proposed profile. It is not implemented, standardized, formally analyzed or independently validated. This document makes no claim of cryptographic novelty, security, legal non-repudiation or factual truth.
+
+1.1 Proposed purpose
+A structured envelope binding a sender identity, recipient, task, purpose, requested action, time bounds and evidence references.
+Cryptographic protection using established, interoperable mechanisms—not a custom cipher, signature scheme or key exchange.
+Receiver-side validation of identity, message integrity, audience, freshness, replay, authorization and evidence handling.
+Attributable, signed validator observations and execution receipts, with independent external-state checks when real-world completion matters.
+Integration with MISL signal semantics and defensive workflows without giving alert senders or validator groups automatic punitive authority.
+1.2 What SignalBITS is not
+Not a replacement for A2A, HTTPS/TLS, OAuth, MLS, COSE, JOSE, W3C credentials or established identity infrastructure.
+Not a new cryptographic primitive. The “DNA” analogy is metaphorical; no molecular-DNA encoding is proposed.
+Not a truth oracle: a valid signature proves that a key signed specified data, not that the claim is accurate.
+Not a consensus protocol or a substitute for policy enforcement, human governance or constitutional review.
+Not a mechanism that can force compliant use of plaintext after disclosure; enforcement requires external controls.
+1.3 Central review question
+CORE QUESTION
+Is there a defensible, interoperable profile—built from existing standards—that adds measurable value through evidence provenance, independent corroboration, authorization binding and execution attestation for multi-agent security events? Or is the proposal redundant, unsafe or better expressed as extensions to existing protocols?
+
+2. Protocol Positioning and System Boundaries
+Component
+Status
+Role
+Boundary
+ANIS — Agent-Native Immune System
+Existing conceptual research preprint
+Agent-level and collective defensive architecture to study as prior art.
+Not SignalBITS; no endorsement or collaboration is implied.
+MISL — Mitokine-Inspired Signaling Layer
+Proposed concept
+Defines signal semantics, stress/anomaly context, propagation and response coordination.
+Defines what to signal; does not prove the signal true or authorize action.
+SignalBITS
+Proposed message/evidence profile
+Protects structured communication, evidence references, authorization context and attestations.
+Does not decide whether a claim is factually true or whether an action is ethical.
+Policy enforcement / human governance
+Required external controls
+Checks current permissions and constrains consequential actions.
+Must be independently enforced; must not be delegated to the agent model alone.
+
+2.1 Existing layers to reuse
+Existing technology
+Potential role
+What remains unsolved
+A2A v1.0 family
+Agent discovery, interoperable messages, tasks and artifacts.
+Application evidence, truth, agent policy and full governance.
+TLS / enterprise identity
+Transport confidentiality/integrity and endpoint authentication.
+Application-level provenance across intermediaries and authorization of the requested action.
+MLS (RFC 9420)
+Optional end-to-end group messaging and group key establishment.
+Truth of claims, capability policy and safe collective decisions.
+COSE/CBOR or JWS/JSON+JCS
+Existing signed-object and serialization approaches. Choose a reviewed profile.
+Identity lifecycle, purpose enforcement, evidence reliability and policy.
+W3C Verifiable Credentials 2.0
+Issuer/holder/verifier model for credential claims.
+Whether the issuer or underlying claims are trustworthy.
+OAuth DPoP / delegated authorization
+Sender-constrained tokens and proof-of-possession for API access.
+General message provenance or truth of agent reports.
+Nov. 2026 agent-messaging I-D
+Direct prior art for signed, purpose-bound, expiring agent messages with MLS binding and replay checks.
+A full threat analysis, deployment profile and empirical comparison remain for review; it is an experimental individual Internet-Draft.
+
+Design position: SignalBITS should be evaluated as a narrow application profile or extension—not a parallel transport, identity provider, group-encryption system or bespoke cryptographic stack.
+3. Security Goals and Critical Distinctions
+Goal
+Intended meaning
+Evidence / mechanism to assess
+Origin authentication
+Receiver verifies which credential/key signed the protected envelope.
+Signature plus verified key-to-agent binding and credential lifecycle status.
+Message integrity
+Protected fields and referenced content are not altered undetectably.
+Signature/MAC over precisely defined bytes or deterministic representation.
+Context binding
+Message cannot be moved to a different recipient, task or protocol context.
+Signed audience, task, protocol version, purpose and domain separation.
+Freshness / replay
+Old or duplicated requests are not accepted as new commands.
+Unique message ID/nonce, expiry, replay state and idempotency rules.
+Authorization separation
+Valid identity does not imply permission.
+Independent policy decision and reference monitor/tool gateway.
+Evidence provenance
+Who observed what, when, using which method and source is inspectable.
+Signed evidence records, digests, source identifiers and verification context.
+Confidentiality
+Only intended parties can read protected content where required.
+TLS and, where needed, a reviewed E2EE group profile such as MLS.
+Accountable attestation
+A component signs a record of what it claims to have executed or observed.
+Signed receipt plus independent external-state evidence where necessary.
+Privacy
+Identity and event metadata are not disclosed more broadly than needed.
+Data minimization, scoped identifiers, access controls and leakage analysis.
+
+SIGNATURE ≠ TRUTH
+A signature attributes a defined statement to a key. It does not prove the sender is honest, the evidence is complete, the signer’s runtime was uncompromised, or the statement is factually correct.
+
+AUTHENTICATION ≠ AUTHORIZATION
+A verified agent is not automatically permitted to perform the requested operation. Current permissions and delegation must be checked separately at the point of action.
+
+ATTESTATION ≠ REAL-WORLD PROOF
+A signed receipt proves that a key signed a receipt. For a bank transfer, blockchain deposit or external action, verify the relevant authoritative state independently.
+
+4. Threat Model
+Assume multiple agents act on behalf of human or organizational principals, communicate across trust boundaries and may invoke tools or delegate work. An adversary may control one or more agents, one operator, selected evidence sources or parts of the communication infrastructure. This model is deliberately incomplete and is offered for challenge.
+Asset / boundary
+Threat actor or failure
+Question for reviewer
+Identity and keys
+Key theft, compromised runtime, malicious operator or insider.
+How are logical identity, runtime instance, operator and key linked? What is the compromise/revocation path?
+Delegated authority
+Parent agent grants a sub-agent excessive capability.
+How is scope attenuated, audience-limited, time-bounded and revoked across the chain?
+Message envelope
+Replay, substitution, reordering, truncation, parser ambiguity or downgrade.
+Which exact fields are signed? How are version, recipient, task, purpose, nonce and expiry bound?
+Evidence
+Fabricated, stale, cherry-picked or inaccessible source data.
+What is signed: raw evidence, digest, locator, verifier observation or all? How is provenance assessed?
+Validator group
+Sybil operator, collusion, correlated models or shared evidence source.
+What makes validators independent? Is a quorum meaningful if all share operator/model/data?
+Policy enforcement
+Confused deputy, prompt injection, policy bypass or compromised tool gateway.
+Can the agent call a tool without passing an independent authorization point?
+Audit/privacy
+Insider alters records or observers infer sensitive relationships.
+How can evidence be tamper-evident without exposing private data or permanent activity traces?
+Availability
+Spam, expensive evidence fetches, parser abuse, registry outage or DoS.
+What quotas, rate limits, bounded parsing and safe-degradation policies are required?
+
+4.1 Attacker capabilities to assume
+Send arbitrary malformed messages and replay previously valid messages.
+Operate multiple agent identities, possibly under common ownership or control.
+Compromise an agent runtime or signing key, but not necessarily all trust roots.
+Manipulate evidence sources, exploit clock skew, delay revocation information or induce network partitions.
+Try to make legitimate behavior appear malicious or make malicious behavior appear corroborated.
+5. Proposed Envelope — Logical Fields Only
+The following is a field inventory for review, not a finalized wire format, schema or cryptographic profile. The reviewer should identify fields that are redundant, unsafe, missing or already standardized.
+Field group
+Illustrative fields
+Reviewer concern
+Protocol context
+profile_id, version, message_type
+Prevent cross-protocol confusion, downgrade and ambiguous version negotiation.
+Message identity
+message_id, nonce, issued_at, expires_at
+Define uniqueness, clock-skew handling, receiver replay state and idempotency.
+Issuer identity
+logical_agent_id, credential_ref, key_id, runtime_ref
+Separate persistent logical identity from rotating keys and ephemeral runtime instances.
+Accountable principal
+operator_ref, delegating_principal, mandate_ref
+Bind agent to the principal authorizing the task without assuming issuer/operator/host are the same.
+Recipient/context
+audience, recipient_id, conversation_id, task_id
+Bind request to exact intended recipient and task.
+Purpose/action
+purpose_code, requested_action, capability_scope, policy_ref
+Purpose is signed metadata and policy input—not an enforceable promise after plaintext release.
+Delegation
+parent_agent, grant_ref, attenuated_scope, expiry
+Ensure downstream agents cannot claim more authority than their delegator.
+Evidence
+subject_ref, evidence_digest, source_ref, observed_at, method, verifier_ref
+Bind claims to inspectable evidence; avoid exposing sensitive payloads.
+Payload commitment
+content_type, payload_digest, payload_ref or encrypted_payload
+Bind envelope to content; assess hash choice, access and metadata leakage.
+Signature object
+format, algorithm_id, key_ref, signature
+Use existing signed-object formats; avoid custom signature wrapping or algorithm confusion.
+Validation result
+verifier_id, checks, findings, limitations, signed_result_ref
+Record what was checked; avoid reducing uncertain findings to bare majority votes.
+Execution receipt
+action_id, policy_decision_ref, executor, result_ref, timestamp
+Attest to the executor’s claim; independently verify external state when it matters.
+
+PRIVACY WARNING
+Stable IDs, task references, timestamps and content hashes may enable correlation even if payloads are encrypted. A digest is not automatically anonymous. Consider domain-scoped identifiers, selective disclosure, retention limits and access-controlled evidence.
+
+Illustrative signature coverage (not a specification): sign a domain-separated, deterministic representation of the protected header and content commitment; the cryptographer must define exact byte-level coverage, canonicalization, context binding and verification order.
+6. Proposed Validation and Execution Sequence
+Step
+Operation
+Security boundary
+0. Enrol
+Issuer registers logical agent, responsible principal/operator, approved workload/configuration and credential lifecycle.
+Define trust root, identity continuity, proof of key possession, rotation, revocation and recovery.
+1. Construct
+Sender creates typed envelope with audience, task, purpose, requested action, scope, evidence references and freshness data.
+Strict schema, required fields, size limits and data minimization.
+2. Encode
+Serialize using a selected deterministic, standardized format.
+No custom canonicalization; define parser/duplicate-field/unknown-field behavior.
+3. Sign
+Sign protected representation with a currently valid credential.
+Bind protocol version, issuer, audience, task, expiry, nonce, scope and evidence/payload digest.
+4. Transport/encrypt
+Send over A2A or suitable transport; use TLS. Add MLS or other reviewed E2EE only where needed.
+Separate transport identity from message identity; define visible metadata and group membership changes.
+5. Verify
+Receiver checks schema, credential chain, key state, signature, audience, version, time and replay state.
+Reject or hold on invalid signature, unknown critical algorithm, revoked key or replay.
+6. Authorize
+Independent policy point evaluates current grant, delegation chain and requested action.
+Model reasoning cannot directly authorize tool use; enforce least privilege at point of action.
+7. Corroborate
+Independent validators inspect evidence and return signed observations.
+Record dependence, methods and limitations; corroboration is not proof by vote.
+8. Decide
+Policy engine returns accept, reject, hold/quarantine or human review.
+Proportionate action; no automatic punishment from one signal.
+9. Execute
+Approved action runs through constrained tool gateway/reference monitor.
+Re-check authorization; bind action to approved inputs and idempotency key.
+10. Attest
+Executor signs receipt; external state verified independently where required.
+A receipt is an attributable assertion, not conclusive proof of external completion.
+
+7. High-Priority Attack Scenarios
+Scenario
+Attacker objective
+What the reviewer should test
+Key compromise
+Send malicious messages that verify under a stolen key.
+Damage limitation, revocation speed, runtime/identity binding and recovery.
+Replay / delayed delivery
+Resend a valid command after it was already processed or after policy changed.
+Nonce, expiry, receiver replay cache, offline operation, clock skew and idempotency.
+Cross-context substitution
+Move a signed message to another recipient, task, version or workflow.
+Domain separation and full context binding.
+Delegation escalation
+Use a legitimate agent as confused deputy to exceed the principal’s mandate.
+Chained grants, attenuation, expiry and revocation.
+False evidence
+Sign a digest or statement referring to false/stale evidence.
+Source provenance, evidence availability, methods and independent observations.
+Sybil / collusion
+Create many identities or coordinate validators to manufacture corroboration.
+Unit of independence, registry admission, shared operators/models/data and quorum assumptions.
+Downgrade / parser differential
+Exploit algorithm negotiation or inconsistent parsing.
+Allowlisted suites, version binding, unknown-field policy and parser interoperability.
+Revocation race
+Use a revoked credential before receivers learn of revocation.
+Freshness requirements, offline behavior and fail-open/closed rules by risk tier.
+Metadata correlation
+Infer agent relationships and sensitive workflows from metadata.
+Pseudonymization, encrypted fields, disclosure minimization and retention.
+Denial of service
+Exhaust CPU, memory, storage or evidence APIs.
+Rate/size limits, bounded parsing, quotas, backoff and circuit breakers.
+Purpose theater
+Sign “verify-only” but induce a broader action.
+Distinguish assertion from enforced capability; inspect independent reference monitor.
+False execution receipt
+Sign “completed” without completing the external action.
+Independent state source, system attestation and explicit “unverified” outcome.
+
+8. Standards and Prior Art to Compare
+Reference
+Status / capability
+Implication
+A2A v1.0 family
+Agent interoperability, discovery, message/task/artifact model; standard web security at protocol layer.
+Do not duplicate transport or task lifecycle.
+RFC 9420 / RFC 9750 — MLS
+IETF group key-establishment and end-to-end messaging protocol plus architecture.
+Optional group confidentiality; not agent policy or evidence truth.
+RFC 9052 / RFC 9053 — COSE
+IETF Standards Track signed/MAC/encrypted CBOR structures and related algorithms.
+Candidate compact binary envelope/signature format.
+RFC 8785 — JCS
+Informational RFC for deterministic JSON representation used for consistent hashing/signing.
+Candidate only if JSON chosen; does not define a complete message protocol.
+RFC 8032 — EdDSA
+Describes Ed25519/Ed448 signature algorithms.
+Candidate primitive; profile, deployment policy and lifecycle need review.
+RFC 9449 — DPoP
+OAuth proof-of-possession sender-constrained tokens.
+Could protect API access tokens; not general agent-message truth.
+W3C VC Data Model 2.0
+W3C Recommendation defining issuer/holder/verifier credential model.
+Possible credential representation; claims remain claims.
+NIST Agent Identity Design Tenets (2026)
+NIST design guidance: distinct agent identity, delegation/attenuation, short-lived and revocable authorization.
+Relevant identity governance guidance; not a standalone protocol.
+Chapman, draft-chapman-a2a-mls-04 (16 Nov 2026)
+Active individual experimental I-D; signed purpose-bound expiring agent objects, MLS binding, replay checks; not IETF-endorsed.
+Direct prior art; line-by-line comparison required before novelty claims.
+Shen et al., ANIS (26 Jun 2026)
+Existing conceptual agent immune architecture with collective defense and open protocol questions.
+SignalBITS must be positioned as a supporting communication/evidence profile, not a new immune architecture.
+
+PRIOR-ART POSITION
+The current hypothesis is that SignalBITS may be best expressed as a narrow, interoperable evidence/attestation profile or extension over existing standards. No novelty, patentability or freedom-to-operate claim is made.
+
+9. Questions for the Independent Cryptographer
+Protocol positioning
+Is SignalBITS a distinct profile, an A2A extension, a signed-object profile or an unnecessary duplicate?
+Which parts are already solved by A2A, TLS, OAuth, MLS, COSE/JOSE, W3C credentials and the current agent-messaging Internet-Draft?
+Which trust boundaries or layers are incorrectly combined?
+Identity, delegation and lifecycle
+How should persistent logical identity bind to runtime/workload, configuration, operator and accountable principal?
+What issuance, proof-of-possession, rotation, revocation, recovery and compromise response are appropriate?
+How can delegated scopes be attenuated and verified end-to-end?
+Encoding, signing and replay
+Would you recommend COSE/CBOR, JWS/JSON with JCS, or another established approach?
+Which exact fields must be signed or protected as associated data? How should domain separation and algorithm negotiation work?
+What replay defense is correct for delayed/offline messages, clock skew and duplicate delivery?
+How should versioning, key identifiers and algorithm agility work without downgrade risk?
+Evidence and validators
+How should a signed claim bind to source evidence, provenance, method, time and an independently verifiable artifact?
+What can cryptography prove about a validator observation, and what remains a trust or epistemic question?
+How should shared operators, models, data sources and collusion be represented? Is a quorum appropriate at all?
+Privacy and operations
+Which metadata enables tracking even with encrypted payloads?
+How should the system resist resource exhaustion and malicious parsers?
+What records should be retained, by whom and for how long?
+Conclusion and redesign
+What are the three most serious vulnerabilities or conceptual errors?
+What should be removed or replaced by existing standards?
+What minimal prototype would you test, and what must pass before any security claim?
+10. Prototype and Evaluation Plan — Conditional on Review
+This annex requests a design critique, not certification. A prototype should begin only after the cryptographer has reviewed message semantics, identity lifecycle, key handling, replay protections and the authorization boundary.
+10.1 Minimum isolated prototype
+Two or more test agents in an isolated environment; no production credentials, real funds or personal data.
+One established transport (for example, A2A over HTTPS/TLS) and one signed-envelope format selected after review.
+Test keys and a simple issuer/revocation simulator; no operational keys.
+Separate message verifier, authorization policy point and constrained tool-execution gateway.
+Small validator pool labeled by operator, model family and evidence-source dependency.
+Auditable test records with minimized metadata and repeatable key-compromise scenarios.
+10.2 Negative tests and metrics
+Test
+Expected behavior
+Measure
+Invalid/unknown key
+Reject or quarantine; no action.
+Unauthorized acceptance count.
+Modified signed field
+Signature verification fails.
+Tamper detection.
+Replay or expired message
+Reject duplicate/expired request.
+Replay acceptance count.
+Wrong audience/task/version
+Reject context mismatch.
+Cross-context acceptance.
+Valid signature, no grant
+Authorization denies or escalates to human review.
+Privilege escalation success.
+Colluding validators
+System does not treat vote count as truth.
+False approval under collusion.
+False source evidence
+Claim remains unverified or is flagged.
+False-evidence acceptance.
+Revoked key / stale cache
+Risk-specific safe behavior.
+Revocation exposure window.
+Metadata correlation
+Minimize disclosure; document residual leakage.
+Linkability/leakage.
+Resource exhaustion
+Bound resource use and degrade safely.
+CPU, memory, latency, queue growth.
+
+11. Requested Reviewer Output and Decision Gates
+A short written assessment of whether the proposed profile is distinct, useful and appropriately scoped.
+A standards/prior-art map showing duplicated functionality and recommended reuse.
+A threat-model critique and at least five concrete attacks or failure modes.
+A recommendation for identity, encoding, signature, encryption, revocation and authorization architecture—or a recommendation not to build it.
+A minimal test plan with pass/fail criteria and residual risks.
+A clear statement of what was not assessed; this is not a formal audit or certification.
+Gate
+Proceed if…
+Stop or redesign if…
+Positioning
+A narrow role or extension path is identified.
+It merely duplicates existing standards or adds no measurable value.
+Composition
+Established interoperable mechanisms can express the design.
+Custom crypto or ambiguous trust semantics are required.
+Governance
+Evidence cannot itself grant broad authority; policy enforcement is independent.
+A vote/alert can impose high-impact sanctions or bypass humans.
+Prototype readiness
+Key lifecycle, replay, context binding and failure behavior are specified.
+Critical attacks or safe outage behavior remain undefined.
+Evaluation
+Reproducible experiments can falsify explicit hypotheses.
+Success criteria are chosen only after results are observed.
+
+CONSTITUTIONAL INVARIANT
+The AI Tribunal must be accountable to a framework it cannot rewrite, and humanity must retain the legitimate authority to govern the systems it creates. SignalBITS is a communication/evidence mechanism, not an independent source of sovereignty or enforcement authority.
+
+12. Limitations and Disclosure
+This is an AI-assisted exploratory scoping document for an independent research initiative. It is not a standard, formal protocol specification, security proof, penetration test, implementation guide for production, legal opinion, patent opinion or institutional endorsement. All current versions and technical interpretations should be rechecked by the reviewer. The reviewer is invited to reject the concept, recommend existing standards instead, or propose a different architecture.
+The initiative is peaceful and non-military. Initial work is limited to defensive agent communication and controlled simulation. No autonomous offensive cyber activity, weapons, production financial transactions or high-impact deployment is proposed.
+13. Selected References
+A2A Protocol Community. Agent2Agent Protocol Specification, v1.0 family (current specification page).
+https://a2a-protocol.org/v1.0.1/specification/
+Barnes, R., et al. (2023). The Messaging Layer Security (MLS) Protocol. RFC 9420.
+https://www.rfc-editor.org/rfc/rfc9420.html
+Barnes, R., et al. (2024). The Messaging Layer Security (MLS) Architecture. RFC 9750.
+https://www.rfc-editor.org/rfc/rfc9750.html
+Schaad, J. (2022). CBOR Object Signing and Encryption (COSE): Structures and Process. RFC 9052 / STD 96.
+https://www.rfc-editor.org/rfc/rfc9052.html
+Schaad, J. (2022). CBOR Object Signing and Encryption (COSE): Initial Algorithms. RFC 9053.
+https://www.rfc-editor.org/rfc/rfc9053.html
+Rundgren, A., Jordan, B., &amp; Erdtman, S. (2020). JSON Canonicalization Scheme (JCS). RFC 8785.
+https://www.rfc-editor.org/rfc/rfc8785.html
+Josefsson, S., &amp; Liusvaara, I. (2017). Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032.
+https://www.rfc-editor.org/rfc/rfc8032.html
+Campbell, B., et al. (2023). OAuth 2.0 Demonstrating Proof of Possession (DPoP). RFC 9449.
+https://www.rfc-editor.org/rfc/rfc9449.html
+W3C (2025). Verifiable Credentials Data Model v2.0.
+https://www.w3.org/TR/vc-data-model/
+NIST (6 Nov 2026). Design Tenets for Agent Identity Management Systems.
+https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems
+Chapman, L. D. (16 Nov 2026). End-to-End Encryption and Purpose-Bound Governance for Agent-to-Agent Messaging. draft-chapman-a2a-mls-04.
+https://datatracker.ietf.org/doc/html/draft-chapman-a2a-mls-04
+Shen, B., et al. (26 Jun 2026). Agent-Native Immune System: Architecture, Taxonomy, and Engineering. arXiv:2606.28270.
+https://arxiv.org/abs/2606.28270</code></pre></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

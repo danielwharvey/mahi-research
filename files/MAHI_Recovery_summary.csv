@@ -1,0 +1,13 @@
+seed,rule,first_sustained_zero,taxed_recovery_cycles,recovery_tax,final_immune_reserve,unfunded
+42,v0.2.2,234,3,9265.7,3639522.35,0.0
+42,settlement_limit,231,0,0,3627874.66,0.0
+0,v0.2.2,234,3,8763.59,3639165.88,0.0
+0,settlement_limit,231,0,0,3627597.08,0.0
+1,v0.2.2,234,3,9228.27,3639836.06,0.0
+1,settlement_limit,231,0,0,3628230.18,0.0
+2,v0.2.2,234,3,8811.66,3640922.7,0.0
+2,settlement_limit,231,0,0,3629551.61,0.0
+3,v0.2.2,234,3,9165.87,3638615.69,0.0
+3,settlement_limit,231,0,0,3627431.94,0.0
+4,v0.2.2,234,3,9130.02,3638629.77,0.0
+4,settlement_limit,231,0,0,3626715.03,0.0

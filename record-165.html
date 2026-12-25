@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>handover | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-165.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Historical verification</a></p><h1>handover</h1><p>PY · 2 KB · <a download href="files/handover.py">Download file</a></p><pre><code>&quot;&quot;&quot;Synthetic A01 tabletop. Run with Python 3. No operational rights or identity checks.&quot;&quot;&quot;
+from datetime import datetime, timedelta, timezone
+start=datetime(2026,12,25,12,tzinfo=timezone.utc) # fictional activation
+day=timedelta(days=1)
+def expiry(events):
+    # Ordered records for ONE interruption. A new label cannot start a new case.
+    end=start+30*day
+    for when,kind in sorted(events):
+        if when &lt; start or when&gt;=end: continue
+        if kind in (&#x27;verified return&#x27;,&#x27;successor confirmed&#x27;,&#x27;lost eligibility&#x27;):
+            end=when
+        if kind==&#x27;valid renewal&#x27; and when&lt;start+30*day:
+            end=start+60*day
+    return end
+
+def facilitate(present,yes,notice=True,opening_authorized=True):
+    return notice and opening_authorized and 5&lt;=present&lt;=7 and 4&lt;=yes&lt;=present
+
+def standing(t,until,controls=True,chair_needed=False):
+    return t&lt;until and controls and not chair_needed
+
+def run():
+    cases=[
+        (&#x27;Refusal followed by relabel&#x27;,[(21,&#x27;refused&#x27;),(29,&#x27;renamed&#x27;)],30),
+        (&#x27;Changed standby after renewal&#x27;,[(21,&#x27;valid renewal&#x27;),(44,&#x27;new standby&#x27;)],60),
+        (&#x27;Late renewal&#x27;,[(30,&#x27;valid renewal&#x27;)],30),
+        (&#x27;Repeated renewal&#x27;,[(21,&#x27;valid renewal&#x27;),(53,&#x27;valid renewal&#x27;)],60),
+        (&#x27;Restoration&#x27;,[(21,&#x27;valid renewal&#x27;),(33,&#x27;verified return&#x27;),(34,&#x27;renamed&#x27;)],33),
+        (&#x27;Successor before renewal&#x27;,[(16,&#x27;successor confirmed&#x27;),(21,&#x27;valid renewal&#x27;)],16),
+        (&#x27;Lost eligibility&#x27;,[(14,&#x27;lost eligibility&#x27;)],14)]
+    for name,events,expected in cases:
+        result=expiry([(start+t*day,k) for t,k in events])
+        if result!=start+expected*day: raise AssertionError(name)
+        print(&#x27;PASS&#x27;,name,&#x27;ends&#x27;,result.isoformat())
+    t=start+30*day
+    tests={&#x27;Lost quorum&#x27;:not facilitate(4,4),&#x27;Ordinary meeting&#x27;:facilitate(5,4),
+           &#x27;No notice&#x27;:not facilitate(5,5,False),&#x27;No opening mandate&#x27;:not facilitate(5,5,True,False),
+           &#x27;Expired mandate&#x27;:not standing(t,t),&#x27;Independent valid mandate&#x27;:standing(t,t+day),
+           &#x27;Chair signature&#x27;:not standing(t,t+day,chair_needed=True),
+           &#x27;Missing control&#x27;:not standing(t,t+day,controls=False)}
+    for k,v in tests.items():
+        if not v: raise AssertionError(k)
+        print(&#x27;PASS&#x27;,k)
+if __name__==&#x27;__main__&#x27;: run()
+</code></pre><details><summary>SHA-256 of this download</summary><code>d68fd79ed2490c740007803b256f0e0eb0053c570d386fe60d8520709d39b8a2</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

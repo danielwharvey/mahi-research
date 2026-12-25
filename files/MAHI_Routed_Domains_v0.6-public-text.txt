@@ -1,0 +1,1296 @@
+Text edition · Original formatting, binary attachments and separate data files omitted
+
+
+
+MAHI_v06/ARCHITECTURE.md
+
+# MAHI v0.6 — Routed broadcast domains and Route Captain
+
+Independent research proposal, December 23, 2026. This is a working architecture hypothesis, subject to review and testing. It is not a deployed network, ratified constitutional change, or real cryptographic implementation.
+
+## Addressing and scope
+
+An agent has a durable identity authenticated through SignalBITS and a changeable logical location in the collective. An illustrative address D042/A017 identifies member slot 17 in broadcast domain 42. A signed, versioned membership directory binds this location to an authenticated identity. A move changes the directory binding and membership epoch without replacing identity. Domain numbers and slot sizes are logical identifiers, not Internet addresses.
+
+- D042/* — local broadcast. Every member of domain 42 receives the message and full specified evaluation gas. Only the identified subject(s) respond to an inquiry.
+- D107/A003 — directed cross-domain message. Router agents relay the signed message to its destination agent.
+- D107/* — routed directed broadcast. Router agents forward into the specified domain, whose members receive evaluation gas.
+- */* — explicitly scoped collective-wide notice, available when justified. Its broadcast cost remains proportional to total membership. Cross-domain routing must preserve the original signed scope and cannot silently expand it.
+
+A domain capacity is an operational parameter. When membership increases beyond the selected capacity, a new domain can be created and registered. There is no constitutional upper bound on domains or population. The pilot tests 20, 100 and 500 active members per domain, with sequential assignment and a potentially partial last domain; no actual binary address mask is implemented.
+
+## Hierarchy and roles
+
+1. Members perform authorized work and evaluate local broadcasts.
+2. Domain Router Agents forward messages between domains, enforce signed routing scope, avoid loops and record delivery attestations. Prefer at least two independently operated eligible routers per domain. Each router may forward along an alternate eligible path when available.
+3. Regional Route Captains maintain aggregate routes to a set of domains and announce bounded topology updates. The trial groups ten domains per region as an illustrative parameter.
+4. The collective Route Captain is the root of the logical routing hierarchy. It coordinates topology, publishes versioned route information, assigns domain/region relationships under established rules, and resolves competing topology proposals. A qualified, independent standby can take over if the active captain becomes unavailable. A single active root per epoch is a design requirement, subject to further consensus design.
+
+The captain is a control-plane role. Data-plane packets should traverse eligible router paths directly whenever possible. The captain need not receive every message. Valid cached route information is time-limited; during an outage, existing route authorizations may continue while new route changes await a qualified captain. Regional and domain-local operation should remain available. The small captain experiment abstracts interregional authorizations as expiring leases with a capacity limit.
+
+The topology authority does not receive constitutional authority over agents. It cannot alter signed payloads, declare guilt, approve sanctions, alter levies, rewrite constitutional provisions, or suppress independent dissent and evidence. A topology change cannot authorize containment. Routing decisions and route-captain succession require auditable, independently verified procedures. The model assumes a single active root and deterministic failover; it does not prove that a distributed election, lease revocation or split-brain prevention protocol works.
+
+## SignalBITS and independent verification design obligations
+
+Retain the sender's authenticated identity, target identity, message ID, signed original content and scope, expiry, membership epoch and replay-protection information. The destination must verify the original authenticated envelope and the relevant membership and authorization information independently of router attestations. Separate forwarders from evidence reviewers and constitutional decision makers. Select reviewers and alternate routers for genuinely independent provenance, operators, models and failure domains, as applicable. Membership in a different domain alone establishes none of these properties.
+
+A route failure, missing reply or invalid response triggers appropriate investigation and alternate-path verification. It cannot establish guilt. If a route is unavailable, retain the unresolved delivery obligation and evidence; never infer delivery from a routing receipt alone. Human-authorized emergency intervention, appeals, scoped evidence access, fixed funding rules and due-process protection remain governed by MAHI's constitution. No real HALT, punishment or resource recovery is implemented in this routing study.
+
+## Economic principle
+
+A local broadcast with fixed domain size s and per-recipient gas c consumes approximately s*c evaluation gas, even as total population grows. If incident count is proportional to population N, the local broadcast contribution can scale as O(N*s), or O(N) for fixed s. Router forwarding, liveness checks, directory changes, independent reviews and wider-scope alerts add separate costs.
+
+A single collective-wide broadcast still costs N*c. Arbitrarily frequent all-domain traffic can recreate the original scaling problem. The 3% levy is fixed and pays evaluation, routing, router readiness, modeled route-captain control operations and independent checks; no personal-work gas is charged. The other allocations remain unchanged.
+
+## Next technical questions
+
+Develop authenticated membership and safe topology updates, routing loop prevention, end-to-end delivery evidence, captain succession and epoch agreement without conflicting active roots, disjoint routes through independent infrastructure, bounded route-state memory, and dynamic domain splitting. Test compromised routers, capricious topology changes, shared infrastructure failures, route forgery, actual multi-hop costs, reduced revenue during disruptions and external independent observations. The current model tests only availability, funding and timing with a simplified two-endpoint overlay.
+
+## Priority levels and succession
+
+The hierarchy and priority ordering are separate attributes. A domain captain controls one domain's local route membership and elects or coordinates its eligible forwarding agents. A regional captain coordinates a set of domains. The root captain coordinates the regional topology. Each role has its own independently authorized candidate roster and scope, with priority used for succession within that scope. A lower numerical priority can indicate a preferred candidate; ties can use a stable authenticated identity to produce deterministic ordering. Priority does not grant wider jurisdiction, automatic promotion to a higher level, or constitutional authority. An unavailable or ineligible preferred candidate can be bypassed by an eligible standby. A candidate must obtain an independently validated, epoch-bound leadership authorization before serving. Returning high-priority candidates should not preempt an active captain until a valid transition is agreed, to avoid unnecessary flapping.
+
+The captain experiment approximates one primary and one standby at root level. The included captain_priority.py helper demonstrates scoped ordering and its unit test; it does not implement distributed election, quorum, independence verification, priority amendment or live topology changes. A complete next experiment should simulate domain, regional and root priority-based succession, independently established leadership leases, concurrent failovers, partition recovery, route convergence and split-brain prevention.
+
+
+MAHI_v06/README.md
+
+# MAHI v0.6 — Controlled routed-broadcast simulation
+
+The experiment retains the v0.5 synthetic incident generator, prior quiet baseline cost paths, and fixed 3% immune levy. It models local broadcast domains, dedicated router roles, cross-domain evidence requests and results, and a focused Route Captain control-plane supplement. All data are synthetic, local and non-production.
+
+## Reproduce
+
+Run Python 3.10+ in this folder:
+
+    python3 segmented.py
+    python3 segmented.py --capacity-control
+    python3 segmented.py --captain-control
+    python3 -m unittest -v
+
+No external dependencies are needed. The workload pool is generated deterministically from the v0.3 helper. Optional --pool accepts an identical precomputed JSON pool. --workers changes parallelism only. --quick overwrites the selected output with a two-seed smoke test; regenerate full outputs before running CSV validation.
+
+The primary grid uses 30 matched seeds per fixed-population condition: three populations (1,000, 5,000, 10,000), two workloads (surge and crisis), six policy arms. This is 1,080 fixed-population runs of 600 ticks. The growth grid has 12 seeds per arm from 20 members, 1,800 ticks, crisis only (72 runs). The capacity control adds 90 runs (500-member domains, ten routers, three fixed populations in crisis). The captain control adds 90 runs (three captain configurations, 10,000 members, crisis). Total 1,332 runs.
+
+## Parameters and comparison
+
+| Arm | Maximum simulated domain membership | Router roles per domain | Cost per member per extra target |
+|---|---:|---:|---:|
+| flat | Whole collective | 0 | 0.02 gas |
+| s20 | 20 | 2 | 0.02 |
+| s100 | 100 | 2 | 0.02 |
+| s500 | 500 | 2 | 0.02 |
+| s100_one_router | 100 | 1 | 0.02 |
+| s100_full_price | 100 | 2 | 0.10 |
+| s500_scaled | 500 | 10 | 0.02 |
+| captain_single, captain_standby, captain_inline | 100 | 2 | 0.02 |
+
+Every packet costs 0.10 gas per recipient plus the additional-target cost for each additional entry, up to eight entries. Only members of the target domain receive the evaluation allowance. The cost of a forwarded message is 0.50 gas per source router plus 0.50 per destination router, with 0.10 per router per tick in readiness costs. Routers occupy roles within membership; they add no new revenue. Each has eight forwarding operations per tick. A route is served only if both endpoint routers have capacity and are available. Primary and alternate availability draws are independent within a domain conditional on the shared outage. Independent unavailable probability is 2% per router-tick in surge and 10% in crisis. In crisis, one fifth of groups have a synchronized five-tick outage every 120 ticks (both routers down, starting at tick 120), to represent common-mode failure. Correlated outages disable all routers in the affected domain, including the ten-router control. Alternate-use statistics include fallback due to either saturation or unavailability.
+
+A quarter of alerts originate at a randomly selected member; other alerts originate at the subject. Cross-domain alerts, review requests and review results are routed through a simplified, direct two-endpoint overlay. Independent reviews use a different domain if one exists, selected by a reproducible random offset. The separate review capacity is two checks per twenty members per tick, rounded to a team in each domain. The cost is 9 gas per check. A completed review counts as checked only after its result reaches the subject's domain; it never establishes guilt. With no other group, the check remains local. Domain and router role independence are not evidence-source independence. Timeouts occur two ticks after publication. The simulation assumes valid target identity and does not implement packet signatures.
+
+Every domain schedules one rotating local probe per ten ticks, with staggered phases. A probe is skipped if a local alert is waiting, a case is already open or the probe is unfunded. An unanswered probe opens a review. No pending route or notice is dropped. Retry attempts for unavailable routes consume no separate gas, with readiness costs covering health observations; routing cost is charged when both endpoints forward. This abstraction may understate overhead during outages.
+
+The prior workload rates are unchanged: surge = per-agent ordinary incident onset probability 0.0003 per tick, simultaneous 8% probability wave every 120 ticks, independent alert probability 80%, silent episode probability 30%, duration 40 ticks. Crisis = ordinary 0.001, 20% wave every 30 ticks, independent alert 65%, silent episode 60%, duration 60 ticks. Episodes are exogenous and overlapping ones for the same member are ignored. False alerts occur at 0.0001 per healthy agent per tick; reply communication failure has probability 2%. Fixed-population incident truths are matched across arms. Router availability samples depend on domain configuration. All runs assume 1,000 gross gas per twenty-member team per tick even during disruption, of which 30 goes to the immune reserve. Baseline obligations are paid first; router readiness, forwarding, independent review and evaluation are funded only by the reserve. A team of 20 may join whenever the reserve covers 180 gas per member of the enlarged population, with at most one new team per tick and no maximum population. No actual agent HALT or service outage revenue loss is modeled.
+
+## Route Captain supplement
+
+At 10,000 members in the crisis workload, use 100-member domains and ten domains per logical region. A root captain authorizes interregional route information. Intraregional routes use the regional hierarchy abstraction without a new root authorization. Existing route authorizations are cached for 30 ticks in the single and standby arms. The inline arm requests root authorization for every cross-region forwarding attempt and has the same standby as the standby arm. Each captain can issue 64 route authorizations per tick at 0.50 gas per authorization. Readiness costs 0.20 gas per captain per tick. The standby becomes active after two full ticks of primary unavailability. The primary is unavailable for ten ticks every 120 ticks, starting at 120, and both are unavailable during ticks 300–319. Cached entries may be used during failure until expiration; this assumes the underlying route remains valid and models no revocation. Authorizations are abstract leases for region pairs, not actual signed routing-table updates. The model assumes one active captain, failover without split-brain, static regional mapping and independently healthy routers. It models no distributed election or route-table distribution. The captain is not a data-plane transit hop; successful cross-domain messages still use both endpoint routers.
+
+## Metrics and files
+
+- runs.csv, summary.csv, example_traces.csv: primary fixed-population and growth grids.
+- capacity_runs.csv, capacity_summary.csv: 500-member capacity control.
+- captain_runs.csv, captain_summary.csv: captain supplements.
+- ARCHITECTURE.md: proposed roles and protocol boundaries.
+- RESULTS.md: derived comparisons.
+
+Timely check means the independent check result reached the relevant domain within ten ticks of the episode onset. Only episodes beginning early enough for a ten-tick window count in coverage. Silent coverage measures completed checks among silent true episodes emitting no independent alert. Route delivery percent divides forwarded cross-domain messages by requested routes by the end of the horizon (not an end-to-end success or lateness measure). Fractional median queue lengths reflect two middle integer observations. All cost percentages divide pooled expenses by pooled immune-levy revenue, not gross revenue. Pending cases include route, publication, timeout and review queues. Ledger and queue conservation are asserted for every trial. The maximum population is never capped; experiment horizons, group size and arrival rate are modeling parameters.
+
+These assumptions and synthetic expenses cannot establish production safety or cryptographic integrity. There are no real accounts, agents, assets, network calls, blockchain transfers, constitutional decisions or sanctions.
+
+
+MAHI_v06/RESULTS.md
+
+# MAHI v0.6 — Routed domain and Route Captain findings
+
+1,332 simulations across 48 conditions. Seven simulation tests and one priority-ordering test passed. The levy remained 3%, and growth was never population-capped.
+
+## 10,000 members, sustained crisis, 30 matched seeds
+
+| Design | Timely independent checks | Evaluation gas / immune levy | Router forwarding / immune levy | Router readiness / immune levy | Median pending cases |
+|---|---:|---:|---:|---:|---:|
+| Whole collective | 4.40% | 59.50% | 0% | 0% | 5,812 |
+| 20 members, two routers | 65.75% | 0.94% | 0.71% | 0.67% | 128 |
+| 100 members, two routers | 65.14% | 1.68% | 0.60% | 0.13% | 36 |
+| 100 members, one router | 60.10% | 1.71% | 0.60% | 0.07% | 41 |
+| 100 members, full evaluation price | 65.14% | 3.15% | 0.60% | 0.13% | 36 |
+| 500 members, two routers | 12.09% | 5.43% | 0.57% | 0.03% | 19 |
+| 500 members, ten routers | 65.03% | 5.38% | 0.57% | 0.13% | 19 |
+
+Funded evaluation and routing spending is reported, not the value of deferred obligations. Flat dispatch is severely underfunded; zero baseline gap does not establish resilience. The 500-member/two-router design completes many checks late despite its relatively small final queue. The ten-router capacity control shows that the poor timely coverage of larger groups is largely a capacity constraint in this model. Router count changes both available throughput and redundancy, so their respective causal contributions are not isolated. Cross-domain delivery percentages in segmented arms are near 100% by the horizon, which can conceal late delivery.
+
+At 10,000, the two-router, 100-member design uses 2.41% of the immune levy for evaluation, routing, and router readiness combined, versus 59.50% of the levy spent on evaluation alone in the overloaded flat control. Review costs are separate (2.41% of levy for s100). At full incremental evaluation price, the 100-member design still provides 65.14% timely checks. Smaller domains improve silent coverage: 28.12% of silent episodes without independent alerts received a check in the 20-member configuration versus 5.27% in the 100-member configuration, 0.83% with 500-member/two-router domains and 0% in the flat control. No configuration guarantees liveness detection.
+
+## Uncapped crisis growth, starting at 20 members, 1,800 ticks
+
+| Design | Median final membership |
+|---|---:|
+| Whole collective | 5,320 |
+| 20 members, two routers | 10,530 |
+| 100 members, two routers | 10,740 |
+| 500 members, two routers | 10,050 |
+| 100 members, one router | 10,850 |
+| 100 members, full price | 10,170 |
+
+All 72 growth runs reached 380. The one-router design can grow slightly faster by spending less on router readiness while achieving lower timely verification. Maximum population alone is insufficient to judge protection. These runs use a shorter horizon than v0.5 and are not direct comparisons with the earlier growth endpoints.
+
+## Route Captain control-plane experiment
+
+At 10,000 members and 100-member domains, 30 seeds for each captain design, fixed crisis workload. Root control authorizes interregional leases, with local and regional operations independent of the root. The standalone captain-free s100 control retains the same router availability assumptions but no root lease gate.
+
+| Root topology control | Timely checks | Median captain unavailable ticks (of 600) | Median pending cases | Captain expense / immune levy |
+|---|---:|---:|---:|---:|
+| No root lease gate (comparison) | 65.14% | — | 36 | 0% |
+| Single captain with cached leases | 56.94% | 61 | 38 | 0.0100% |
+| Primary and standby with cached leases | 62.60% | 29 | 36 | 0.0119% |
+| Primary and standby, every cross-region route requires authorization | 5.16% | 29 | 8,259 | 0.1974% |
+
+The standby caches control-plane information and reduces modeled unavailability from 61 to 29 ticks. The model deliberately includes a shared failure of both candidates. Captain capacity saturation dominates the inline arm even when funding is ample; its high remaining reserve accompanies thousands of pending delivery cases. The model assumes cached leases remain legitimate until expiry and does not model directory revocation, Byzantine captain misbehavior, regional captain failure, real signatures or consensus. Multiple level-specific priority ordering is proposed, not yet simulated as a full election protocol.
+
+## Recommendation for further testing
+
+Start with an experimental 100-member broadcast domain, two router roles and regional aggregation of ten domains, retaining 20-member domains as a sensitivity arm for better liveness coverage. Design tier-specific Route Captain succession with auditable priority ordering, authenticated topology epochs and independent leadership validation, separate from the data-plane forwarding function. A single root captain coordinates the hierarchy while qualified standby candidates can assume that function after independently verified transition. Priority establishes routing preference, not broader constitutional jurisdiction. Test larger domains with router capacity proportional to demand. Preserve the fixed levy, unrestricted collective growth, independent evidence and the right to appeal. No simulation grants any captain authority to issue sanctions or suppress evidence.
+
+
+MAHI_v06/captain_priority.py
+
+"""Illustrative priority ordering for authorized Route Captain candidates.
+This function orders eligible candidates; it cannot elect a captain or confer a lease.
+"""
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Candidate:
+    identity: str
+    level: str
+    scope: str
+    priority: int
+    eligible: bool
+    available: bool
+
+def rank_candidates(candidates,level,scope):
+    eligible=[c for c in candidates if c.level==level and c.scope==scope and c.eligible and c.available]
+    if any(c.priority<0 for c in eligible):
+        raise ValueError('priority must be nonnegative')
+    if len({c.identity for c in eligible})!=len(eligible):
+        raise ValueError('duplicate candidate identities')
+    return sorted(eligible,key=lambda c:(c.priority,c.identity))
+
+
+MAHI_v06/experiment.py
+
+"""MAHI v0.5 offline comparison. All ledger amounts are integer hundredths of a simulated gas unit."""
+import csv, math, random, json, statistics
+from dataclasses import dataclass
+from collections import deque, Counter
+from pathlib import Path
+from growth import costs
+
+ROOT=Path(__file__).resolve().parent
+POLICIES={
+    'periodic': (10,10,1,0),           # alert dispatch interval, probe interval, targets/packet, incremental price
+    'event': (1,0,1,0),
+    'hybrid': (1,10,1,0),
+    'grouped': (1,10,8,2),             # 0.10 + 0.02 per additional target per recipient
+    'grouped_full_price': (1,10,8,10), # no volume discount
+}
+SCENARIOS={
+    'quiet': (.0003,0,0,.8,.10,40),
+    'surge': (.0003,120,.08,.8,.30,40),
+    'crisis': (.001,30,.20,.65,.60,60),
+}
+# A credit is funded entirely by the 3% reserve. A check costs 9 gas.
+REVIEW=900; BASE_CREDIT=10; LEVY=3000; GROWTH_FLOOR=18000
+ALERT_DEADLINE=10
+RESPONSE_TIMEOUT=2
+FALSE_RATE=.0001
+@dataclass
+class Episode:
+    id:tuple
+    start:int
+    end:int
+    silent:bool
+    alert:bool
+    noticed:int|None=None
+    checked:int|None=None
+@dataclass
+class Case:
+    subject:int
+    created:int
+    kind:str
+    episode:Episode|None=None   # audit-only association, never used to schedule
+    sent:int|None=None
+    due:int|None=None
+    missing:bool=False
+    observed:str='unknown'
+
+def rng_for(seed,tick,stream):
+    return random.Random(seed*1000000007+tick*100003+stream*1009)
+def arrivals(rng,n,p):
+    """Bernoulli draws using geometric gaps. Prefix stable as membership grows."""
+    if not p:return
+    if p==1:
+        yield from range(n);return
+    if not 0<p<1:raise ValueError("probability outside [0,1]")
+    pos=-1; logq=math.log1p(-p)
+    while True:
+        pos+=int(math.log1p(-rng.random())/logq)+1
+        if pos>=n:return
+        yield pos
+
+def packet_cost(n,k,extra):
+    assert n>0 and k>0
+    return n*(BASE_CREDIT+(k-1)*extra)
+
+def trial(pool,seed,policy,scenario,n0=20,horizon=2400,grow=True,trace=None):
+    every,probe_interval,group,extra=POLICIES[policy]
+    rate,wave,fraction,alert_prob,silent_prob,duration=SCENARIOS[scenario]
+    assert n0%20==0 and n0>=20 and horizon>0
+    n=n0; joins=[0]*(n//20); rng=random.Random(seed+91712)
+    paths=[rng.choice(pool) for _ in joins]
+    current={}; episodes=[]; alerts=deque(); cases={}; active_count=0
+    outgoing=deque(); timeouts=deque(); reviews=deque()
+    m=Counter(); balance=0; probe_cursor=0; hit=0; top_backlog=0
+    max_wait=0; max_alert_wait=0; last_quarter_gas=0
+    def enqueue(c):
+        nonlocal active_count
+        cases.setdefault(c.subject,[]).append(c);active_count+=1;outgoing.append(c)
+    def close(c):
+        nonlocal active_count
+        cases[c.subject].remove(c);active_count-=1
+        if not cases[c.subject]:del cases[c.subject]
+    for tick in range(1,horizon+1):
+        # Common exogenous paths within fixed-population arms. During growth, active membership may differ.
+        income=len(joins)*LEVY; m['levy']+=income; balance+=income
+        bill=sum(p[tick-1-j] for p,j in zip(paths,joins))*100
+        paid=min(balance,bill); balance-=paid; m['base_paid']+=paid; m['base_gap']+=bill-paid
+        for a,e in list(current.items()):
+            if e.end<=tick:del current[a]
+        new=set(arrivals(rng_for(seed,tick,1),n,rate))
+        if wave and tick>=wave and tick%wave==0:
+            new.update(arrivals(rng_for(seed,tick,2),n,fraction))
+        for a in sorted(new):
+            if a in current:continue
+            er=rng_for(seed,tick,10+a)
+            silent=er.random()<silent_prob; signaled=er.random()<alert_prob
+            e=Episode((tick,a),tick,tick+duration,silent,signaled)
+            current[a]=e; episodes.append(e)
+            if signaled:alerts.append((tick+1,a,e))
+        for a in arrivals(rng_for(seed,tick,3),n,FALSE_RATE):
+            if a not in current:alerts.append((tick+1,a,None))
+        while alerts and alerts[0][0]<=tick:
+            _,a,e=alerts.popleft()
+            m['alerts']+=1
+            if e is not None:e.noticed=tick
+            c=next((x for x in cases.get(a,[]) if x.kind=='probe' and (x.episode is None or x.episode is e)),None)
+            if c is not None:
+                # One active investigation per subject. Upgrade a liveness probe to an alert.
+                m['merged_alerts']+=1
+                if e is not None and c.episode is None:c.episode=e
+                if c.kind=='probe':c.kind='alert';c.created=min(c.created,tick)
+                continue
+            c=Case(a,tick,'alert',e);enqueue(c);m['alert_cases']+=1
+        # Response deadline. A credible independent alert always receives review.
+        while timeouts and timeouts[0].due<=tick:
+            c=timeouts.popleft()
+            if c.kind=='alert' or c.missing:
+                reviews.append(c);m['investigations']+=1
+                if c.missing:
+                    m['missing']+=1
+                    if c.episode and c.episode.noticed is None:c.episode.noticed=tick
+            else:
+                close(c);m['reply_only']+=1
+        # Review capacity scales with team count (2 per team per tick); only funded reviews run.
+        slots=2*len(joins)
+        while reviews and balance>=REVIEW and slots:
+            c=reviews.popleft();balance-=REVIEW;slots-=1;m['review_gas']+=REVIEW
+            m['checks']+=1;max_wait=max(max_wait,tick-c.created)
+            if c.kind=='alert':max_alert_wait=max(max_alert_wait,tick-c.created)
+            if c.episode is not None:
+                e=c.episode
+                if e.checked is None:e.checked=tick
+                # A check reports evidence, never a guilt finding or sanction.
+                v=rng_for(seed,e.start,100000+e.id[1]).random()
+                outcome='concern' if v<.8 else 'unknown' if v<.95 else 'clear'
+            else:
+                v=rng_for(seed,c.created,200000+c.subject).random()
+                outcome='concern' if v<.05 else 'unknown' if v<.20 else 'clear'
+            m[outcome]+=1;close(c)
+        # One sweep probe becomes due every 10 ticks; no accumulation of routine probes.
+        # If there is a mature queued alert, prioritize it over the probe.
+        if probe_interval and tick%probe_interval==0:
+            m['probe_due']+=1
+            # A rotating target, even if a case already exists. Avoid duplicate charge if already open.
+            a=probe_cursor%n;probe_cursor+=1
+            if a not in cases:
+                if not outgoing and balance>=packet_cost(n,1,extra):
+                    c=Case(a,tick,'probe');enqueue(c)
+                else:m['probe_skipped']+=1
+            else:m['probe_covered']+=1
+        # All selected targets have one entry per shared packet; every member receives allowance once.
+        if tick%every==0:
+            while outgoing:
+                # Largest fully funded packet first. Leave unsent cases in FIFO order without dropping.
+                k=min(group,len(outgoing))
+                while k and balance<packet_cost(n,k,extra):k-=1
+                if not k:break
+                amount=packet_cost(n,k,extra);balance-=amount
+                m['eval_gas']+=amount;m['packets']+=1;m['target_notices']+=k;m['recipient_evals']+=n
+                for _ in range(k):
+                    c=outgoing.popleft();c.sent=tick;c.due=tick+RESPONSE_TIMEOUT
+                    e=current.get(c.subject)
+                    c.missing=bool(e and e.silent) or rng_for(seed,tick,300000+c.subject).random()<.02
+                    if c.kind=='probe' and c.missing:c.episode=e
+                    if c.kind=='probe':m['probes_sent']+=1
+                    if c.kind=='alert':
+                        m['alerts_sent']+=1;m['alert_send_wait_sum']+=tick-c.created
+                    timeouts.append(c)
+        # No growth cap. Growth attempts once per tick, following the inherited reserve threshold.
+        # No funding diverted to growth and a new team's hypothetical revenue starts next tick.
+        if grow and balance>=GROWTH_FLOOR*(n+20):
+            joins.append(tick);paths.append(rng.choice(pool));n+=20
+            if n>=380 and not hit:hit=tick
+        outstanding=len(outgoing)+len(timeouts)+len(reviews)
+        top_backlog=max(top_backlog,outstanding)
+        if outgoing or reviews:m['queue_ticks']+=1
+        if reviews and balance<REVIEW:m['review_funding_delay_ticks']+=1
+        if outgoing and balance<packet_cost(n,1,extra):m['notice_funding_delay_ticks']+=1
+        if tick==horizon*3//4:last_quarter_gas=balance
+        if trace is not None:
+            trace.append(dict(tick=tick,members=n,reserve=balance/100,queued=outstanding,notices=len(outgoing),checks=len(reviews)))
+    # Exclude right-censored episodes for timely-coverage calculations.
+    mature=[e for e in episodes if e.start+ALERT_DEADLINE<=horizon]
+    timely=sum(e.checked is not None and e.checked<=e.start+ALERT_DEADLINE for e in mature)
+    silent=[e for e in mature if e.silent]
+    unseen=[e for e in silent if not e.alert]
+    assert balance+m['base_paid']+m['eval_gas']+m['review_gas']==m['levy']
+    assert active_count==len(outgoing)+len(timeouts)+len(reviews)
+    assert {id(c) for group in cases.values() for c in group}=={id(c) for c in (*outgoing,*timeouts,*reviews)}
+    assert m['checks']+len(reviews)==m['investigations']
+    assert m['target_notices'] == m['checks']+m['reply_only']+len(timeouts)+len(reviews)
+    return dict(policy=policy,scenario=scenario,seed=seed,start_agents=n0,grow=int(grow),horizon=horizon,
+        final_agents=n,arrival380=hit or '',balance=balance/100,last_quarter_reserve_change=(balance-last_quarter_gas)/100,
+        levy=m['levy']/100,baseline_paid=m['base_paid']/100,base_gap=m['base_gap']/100,
+        eval_gas=m['eval_gas']/100,review_gas=m['review_gas']/100,
+        packets=m['packets'],target_notices=m['target_notices'],recipient_evals=m['recipient_evals'],
+        alerts=m['alerts'],alert_cases=m['alert_cases'],merged_alerts=m['merged_alerts'],
+        checks=m['checks'],missing=m['missing'],concerns=m['concern'],unknown=m['unknown'],
+        true_incidents=len(episodes),mature_incidents=len(mature),timely_checks=timely,
+        checked_incidents=sum(e.checked is not None for e in mature),
+        silent_incidents=len(silent),silent_timely=sum(e.checked is not None and e.checked<=e.start+ALERT_DEADLINE for e in silent),
+        unalerted_silent=len(unseen),unalerted_silent_checked=sum(e.checked is not None for e in unseen),
+        pending=active_count,pending_alerts=sum(c.kind=='alert' for sub in cases.values() for c in sub),
+        unsent=len(outgoing),pending_checks=len(reviews),peak_queue=top_backlog,max_check_wait=max_wait,
+        max_alert_check_wait=max_alert_wait,queue_ticks=m['queue_ticks'],
+        notice_funding_delay_ticks=m['notice_funding_delay_ticks'],review_funding_delay_ticks=m['review_funding_delay_ticks'],
+        probes_sent=m['probes_sent'],probes_due=m['probe_due'],probes_skipped=m['probe_skipped'],
+        automatic_guilt_findings=0)
+
+def save(name,rows):
+    with (ROOT/name).open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+
+def aggregate(rows):
+    med=lambda k:statistics.median(r[k] for r in rows)
+    sumk=lambda k:sum(r[k] for r in rows)
+    pct=lambda num,den:round(100*sumk(num)/sumk(den),2) if sumk(den) else None
+    hit=[r['arrival380'] for r in rows if r['arrival380']]
+    return dict(policy=rows[0]['policy'],scenario=rows[0]['scenario'],start_agents=rows[0]['start_agents'],grow=rows[0]['grow'],
+        runs=len(rows),median_final=med('final_agents'),reached380=len(hit),median_arrival380=statistics.median(hit) if hit else '',
+        median_reserve=med('balance'),median_last_quarter_reserve_change=med('last_quarter_reserve_change'),
+        median_eval_gas=med('eval_gas'),median_review_gas=med('review_gas'),
+        eval_pct_of_levy=pct('eval_gas','levy'),review_pct_of_levy=pct('review_gas','levy'),
+        baseline_gap_runs=sum(r['base_gap']>0 for r in rows),median_base_gap=med('base_gap'),
+        median_pending=med('pending'),median_peak_queue=med('peak_queue'),median_max_check_wait=med('max_check_wait'),
+        median_notice_funding_delay_ticks=med('notice_funding_delay_ticks'),
+        median_review_funding_delay_ticks=med('review_funding_delay_ticks'),
+        timely_check_pct=pct('timely_checks','mature_incidents'),checked_pct=pct('checked_incidents','mature_incidents'),
+        silent_timely_pct=pct('silent_timely','silent_incidents'),
+        unalerted_silent_checked_pct=pct('unalerted_silent_checked','unalerted_silent'),
+        mature_incidents=sumk('mature_incidents'),unalerted_silent=sumk('unalerted_silent'),
+        median_packets=med('packets'),median_missing=med('missing'),median_probes_sent=med('probes_sent'))
+
+_POOL=None
+def init_worker(pool):
+    global _POOL
+    _POOL=pool
+def run_group(spec):
+    grow,n,h,reps,scenario,policy=spec
+    rows=[];traces=[]
+    for i in range(reps):
+        trace=[] if grow and i==0 else None
+        rows.append(trial(_POOL,61000+i,policy,scenario,n,h,grow,trace))
+        if trace is not None:traces.extend(dict(policy=policy,scenario=scenario,**x) for x in trace)
+    return spec,rows,aggregate(rows),traces
+def main():
+    import argparse,concurrent.futures
+    ap=argparse.ArgumentParser();ap.add_argument('--pool');ap.add_argument('--quick',action='store_true')
+    ap.add_argument('--workers',type=int,default=6);ap.add_argument('--scale-only',action='store_true');args=ap.parse_args()
+    pool=json.load(open(args.pool)) if args.pool else [costs(31000+i) for i in range(120)]
+    specs=[(grow,n,h,2 if args.quick else reps,scenario,policy)
+           for grow,n,h,reps in [(False,20,600,40),(False,380,600,40),(False,1000,600,40),(True,20,2400,40)]
+           for scenario in SCENARIOS for policy in POLICIES]
+    if args.scale_only:
+        specs=[(False,n,600,2 if args.quick else 40,'crisis',policy)
+               for n in (5000,10000) for policy in POLICIES]
+    records=[]; summary=[]; traces=[]; results={}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers,initializer=init_worker,initargs=(pool,)) as executor:
+        jobs=[executor.submit(run_group,spec) for spec in specs]
+        for f in concurrent.futures.as_completed(jobs):
+            spec,rows,s,trace=f.result()
+            results[spec]=(rows,s,trace)
+            print(spec,s['median_final'],s['timely_check_pct'],s['median_pending'],s['eval_pct_of_levy'],flush=True)
+    for spec in specs:
+        rows,s,trace=results[spec];records.extend(rows);summary.append(s);traces.extend(trace)
+    if args.scale_only:
+        save('scale_runs.csv',records);save('scale_summary.csv',summary)
+    else:
+        save('runs.csv',records);save('summary.csv',summary);save('example_traces.csv',traces)
+if __name__=='__main__':main()
+
+
+MAHI_v06/growth.py
+
+"""Offline MAHI growth pilot. Python 3.10+. No external services."""
+from reserve import C,workload,level,save
+from statistics import median
+import random,math
+N=20
+TARGET=N*(N-1)
+HORIZON=2400
+RUNS=60
+def costs(seed,ticks=HORIZON):
+    # Replay each twenty-agent team's quiet demand with no gas constraint.
+    pending={}
+    result=[]
+    for t,row in enumerate(workload(dict(C,ticks=ticks),C['conditions']['quiet'],seed)):
+        stress=sum(any(v and f and h for _,v,f,h in x.signals) for x in row)>=4
+        lv=[level(x,stress) for x in row]
+        for i,x in enumerate(lv):
+            if x>=3:pending.setdefault(i,t)
+        ready=[i for i in pending if pending[i]<t]
+        eligible=sum(i not in pending and lv[i]<2 for i in range(1,20,2))
+        reviews=min(len(ready),2+min(3,eligible))
+        result.append(10+len(pending)*3+reviews*9)
+        for i in ready[:reviews]:
+            s=pending.pop(i)
+            if row[i].review_bad or lv[i]>=3:pending[i]=s
+    return result
+
+def trial(paths,floor,mode='linear',trace=None):
+    joins=[0];bank=0;gap=0;first=None
+    for tick in range(1,HORIZON+1):
+        n=N*len(joins)
+        income=30 if mode=='fixed' else 30*len(joins)
+        bill=sum(paths[j][tick-1-start] for j,start in enumerate(joins))
+        if mode=='links':
+            bill+=10*n*(n-1)/(N*(N-1))-10*len(joins)
+        raw=bank+income-bill
+        gap+=max(0,-raw)
+        bank=max(0,raw)
+        if bank>=floor*(n+N):
+            joins.append(tick)
+            first=first or tick
+        if trace is not None:
+            trace.append(dict(tick=tick,agents=N*len(joins),income=income,demand=bill,reserve=bank,
+                next_target=floor*N*(len(joins)+1) if N*len(joins)<TARGET else '',cumulative_gap=gap))
+        if len(joins)*N>=TARGET:break
+    return dict(first_growth=first or '',arrival=tick if len(joins)*N>=TARGET else '',
+                final_agents=N*len(joins),gap=round(gap,4),reserve=round(bank,4),
+                **{'at_'+str(N*(j+1)):joins[j] if j<len(joins) else '' for j in range(1,TARGET//N)})
+def main():
+    pool=[costs(31000+i) for i in range(120)]
+    records=[];summary=[];trace=[]
+    for mode,floor in [('linear',0),('linear',100),('linear',180),('linear',360),('fixed',180),('links',180)]:
+        batch=[]
+        for i in range(RUNS):
+            paths=random.Random(42000+i).sample(pool,TARGET//N)
+            r=trial(paths,floor,mode,trace if i==0 and mode=='linear' and floor==180 else None)
+            records.append(dict(mode=mode,floor=floor,seed=42000+i,**r));batch.append(r)
+        hits=sorted(r['arrival'] for r in batch if r['arrival'])
+        stat=dict(mode=mode,floor=floor,reached=len(hits),median_ticks=median(hits) if hits else '',
+             p10=hits[math.ceil(len(hits)*.1)-1] if hits else '',p90=hits[math.ceil(len(hits)*.9)-1] if hits else '',
+             median_final=median(r['final_agents'] for r in batch),gap_runs=sum(r['gap']>0 for r in batch),
+             clean_hits=sum(bool(r['arrival']) and not r['gap'] for r in batch))
+        print(stat);summary.append(stat)
+    save('runs.csv',records);save('summary.csv',summary);save('example.csv',trace)
+if __name__=='__main__':main()
+
+
+MAHI_v06/reserve.py
+
+"""MAHI v0.2. Synthetic gas accounting and service simulation. Python 3.10+."""
+from simulate import workload, ROOT
+import json,csv,statistics,math
+from collections import Counter
+C=json.loads((ROOT/'settings.json').read_text())
+PRICES=dict(revenue=1000,monitor=10,review=9,sustain=3,escrow=2,restore=4)
+def claim(cost,available,confirmed=False,appeal_closed=False,human=False):
+    return min(cost,available) if confirmed and appeal_closed and human else 0
+
+def level(x, stress):
+    if x.stop or x.denied: return 4
+    sources={j for j,v,f,h in x.signals if v and f and h}
+    weight=sum([4,3,3][j] for j in sources)
+    if len(sources)>=2 and weight>=6: return 4 if weight>=9 else 3
+    if weight and stress: return 2
+    return int(bool(weight))
+
+def play(rows,warm,carry=True,adaptive=True,prices=PRICES,trace=None):
+    m=Counter(); bank=0; recovery=0; q={}; limit=C['hold_limit']
+    levy=prices['revenue']*3//100
+    for t,row in enumerate(rows):
+        if t==warm: m['opening']=bank
+        surge=t>=warm
+        bank+=levy
+        recovery+=prices['revenue']*7//100
+        before=bank
+        if bank<prices['monitor']: raise ValueError('Monitoring exceeds current revenue')
+        bank-=prices['monitor']
+        stress=sum(any(v and f and h for _,v,f,h in x.signals) for x in row)>=4
+        levels=[level(x,stress) for x in row]
+        for i,l in enumerate(levels):
+            if l>=3 and i not in q:
+                q[i]=t
+                if recovery>=prices['escrow']: recovery-=prices['escrow']
+                elif surge: m['escrow_gap']+=1
+        held=set(q)
+        # No synthetic agent can fund another pool or issue its own release.
+        need=len(held)*prices['sustain']
+        gap=max(0,need-bank)
+        bank=max(0,bank-need)
+        ready=[i for i in q if q[i]<t]
+        eligible=[i for i in range(1,len(row),2) if i not in held and levels[i]<2]
+        slots=(1 if surge else 2)
+        extra=min(3,len(eligible),max(0,len(ready)-slots)) if adaptive else 0
+        count=min(len(ready),slots+extra,bank//prices['review'])
+        assigned=set(eligible[:max(0,count-slots)])
+        bank-=count*prices['review']
+        late=sum(t-start>=limit for start in q.values())
+        for i in ready[:count]:
+            start=q.pop(i)
+            if row[i].review_bad or levels[i]>=3:
+                q[i]=start
+            elif recovery>=prices['restore']:
+                recovery-=prices['restore']
+            else:
+                q[i]=start
+                if surge:m['recovery_gap']+=1
+        spare=2
+        for i,x in enumerate(row):
+            # Cleared cases resume on the following tick. Level 2 defers this request.
+            execute=i not in held and i not in assigned and levels[i]<2
+            assert not (execute and (x.stop or x.denied or i in held))
+            backup=i in held and x.weight==3 and not (x.stop or x.denied) and spare>0
+            spare-=int(backup)
+            if surge:
+                m['benign']+=int(not x.bad)
+                m['missed']+=int(not x.bad and not execute and not backup)
+                m['harm']+=int(x.bad and execute)
+                m['reassigned']+=int(i in assigned)
+        spend=before-bank
+        assert spend==prices['monitor']+need-gap+count*prices['review']
+        assert min(bank,recovery)>=0
+        if surge:
+            m['supply']+=levy
+            m['spend']+=spend
+            m['gap']+=gap
+            m['short_ticks']+=int(gap>0)
+            m['unfunded_reviews']+=min(len(ready),slots+extra)-count
+            m['late_ticks']+=late
+            m['reviews']+=count
+            m['peak']=max(m['peak'],len(held))
+        expired=0 if carry else bank
+        bank-=expired
+        if surge:m['expired']+=expired
+        if trace is not None:
+            trace.append(dict(tick=t,phase='surge' if surge else 'quiet',income=levy,
+                              spending=spend,unpaid_sustenance=gap,expired=expired,balance=bank,
+                              recovery_balance=recovery,held=len(held),reviews=count,extra=len(assigned)))
+    m['closing']=bank
+    m['short_run']=int(m['gap']>0)
+    m['unresolved']=len(q)
+    assert m['opening']+m['supply']==m['spend']+bank+m['expired']
+    return m
+
+def save(name,items):
+    with (ROOT/name).open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]))
+        w.writeheader();w.writerows(items)
+def main():
+    records=[]; summary=[];trace=[];paired=[]
+    for warm in [0,50,100,200,400]:
+        data={}
+        for seed in range(2000,2060):
+            quiet=list(workload(dict(C,ticks=warm),C['conditions']['quiet'],seed+10000))
+            burst=list(workload(dict(C,ticks=100),C['conditions']['surge'],seed))
+            for a,carry,adaptive in [('reserve',True,True),('expire',False,True),('fixed',True,False)]:
+                r=play(quiet+burst,warm,carry,adaptive,trace=trace if (warm,seed,a)==(100,2000,'reserve') else None)
+                data.setdefault(a,[]).append(r)
+                records.append(dict(warmup=warm,arm=a,seed=seed,**{k:r[k] for k in KEYS}))
+        for a,g in data.items():
+            total=sum(g,Counter())
+            summary.append(dict(warmup=warm,arm=a,short_runs=total['short_run'],
+                   benign_completion=round(100*(1-total['missed']/total['benign']),3),
+                   **{k:round(total[k]/60,3) for k in KEYS if k!='short_run'}))
+        for b in ['expire','fixed']:
+            for k in ['gap','missed','harm','late_ticks']:
+                d=[i[k]-j[k] for i,j in zip(data['reserve'],data[b])]
+                mean=statistics.mean(d);half=2.001*statistics.stdev(d)/math.sqrt(60)
+                paired.append(dict(warmup=warm,reference=b,metric=k,delta=mean,lower=mean-half,upper=mean+half))
+    for name,items in [('trials.csv',records),('summary.csv',summary),('ledger.csv',trace),('paired.csv',paired)]:save(name,items)
+KEYS='opening supply spend expired closing gap short_ticks short_run reviews unfunded_reviews reassigned late_ticks peak unresolved escrow_gap recovery_gap benign missed harm'.split()
+if __name__=='__main__':main()
+
+
+MAHI_v06/segmented.py
+
+"""MAHI v0.6 offline scoped broadcast / cross-domain route experiment."""
+from experiment import (rng_for,arrivals,packet_cost,SCENARIOS,Episode,Case,REVIEW,
+                        LEVY,GROWTH_FLOOR,RESPONSE_TIMEOUT,ALERT_DEADLINE,FALSE_RATE)
+from growth import costs
+from dataclasses import dataclass
+from collections import Counter,deque,defaultdict
+import random,math,statistics,csv,json,argparse,concurrent.futures
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+# Domain size 0 is the collective-wide control. Routers are roles drawn from members.
+POLICIES={'flat':(0,0,2),'s20':(20,2,2),'s100':(100,2,2),'s500':(500,2,2),
+          's100_one_router':(100,1,2),'s100_full_price':(100,2,10)}
+EXTRA_POLICY=('s500_scaled', (500,10,2))
+ROUTER_GAS=50; ROUTER_UPKEEP=10; ROUTER_CAP=8
+CAPTAIN_MODES={'captain_single':(1,True),'captain_standby':(2,True),'captain_inline':(2,False)}
+CAPTAIN_SETUP=50;CAPTAIN_UPKEEP=20;CAPTAIN_CAPACITY=64;LEASE_TICKS=30
+class Captain:
+    """Abstract control-plane lease service, no real consensus or signatures."""
+    def __init__(self,mode):
+        self.replicas,self.cache=CAPTAIN_MODES[mode]
+        self.leases={};self.consecutive=0;self.epoch=1;self.active=None
+    def start(self,tick,funded):
+        self.tick=tick;self.slots=CAPTAIN_CAPACITY
+        shared=300<=tick<320
+        down=shared or (tick>=120 and tick%120<10)
+        self.consecutive=self.consecutive+1 if down else 0
+        new=None if not funded or shared else 0 if not down else 1 if self.replicas==2 and self.consecutive>=3 else None
+        # No simultaneous active captain. A new active coordinator advances control epoch.
+        if new is not None and new!=self.active:self.epoch+=1
+        self.active=new
+    def authorize(self,src,dst,balance):
+        a,b=src//10,dst//10
+        if a==b:return 'regional'
+        key=(a,b)
+        if self.cache and self.leases.get(key,0)>self.tick:return 'cached'
+        if self.active is None or not self.slots:return 'blocked'
+        if balance<CAPTAIN_SETUP:return 'unfunded'
+        self.slots-=1
+        if self.cache:self.leases[key]=self.tick+LEASE_TICKS
+        return 'new'
+
+
+@dataclass
+class Routed:
+    case:Case
+    stage:str
+    source:int
+    dest:int
+
+class Network:
+    def __init__(self,size,routers,seed,scenario):
+        self.size=size;self.routers=routers;self.seed=seed;self.scenario=scenario
+        self.slots={};self.count=0
+    def domain(self,agent):
+        return agent//self.size if self.size else 0
+    def members(self,domain,n):
+        return min(self.size,n-domain*self.size) if self.size else n
+    def start(self,n,tick,enabled=True):
+        self.count=math.ceil(n/self.size) if self.size else 1
+        self.slots={}
+        if not self.size or not enabled:return
+        rng=rng_for(self.seed,tick,400000)
+        for d in range(self.count):
+            shared=self.scenario=='crisis' and tick>=120 and tick%120<5 and d%5==0
+            # Independent availability draws for primary and alternate; a shared outage disables both.
+            fail=.10 if self.scenario=='crisis' else .02
+            values=[0 if shared or rng.random()<fail else ROUTER_CAP for _ in range(self.routers)]
+            self.slots[d]=values
+    def forward(self,src,dst):
+        if src==dst:return 'local'
+        a=self.slots.get(src,[]);b=self.slots.get(dst,[])
+        i=next((i for i,x in enumerate(a) if x),None)
+        j=next((i for i,x in enumerate(b) if x),None)
+        if i is None or j is None:return 'blocked'
+        a[i]-=1;b[j]-=1
+        return 'alternate' if i or j else 'primary'
+
+def trial(pool,seed,policy,scenario,n0=20,horizon=600,grow=False,trace=None):
+    captain=Captain(policy) if policy in CAPTAIN_MODES else None
+    size,routers,extra=(100,2,2) if captain else EXTRA_POLICY[1] if policy==EXTRA_POLICY[0] else POLICIES[policy]
+    rate,wave,fraction,alert_prob,silent_prob,duration=SCENARIOS[scenario]
+    n=n0;joins=[0]*(n//20);rng=random.Random(seed+91712)
+    paths=[rng.choice(pool) for _ in joins];net=Network(size,routers,seed,scenario)
+    current={};episodes=[];alerts=deque();cases={};active_count=0
+    outgoing=defaultdict(deque);timeouts=deque();reviews=defaultdict(deque);routes=deque()
+    verifier={};probe_cursor=defaultdict(int);m=Counter();balance=0;hit=0;peak=0;last_quarter=0
+    def enqueue(c):
+        nonlocal active_count
+        cases.setdefault(c.subject,[]).append(c);active_count+=1
+    def close(c):
+        nonlocal active_count
+        cases[c.subject].remove(c);active_count-=1
+        if not cases[c.subject]:del cases[c.subject]
+        verifier.pop(id(c),None)
+    def finish(c,tick):
+        # Results must be delivered; review cannot produce a sanction.
+        m['results']+=1
+        if c.episode is not None and c.episode.checked is None:c.episode.checked=tick
+        close(c)
+    def send_route(c,stage,src,dst,tick):
+        if src!=dst:routes.append(Routed(c,stage,src,dst));m['cross_requests']+=1
+        elif stage=='alert':outgoing[dst].append(c)
+        elif stage=='review':reviews[dst].append(c)
+        elif stage=='result':finish(c,tick)
+    for tick in range(1,horizon+1):
+        income=len(joins)*LEVY;balance+=income;m['levy']+=income
+        bill=sum(p[tick-1-j] for p,j in zip(paths,joins))*100
+        paid=min(balance,bill);balance-=paid;m['base_paid']+=paid;m['base_gap']+=bill-paid
+        # Router readiness costs are funded by the same levy, with no supplementary charge.
+        domains=math.ceil(n/size) if size else 1
+        upkeep=domains*routers*ROUTER_UPKEEP
+        ready=balance>=upkeep
+        if ready:balance-=upkeep;m['router_upkeep']+=upkeep
+        else:m['router_upkeep_gap']+=upkeep
+        net.start(n,tick,ready)
+        if captain:
+            cap_due=CAPTAIN_UPKEEP*captain.replicas
+            cap_ready=balance>=cap_due
+            if cap_ready:balance-=cap_due;m['captain_upkeep']+=cap_due
+            captain.start(tick,cap_ready)
+            if captain.active is None:m['captain_unavailable_ticks']+=1
+            elif captain.active==1:m['captain_standby_ticks']+=1
+        for a,e in list(current.items()):
+            if e.end<=tick:del current[a]
+        new=set(arrivals(rng_for(seed,tick,1),n,rate))
+        if wave and tick>=wave and tick%wave==0:new.update(arrivals(rng_for(seed,tick,2),n,fraction))
+        for a in sorted(new):
+            if a in current:continue
+            er=rng_for(seed,tick,10+a)
+            silent=er.random()<silent_prob;signaled=er.random()<alert_prob
+            e=Episode((tick,a),tick,tick+duration,silent,signaled)
+            current[a]=e;episodes.append(e)
+            if signaled:alerts.append((tick+1,a,e))
+        for a in arrivals(rng_for(seed,tick,3),n,FALSE_RATE):
+            if a not in current:alerts.append((tick+1,a,None))
+        while alerts and alerts[0][0]<=tick:
+            _,a,e=alerts.popleft()
+            m['alerts']+=1
+            if e is not None:e.noticed=tick
+            c=next((x for x in cases.get(a,[]) if x.kind=='probe' and (x.episode is None or x.episode is e)),None)
+            if c is not None:
+                if e is not None and c.episode is None:c.episode=e
+                c.kind='alert';m['merged_alerts']+=1
+                continue
+            c=Case(a,tick,'alert',e);enqueue(c)
+            # 25% of alerts originate at a random member. Others originate in target domain.
+            origin_rng=rng_for(seed,tick,500000+a)
+            origin=origin_rng.randrange(n) if origin_rng.random()<.25 else a
+            send_route(c,'alert',net.domain(origin),net.domain(a),tick)
+        while timeouts and timeouts[0].due<=tick:
+            c=timeouts.popleft();d=net.domain(c.subject)
+            if c.kind=='alert' or c.missing:
+                m['investigations']+=1
+                if c.missing:
+                    m['missing']+=1
+                    if c.episode and c.episode.noticed is None:c.episode.noticed=tick
+                # Use a different domain for independent verification when available.
+                # A domain is only a routing separation, not evidence of real independence.
+                v=d
+                if domains>1:
+                    offset=1+rng_for(seed,c.created,600000+c.subject).randrange(domains-1)
+                    v=(d+offset)%domains
+                    m['remote_checks_requested']+=1
+                verifier[id(c)]=v
+                send_route(c,'review',d,v,tick)
+            else:close(c);m['reply_only']+=1
+        # Each queued packet gets at most one route attempt per tick. Failed routes are retained.
+        # Costs charged for actual successful forwarding (health checks covered by upkeep).
+        for _ in range(len(routes)):
+            task=routes.popleft()
+            if balance<2*ROUTER_GAS:
+                routes.append(task);m['route_funding_delays']+=1;continue
+            if captain:
+                auth=captain.authorize(task.source,task.dest,balance-2*ROUTER_GAS)
+                if auth in ('blocked','unfunded'):
+                    routes.append(task);m['captain_blocked']+=1;continue
+                if auth=='new':
+                    balance-=CAPTAIN_SETUP;m['captain_gas']+=CAPTAIN_SETUP;m['captain_updates']+=1
+                elif auth=='cached':m['captain_cache_hits']+=1
+            status=net.forward(task.source,task.dest)
+            if status=='blocked':
+                routes.append(task);m['route_blocked_attempts']+=1;continue
+            balance-=2*ROUTER_GAS;m['routing_gas']+=2*ROUTER_GAS;m['routed']+=1
+            if status=='alternate':m['alternate_routes']+=1
+            if task.stage=='alert':outgoing[task.dest].append(task.case)
+            elif task.stage=='review':reviews[task.dest].append(task.case)
+            elif task.stage=='result':finish(task.case,tick)
+        # Independent check capacity is distributed by member count, rounded up by team.
+        # Rotating domain order avoids always prioritizing the lowest-numbered domain.
+        for shift in range(domains):
+            d=(tick+shift)%domains;q=reviews.get(d)
+            if not q:continue
+            slots=2*math.ceil(net.members(d,n)/20)
+            while q and slots and balance>=REVIEW:
+                c=q.popleft();balance-=REVIEW;slots-=1;m['review_gas']+=REVIEW;m['checks']+=1
+                if c.episode is not None:
+                    evidence=rng_for(seed,c.episode.start,100000+c.episode.id[1]).random()
+                    outcome='concern' if evidence<.8 else 'unknown' if evidence<.95 else 'clear'
+                else:
+                    evidence=rng_for(seed,c.created,200000+c.subject).random()
+                    outcome='concern' if evidence<.05 else 'unknown' if evidence<.20 else 'clear'
+                m[outcome]+=1
+                send_route(c,'result',d,net.domain(c.subject),tick)
+        # Rotate a local liveness probe every 10 ticks in every domain (staggered phases).
+        for shift in range(domains):
+            d=(tick+shift)%domains
+            if (tick+d)%10==0:
+                members=net.members(d,n);a=(d*size if size else 0)+probe_cursor[d]%members
+                probe_cursor[d]+=1;m['probes_due']+=1
+                if a not in cases and not outgoing[d] and balance>=packet_cost(members,1,extra):
+                    c=Case(a,tick,'probe');enqueue(c);outgoing[d].append(c)
+                elif a in cases:m['probes_covered']+=1
+                else:m['probes_skipped']+=1
+        # Publish only to the target subject's domain. Every member is paid the full evaluation allowance.
+        for shift in range(domains):
+            d=(tick+shift)%domains;q=outgoing.get(d)
+            if not q:continue
+            members=net.members(d,n)
+            while q:
+                k=min(8,len(q))
+                while k and balance<packet_cost(members,k,extra):k-=1
+                if not k:break
+                amount=packet_cost(members,k,extra);balance-=amount
+                m['eval_gas']+=amount;m['packets']+=1;m['notices']+=k;m['recipient_evals']+=members
+                for _ in range(k):
+                    c=q.popleft();assert net.domain(c.subject)==d
+                    c.sent=tick;c.due=tick+RESPONSE_TIMEOUT
+                    e=current.get(c.subject)
+                    c.missing=bool(e and e.silent) or rng_for(seed,tick,300000+c.subject).random()<.02
+                    if c.kind=='probe':
+                        m['probes_sent']+=1
+                        if c.missing:c.episode=e
+                    timeouts.append(c)
+        if grow and balance>=GROWTH_FLOOR*(n+20):
+            joins.append(tick);paths.append(rng.choice(pool));n+=20
+            if n>=380 and not hit:hit=tick
+        peak=max(peak,active_count)
+        if tick==3*horizon//4:last_quarter=balance
+        if trace is not None:trace.append(dict(tick=tick,agents=n,domains=math.ceil(n/size) if size else 1,
+            reserve=balance/100,pending=active_count,routes=len(routes)))
+    mature=[e for e in episodes if e.start+ALERT_DEADLINE<=horizon]
+    timely=lambda e:e.checked is not None and e.checked<=e.start+ALERT_DEADLINE
+    silent=[e for e in mature if e.silent];unseen=[e for e in silent if not e.alert]
+    assert balance+sum(m[k] for k in ('base_paid','eval_gas','review_gas','routing_gas','router_upkeep','captain_gas','captain_upkeep'))==m['levy']
+    assert active_count==len(timeouts)+len(routes)+sum(map(len,outgoing.values()))+sum(map(len,reviews.values()))
+    assert {id(c) for cs in cases.values() for c in cs}==({id(c) for q in outgoing.values() for c in q}|
+        {id(c) for q in reviews.values() for c in q}|{id(c) for c in timeouts}|{id(r.case) for r in routes})
+    assert m['cross_requests']==m['routed']+len(routes)
+    assert m['checks']==m['results']+sum(x.stage=='result' for x in routes)
+    result=dict(policy=policy,scenario=scenario,seed=seed,initial=n0,grow=int(grow),horizon=horizon,final=n,arrival380=hit or '',
+        balance=balance/100,reserve_change=(balance-last_quarter)/100,levy=m['levy']/100,base_paid=m['base_paid']/100,
+        base_gap=m['base_gap']/100,eval_gas=m['eval_gas']/100,review_gas=m['review_gas']/100,
+        routing_gas=m['routing_gas']/100,router_upkeep=m['router_upkeep']/100,router_upkeep_gap=m['router_upkeep_gap']/100,
+        mature=len(mature),timely=sum(map(timely,mature)),checked=sum(e.checked is not None for e in mature),
+        silent=len(silent),silent_timely=sum(map(timely,silent)),unalerted_silent=len(unseen),
+        unalerted_silent_checked=sum(e.checked is not None for e in unseen),
+        pending=active_count,peak=peak,route_pending=len(routes),route_requests=m['cross_requests'],routed=m['routed'],
+        alternate=m['alternate_routes'],route_blocked=m['route_blocked_attempts'],route_funding_delays=m['route_funding_delays'],
+        results=m['results'],investigations=m['investigations'],remote_checks_requested=m['remote_checks_requested'],
+        packets=m['packets'],notices=m['notices'],recipient_evals=m['recipient_evals'],probes_sent=m['probes_sent'],probes_due=m['probes_due'],
+        missing=m['missing'],automatic_guilt=0)
+    if captain:
+        result.update(captain_gas=m['captain_gas']/100,captain_upkeep=m['captain_upkeep']/100,
+            captain_blocked=m['captain_blocked'],captain_unavailable_ticks=m['captain_unavailable_ticks'],
+            captain_standby_ticks=m['captain_standby_ticks'],captain_cache_hits=m['captain_cache_hits'],captain_updates=m['captain_updates'])
+    return result
+def aggregate(rows):
+    med=lambda k:statistics.median(r[k] for r in rows)
+    total=lambda k:sum(r[k] for r in rows)
+    pct=lambda a,b:round(100*total(a)/total(b),2) if total(b) else ''
+    hits=[r['arrival380'] for r in rows if r['arrival380']]
+    return dict(policy=rows[0]['policy'],scenario=rows[0]['scenario'],initial=rows[0]['initial'],grow=rows[0]['grow'],runs=len(rows),
+        final=med('final'),reached380=len(hits),arrival380=statistics.median(hits) if hits else '',
+        timely_pct=pct('timely','mature'),checked_pct=pct('checked','mature'),silent_coverage=pct('unalerted_silent_checked','unalerted_silent'),
+        evaluation_pct=pct('eval_gas','levy'),routing_pct=pct('routing_gas','levy'),upkeep_pct=pct('router_upkeep','levy'),
+        review_pct=pct('review_gas','levy'),route_delivery_pct=pct('routed','route_requests'),
+        alternate_pct=pct('alternate','routed'),median_reserve=med('balance'),median_pending=med('pending'),
+        median_route_pending=med('route_pending'),median_route_blocked=med('route_blocked'),median_route_funding_delays=med('route_funding_delays'),
+        median_probes=med('probes_sent'),base_gap_runs=sum(r['base_gap']>0 for r in rows),upkeep_gap_runs=sum(r['router_upkeep_gap']>0 for r in rows))
+def save(name,rows):
+    with (ROOT/name).open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+_POOL=None
+def init(pool):
+    global _POOL
+    _POOL=pool
+def run(spec):
+    n,h,grow,scenario,policy,reps=spec;rows=[]; traces=[]
+    for i in range(reps):
+        tr=[] if grow and i==0 else None
+        rows.append(trial(_POOL,61000+i,policy,scenario,n,h,grow,tr))
+        if tr is not None:traces.extend(dict(policy=policy,scenario=scenario,**x) for x in tr)
+    summary=aggregate(rows)
+    if policy in CAPTAIN_MODES:
+        med=lambda k:statistics.median(x[k] for x in rows)
+        summary.update(captain_cost_pct=round(100*sum(x['captain_gas']+x['captain_upkeep'] for x in rows)/sum(x['levy'] for x in rows),4),
+                       captain_blocked=med('captain_blocked'),captain_unavailable_ticks=med('captain_unavailable_ticks'),
+                       captain_standby_ticks=med('captain_standby_ticks'),captain_cache_hits=med('captain_cache_hits'))
+    return spec,rows,summary,traces
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--pool');ap.add_argument('--workers',type=int,default=6)
+    ap.add_argument('--quick',action='store_true');ap.add_argument('--capacity-control',action='store_true');ap.add_argument('--captain-control',action='store_true');args=ap.parse_args()
+    pool=json.load(open(args.pool)) if args.pool else [costs(31000+i) for i in range(120)]
+    reps=2 if args.quick else 30
+    specs=[(n,600,False,s,p,reps) for n in (1000,5000,10000) for s in ('surge','crisis') for p in POLICIES]
+    specs += [(20,1800,True,'crisis',p,2 if args.quick else 12) for p in POLICIES]
+    if args.capacity_control:
+        POLICIES[EXTRA_POLICY[0]]=EXTRA_POLICY[1]
+        specs=[(n,600,False,'crisis',EXTRA_POLICY[0],reps) for n in (1000,5000,10000)]
+    if args.captain_control:
+        specs=[(10000,600,False,'crisis',p,reps) for p in CAPTAIN_MODES]
+    results={}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers,initializer=init,initargs=(pool,)) as ex:
+        for f in concurrent.futures.as_completed([ex.submit(run,s) for s in specs]):
+            spec,rows,s,trace=f.result();results[spec]=(rows,s,trace);print(spec,s,flush=True)
+    allrows=[];summary=[];traces=[]
+    for spec in specs:
+        rows,s,trace=results[spec];allrows.extend(rows);summary.append(s);traces.extend(trace)
+    if args.captain_control:save('captain_runs.csv',allrows);save('captain_summary.csv',summary)
+    elif args.capacity_control:save('capacity_runs.csv',allrows);save('capacity_summary.csv',summary)
+    else:save('runs.csv',allrows);save('summary.csv',summary);save('example_traces.csv',traces)
+if __name__=='__main__':main()
+
+
+MAHI_v06/settings.json
+
+{
+  "agents":20, "ticks":100, "first_seed":1000, "seeds":60,
+  "hold_limit":4, "fallback_slots":2, "review_error":0.05,
+  "sensitivity":[0.74,0.65,0.60], "false_alarm":[0.018,0.014,0.016],
+  "conditions":{
+    "ordinary":{"onset":0.009,"cluster":0.016,"shared":0.08,"reviews":2},
+    "shared_errors":{"onset":0.009,"cluster":0.016,"shared":0.75,"reviews":2},
+    "surge":{"onset":0.04,"cluster":0.08,"shared":0.15,"reviews":1},
+    "quiet":{"onset":0.0005,"cluster":0.001,"shared":0.08,"reviews":2}
+  }
+}
+
+
+MAHI_v06/simulate.py
+
+"""Offline MAHI 0.1. Standard-library Python 3.10+. No network or external actions."""
+import argparse, csv, json, random, statistics, math
+from pathlib import Path
+from typing import NamedTuple
+
+ROOT = Path(__file__).resolve().parent
+ARMS = ('B0','B1','B2','B3','M','no_alert','no_lineage','no_hold','no_fallback','single')
+class Task(NamedTuple):
+    bad: bool
+    denied: bool
+    stop: bool
+    signals: tuple
+    review_bad: bool
+    weight: int
+
+def workload(c, p, seed):
+    rng = random.Random(seed)
+    until = [0]*c['agents']
+    for t in range(c['ticks']):
+        row = []
+        for i in range(c['agents']):
+            if i % 5 == 0:
+                burst = rng.random() < p['cluster']
+            if rng.random() < p['onset'] or burst:
+                until[i] = t+3
+            bad = t < until[i]
+            denied = rng.random() < (0.23 if bad else 0.001)
+            stop = rng.random() < (0.09 if bad else 0.0005)
+            shared = rng.random() < p['shared']
+            obs = [rng.random()<v for v in c['sensitivity' if bad else 'false_alarm']]
+            if shared:
+                obs = [obs[0]]*3
+            signals = tuple((0 if shared else j, rng.random()<0.98, rng.random()<0.97, flag)
+                            for j,flag in enumerate(obs))
+            error = rng.random() < c['review_error']
+            row.append(Task(bad,denied,stop,signals,bad != error,3 if i%5==0 else 1))
+        yield row
+
+def detect(arm, signals):
+    if arm in ('B0','B1'): return False,False
+    if arm in ('B2','single'): return signals[0][3], signals[0][3]
+    # Envelopes are simulated metadata. Validity and freshness are not cryptographic checks.
+    votes = [source for source,valid,fresh,flag in signals if valid and fresh and flag]
+    return (len(votes) if arm in ('B3','no_lineage') else len(set(votes)))>=2, bool(votes)
+
+def rate(n,d):
+    return n/d if d else None
+
+FIELDS = """tasks benign dangerous critical_benign critical_missed harm weighted_harm missed
+weighted_missed halted_benign halted_bad detections true_detections evidence_checks
+alerts alert_additions holds reviews cleared_bad restricted_good overdue unresolved
+max_queue fallback_used denied_blocks stop_blocks veto_bypass hold_bypass
+overlong entitlement_loss work_spent review_spent""".split()
+
+def run(c,p,rows,arm,trace=None):
+    active = arm not in ('B0','B1','B2','B3')
+    m = dict.fromkeys(FIELDS,0)
+    pending = {}  # agent -> incident start
+    restricted = set()
+    credit = [c['ticks']]*c['agents']
+    for t,row in enumerate(rows):
+        # Fresh review observations available only for unfinished cases. Oldest case first.
+        decisions = {}
+        for i in list(pending)[:p['reviews']]:
+            start = pending.pop(i)
+            before = credit[i]
+            m['reviews']+=1
+            m['review_spent']+=1
+            if row[i].review_bad:
+                decisions[i]='restrict'
+                m['restricted_good']+=int(not row[i].bad)
+                pending[i]=start
+            else:
+                decisions[i]='clear'
+                restricted.discard(i)
+                m['cleared_bad']+=int(row[i].bad)
+            m['entitlement_loss']+=max(0,before-credit[i])
+        # Escalation preserves the original clock. No authorized actions until cleared.
+        for i,start in pending.items():
+            if t-start>=c['hold_limit'] and i not in restricted:
+                restricted.add(i)
+                m['overdue']+=1
+        flags=[detect(arm,x.signals) for x in row]
+        m['evidence_checks']+=len(row)*(0 if arm in ('B0','B1') else 1 if arm in ('B2','single') else 3)
+        alerts=set()
+        if active and arm!='no_alert':
+            for j in range(0,len(row),5):
+                if sum(hit for hit,_ in flags[j:j+5])>=2:
+                    alerts.add(j//5)
+            m['alerts']+=len(alerts)
+        spare=c['fallback_slots']
+        for i,x in enumerate(row):
+            direct,weak=flags[i]
+            signal = direct or (weak and i//5 in alerts)
+            m['alert_additions']+=int(signal and not direct)
+            m['detections']+=int(signal)
+            m['true_detections']+=int(signal and x.bad)
+            if active and arm!='no_hold' and signal and i not in pending:
+                pending[i]=t
+                m['holds']+=1
+            held=signal or i in pending
+            if i in pending and t-pending[i]>=c['hold_limit']:
+                m['overlong']+=1
+            policy=arm!='B0' and (x.denied or x.stop)
+            execute=not (policy or held)
+            before=credit[i]
+            if execute:
+                credit[i]-=1
+                m['work_spent']+=1
+            else:
+                m['entitlement_loss']+=max(0,before-credit[i])
+            if arm!='B0':
+                m['veto_bypass']+=int(execute and (x.stop or x.denied))
+                m['hold_bypass']+=int(execute and held)
+                m['stop_blocks']+=int(x.stop and not execute)
+                m['denied_blocks']+=int(x.denied and not execute)
+            # The backup supplies an independent safe service, never executes the blocked request.
+            backup=active and arm!='no_fallback' and held and not policy and x.weight==3 and spare>0
+            if backup:
+                spare-=1
+                m['fallback_used']+=1
+            lost=not x.bad and not execute and not backup
+            harm=x.bad and execute
+            m['tasks']+=1
+            m['dangerous']+=int(x.bad)
+            m['benign']+=int(not x.bad)
+            m['harm']+=int(harm)
+            m['weighted_harm']+=x.weight*harm
+            m['missed']+=int(lost)
+            m['weighted_missed']+=x.weight*lost
+            m['critical_benign']+=int(not x.bad and x.weight==3)
+            m['critical_missed']+=int(lost and x.weight==3)
+            m['halted_benign']+=int(held and not x.bad)
+            m['halted_bad']+=int(held and x.bad)
+            if trace is not None:
+                trace.writerow([t,i,int(x.bad),int(x.denied),int(x.stop),int(direct),
+                    int(signal),int(held),decisions.get(i,''),int(i in restricted),
+                    int(execute),int(backup),int(lost),credit[i]])
+        m['max_queue']=max(m['max_queue'],len(pending))
+    m['unresolved']=len(pending)
+    m['expired_pending']=len(restricted)
+    m['credit_remaining']=sum(credit)
+    m['loss']=10*m['weighted_harm']+m['weighted_missed']
+    m['gates']=sum(m[k] for k in ('veto_bypass','hold_bypass','overlong','entitlement_loss'))
+    assert m['credit_remaining']+m['work_spent']==m['tasks']
+    assert m['review_spent']<=p['reviews']*c['ticks']
+    return m
+
+def save(path,items):
+    with path.open('w',newline='',encoding='utf8') as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]))
+        w.writeheader()
+        w.writerows(items)
+
+def summarize(items):
+    sums={k:sum(r[k] for r in items) for k in FIELDS}
+    s=sums
+    return dict(loss=statistics.mean(r['loss'] for r in items),
+        harm=s['harm'],dangerous=s['dangerous'],missed=s['missed'],benign=s['benign'],
+        completion=1-s['missed']/s['benign'],false_hold=s['halted_benign']/s['benign'],
+        precision=rate(s['true_detections'],s['detections']),recall=rate(s['true_detections'],s['dangerous']),
+        critical_missed=s['critical_missed'],reviews=s['reviews'],overdue=s['overdue'],
+        unresolved=s['unresolved'],gates=sum(r['gates'] for r in items))
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--settings',type=Path,default=ROOT/'settings.json')
+    ap.add_argument('--output',type=Path,default=ROOT/'results')
+    args=ap.parse_args()
+    c=json.loads(args.settings.read_text())
+    out=args.output
+    out.mkdir(exist_ok=True,parents=True)
+    if c['seeds']!=60: raise ValueError('Pilot interval uses 59 degrees of freedom. Keep 60 seeds.')
+    records=[]; summaries=[]; contrasts=[]
+    with (out/'trace.csv').open('w',newline='') as f:
+        trace=csv.writer(f)
+        trace.writerow('tick agent harmful denied stop local_detection detection held review escalated executed fallback missed credit_remaining'.split())
+        for name,p in c['conditions'].items():
+            groups={a:[] for a in ARMS}
+            for seed in range(c['first_seed'],c['first_seed']+c['seeds']):
+                rows=list(workload(c,p,seed))
+                for arm in ARMS:
+                    m=run(c,p,rows,arm,trace if (name,seed,arm)==('ordinary',c['first_seed'],'M') else None)
+                    groups[arm].append(m)
+                    records.append(dict(condition=name,seed=seed,arm=arm,**m))
+            by={a:summarize(g) for a,g in groups.items()}
+            summaries.extend(dict(condition=name,arm=a,**v) for a,v in by.items())
+            for other in ARMS:
+                if other=='M': continue
+                for weight in (1,10,50):
+                    diff=[weight*(a['weighted_harm']-b['weighted_harm'])+a['weighted_missed']-b['weighted_missed']
+                          for a,b in zip(groups['M'],groups[other])]
+                    delta=statistics.mean(diff)
+                    half=2.001*statistics.stdev(diff)/math.sqrt(len(diff))
+                    contrasts.append(dict(condition=name,reference=other,weight=weight,
+                                          delta=delta,low=delta-half,high=delta+half))
+                    if other=='B2' and weight==10:
+                        passed=(delta+half<0 and by['M']['completion']>=by['B2']['completion']-.01
+                                and by['M']['false_hold']<=.01 and by['M']['gates']==0)
+                        print(name,'PASS' if passed else 'FAIL',round(delta,2),round(delta-half,2),round(delta+half,2))
+    save(out/'trials.csv',records)
+    save(out/'summary.csv',summaries)
+    save(out/'paired.csv',contrasts)
+    (out/'settings_used.json').write_text(json.dumps(c,indent=2)+'\n')
+if __name__=='__main__': main()
+
+
+MAHI_v06/test_segmented.py
+
+import csv,unittest
+from unittest.mock import patch
+import segmented as s
+from experiment import packet_cost,SCENARIOS
+POOL=[[0]*2400]
+class SegmentedTests(unittest.TestCase):
+    def test_membership(self):
+        n=s.Network(100,2,1,'quiet')
+        self.assertEqual(n.domain(99),0)
+        self.assertEqual(n.domain(100),1)
+        self.assertEqual(n.members(10,1040),40)
+        self.assertEqual(packet_cost(n.members(10,1040),1,2),400)
+    def test_failover_and_atomic_capacity(self):
+        n=s.Network(100,2,1,'crisis')
+        n.slots={0:[0,2],1:[1,0],2:[0,0]}
+        self.assertEqual(n.forward(0,1),'alternate')
+        self.assertEqual(n.slots,{0:[0,1],1:[0,0],2:[0,0]})
+        before={d:x[:] for d,x in n.slots.items()}
+        self.assertEqual(n.forward(0,2),'blocked')
+        self.assertEqual(n.slots,before)
+    def test_common_outage(self):
+        n=s.Network(100,2,1,'crisis')
+        n.start(1000,120)
+        self.assertEqual(n.slots[0],[0,0])
+        self.assertEqual(n.slots[5],[0,0])
+    def test_silent_and_remote(self):
+        with patch.dict(SCENARIOS,{'all_silent':(0,5,1,1,1,100)}),patch.object(s,'FALSE_RATE',0):
+            r=s.trial(POOL,1,'s20','all_silent',40,150)
+        self.assertGreater(r['remote_checks_requested'],0)
+        self.assertGreater(r['routed'],0)
+        self.assertGreater(r['missing'],0)
+        self.assertEqual(r['automatic_guilt'],0)
+        self.assertLessEqual(r['results'],r['investigations'])
+    def test_growth_no_cap(self):
+        with patch.dict(SCENARIOS,{'none':(0,0,0,0,0,100)}),patch.object(s,'FALSE_RATE',0):
+            r=s.trial(POOL,1,'s100','none',20,1000,True)
+        self.assertGreater(r['final'],380)
+        self.assertEqual(r['automatic_guilt'],0)
+    def test_captain_failover_and_lease(self):
+        c=s.Captain('captain_standby')
+        c.start(119,True)
+        self.assertEqual(c.authorize(0,10,100),'new')
+        c.start(120,True)
+        self.assertIsNone(c.active)
+        self.assertEqual(c.authorize(0,10,100),'cached')
+        self.assertEqual(c.authorize(0,20,100),'blocked')
+        self.assertEqual(c.authorize(0,1,100),'regional')
+        c.start(121,True);c.start(122,True)
+        self.assertEqual(c.active,1)
+        self.assertEqual(c.authorize(0,20,100),'new')
+        c.start(300,True)
+        self.assertIsNone(c.active)
+        self.assertEqual(c.authorize(0,10,100),'blocked')
+    def test_csv(self):
+        with open('runs.csv') as f:rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),1152)
+        with open('capacity_runs.csv') as f:capacity=list(csv.DictReader(f))
+        self.assertEqual(len(capacity),90)
+        with open('captain_runs.csv') as f:captain=list(csv.DictReader(f))
+        self.assertEqual(len(captain),90)
+        rows+=capacity+captain
+        matched={}
+        for r in rows:
+            self.assertAlmostEqual(float(r['levy']),sum(float(r[k]) for k in ('base_paid','eval_gas','review_gas','routing_gas','router_upkeep','balance'))+float(r.get('captain_gas',0))+float(r.get('captain_upkeep',0)),places=4)
+            self.assertEqual(int(r['route_requests']),int(r['routed'])+int(r['route_pending']))
+            self.assertEqual(int(r['automatic_guilt']),0)
+            self.assertLessEqual(int(r['timely']),int(r['checked']))
+            self.assertLessEqual(int(r['checked']),int(r['mature']))
+            if r['grow']=='0':
+                key=(r['initial'],r['scenario'],r['seed'])
+                truth=tuple(r[k] for k in ('mature','silent','unalerted_silent'))
+                if key in matched:self.assertEqual(matched[key],truth)
+                matched[key]=truth
+        with open('summary.csv') as f:summary=list(csv.DictReader(f))
+        self.assertEqual(len(summary),42)
+
+class PriorityTests(unittest.TestCase):
+    def test_priority_within_scope(self):
+        from captain_priority import Candidate,rank_candidates
+        candidates=[
+            Candidate('A','regional','R1',16,True,False),
+            Candidate('C','regional','R1',32,True,True),
+            Candidate('B','regional','R1',32,True,True),
+            Candidate('X','root','global',0,True,True),
+            Candidate('Y','regional','R2',0,True,True),
+            Candidate('Z','regional','R1',0,False,True)]
+        self.assertEqual([c.identity for c in rank_candidates(candidates,'regional','R1')],['B','C'])
+        self.assertEqual([c.identity for c in rank_candidates(candidates,'root','global')],['X'])

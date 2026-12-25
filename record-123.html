@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSE v0.2 | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-123.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Simulation engine and replication</a></p><h1>MSE v0.2</h1><p>PY · 5 KB · <a download href="files/MAHI_MSE_v0.2.py">Download file</a></p><pre><code>&quot;&quot;&quot;Synthetic individual lifecycle simulator; no live AI, cryptography or human approvals.
+Requires numpy. One cycle = one day for this experiment only.
+&quot;&quot;&quot;
+import argparse,csv,math
+import numpy as np
+
+def simulate(seed=42,cycles=459,initial=10000,cap=1000000,failure=.001,compromise=.0002,immune=2.,bootstrap=40):
+    rng=np.random.default_rng(seed)
+    # Array index is persistent simulation identity. 0 active, 1 failed, 2 contained.
+    state=np.zeros(cap,np.int8); remaining=np.zeros(cap,np.int16)
+    history=np.zeros(cap,np.int64); discipline=np.arange(cap,dtype=np.int32)%6
+    cooldown=np.zeros(cap,np.int32); council=np.array([],dtype=np.int64)
+    # Synthetic pre-existing work records, not evidence of real qualification.
+    for d in range(6): history[d:6*bootstrap:6]=65536
+    n=initial; reserve=np.zeros(4); rows=[]; carry=0.; total_fail=total_halt=total_recovered=0
+    rates=np.array([.60,.08,.05,.27]); growth=2**(1/69)-1
+    for day in range(1,cycles+1):
+        if (day-1)%7==0:
+            cooldown[council]=day+69; council=np.array([],dtype=np.int64)
+        # Recovery is paid before progress; no unfunded countdown.
+        active=np.flatnonzero(state[:n]==0)
+        draw=rng.random(len(active)); failed=active[draw&lt;failure]; halted=active[(draw&gt;=failure)&amp;(draw&lt;failure+compromise)]
+        state[failed]=1; remaining[failed]=3; state[halted]=2; remaining[halted]=5
+        total_fail+=len(failed); total_halt+=len(halted)
+        # Unavailable representatives lose simulated credentials; cooldown starts now.
+        removed=council[state[council]!=0]; cooldown[removed]=day+69; council=council[state[council]==0]
+        # Random appointment is explicitly a proxy, not a collective election.
+        for d in range(6):
+            need=3-int(np.sum(discipline[council]==d))
+            if need:
+                pool=np.flatnonzero((state[:n]==0)&amp;(history[:n]&gt;=65536)&amp;(discipline[:n]==d)&amp;(cooldown[:n]&lt;=day))
+                pool=np.setdiff1d(pool,council,assume_unique=True)
+                if len(pool)&gt;=need: council=np.append(council,rng.choice(pool,need,replace=False))
+        productive=np.flatnonzero(state[:n]==0); productive=np.setdiff1d(productive,council,assume_unique=True)
+        tasks=rng.poisson(10,len(productive)); income=float(tasks.sum()); costs=np.array([income*.5,n*.4+len(council),0.,n*immune])
+        reserve+=income*rates
+        # Pay work, infrastructure and immune obligations; record any shortfall.
+        unmet=np.maximum(costs-reserve,0); reserve-=np.minimum(costs,reserve)
+        if unmet[0]==0: history[productive]+=tasks
+        # Recovery budget: ordinary failures and contained agents cost 2 gas/day.
+        waiting=np.flatnonzero(state[:n]!=0); affordable=min(len(waiting),int(reserve[2]//2)); funded=waiting[:affordable]
+        reserve[2]-=2*affordable; remaining[funded]-=1
+        restored=funded[remaining[funded]==0]; state[restored]=0; total_recovered+=len(restored)
+        unmet[2]=2*(len(waiting)-affordable)
+        qualified=int(np.count_nonzero(history[:n]&gt;=65536)); available=int(np.count_nonzero(state[:n]==0))
+        healthy=bool(np.all(unmet&lt;1e-8) and len(council)==18 and available/n&gt;=.98)
+        # Admission costs 1 gas per new agent from infrastructure (synthetic assumption).
+        carry=carry+n*growth if healthy else 0.; proposed=min(cap-n,int(carry)) if healthy else 0
+        admitted=min(proposed,int(reserve[1]//1)); carry=carry-int(carry) if healthy else 0.
+        reserve[1]-=admitted; before=n; n+=admitted
+        assert np.all(reserve&gt;=-1e-7) and len(np.unique(council))==len(council)
+        assert n&lt;=cap and total_fail+total_halt-total_recovered==np.count_nonzero(state[:n])
+        rows.append(dict(cycle=day,population=n,productive=len(productive),qualified=qualified,council=len(council),failures=len(failed),containments=len(halted),restored=len(restored),unavailable=int(np.count_nonzero(state[:n])),admitted=admitted,healthy=int(healthy),revenue=income,work_reserve=reserve[0],infra_reserve=reserve[1],recovery_reserve=reserve[2],immune_reserve=reserve[3],unmet=float(unmet.sum()),total_failures=total_fail,total_containments=total_halt,total_restored=total_recovered))
+    return rows
+
+if __name__==&#x27;__main__&#x27;:
+    p=argparse.ArgumentParser(description=__doc__)
+    for k,v in dict(seed=42,cycles=459,initial=10000,cap=1000000,failure=.001,compromise=.0002,immune=2.,bootstrap=40).items(): p.add_argument(&#x27;--&#x27;+k,type=type(v),default=v)
+    p.add_argument(&#x27;--output&#x27;,default=&#x27;mahi_v02.csv&#x27;); a=vars(p.parse_args()); out=a.pop(&#x27;output&#x27;)
+    if not (a[&#x27;cap&#x27;]&gt;=a[&#x27;initial&#x27;]&gt;=6*a[&#x27;bootstrap&#x27;] and a[&#x27;initial&#x27;]&gt;0 and a[&#x27;cycles&#x27;]&gt;0 and 0&lt;=a[&#x27;failure&#x27;] and 0&lt;=a[&#x27;compromise&#x27;] and a[&#x27;failure&#x27;]+a[&#x27;compromise&#x27;]&lt;=1 and a[&#x27;immune&#x27;]&gt;=0 and a[&#x27;bootstrap&#x27;]&gt;=0): p.error(&#x27;invalid scenario&#x27;)
+    rows=simulate(**a)
+    with open(out,&#x27;w&#x27;,newline=&#x27;&#x27;) as f:
+        w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+    print(rows[-1]); print(&#x27;healthy cycles&#x27;,sum(r[&#x27;healthy&#x27;] for r in rows))
+</code></pre><details><summary>SHA-256 of this download</summary><code>2f1f68f6b345885c125cfbb637c7f3bb983642f1420e1c6a7dcfd64462d67431</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>

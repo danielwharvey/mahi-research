@@ -1,0 +1,16 @@
+1024 vote patterns, 1 approving patterns, 16 scenario checks passed
+PASS Refusal followed by relabel ends 2027-01-24T12:00:00+00:00
+PASS Changed standby after renewal ends 2027-02-23T12:00:00+00:00
+PASS Late renewal ends 2027-01-24T12:00:00+00:00
+PASS Repeated renewal ends 2027-02-23T12:00:00+00:00
+PASS Restoration ends 2027-01-27T12:00:00+00:00
+PASS Successor before renewal ends 2027-01-10T12:00:00+00:00
+PASS Lost eligibility ends 2027-01-08T12:00:00+00:00
+PASS Lost quorum
+PASS Ordinary meeting
+PASS No notice
+PASS No opening mandate
+PASS Expired mandate
+PASS Independent valid mandate
+PASS Chair signature
+PASS Missing control

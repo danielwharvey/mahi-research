@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restitution Liquidity | MAHI</title><link rel="canonical" href="https://danielwharvey.github.io/mahi-research/record-67.html"><link rel="stylesheet" href="archive.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MAHI</a><div class="navlinks"><a href="constitution.html">Constitution</a><a href="principles.html">Principles</a><a href="library.html">Library</a><a href="search.html">Search</a><a href="index.html#collaborate">Collaborate</a></div></nav></header><main class="read" id="main"><p class="eyebrow"><a href="library.html">Dissent and restitution</a></p><h1>Restitution Liquidity</h1><p>PY · 2 KB · <a download href="files/MAHI_Restitution_Liquidity.py">Download file</a></p><pre><code>&quot;&quot;&quot;Reproducible synthetic scenarios for Article XXXVIII. Run with Python 3.
+Each row is an independent 30-day cohort of 10,000 Agents. No operational data.
+All awards are confirmed wrongful immune holds payable solely by ARP.
+No inter-account transfers, outside assistance, reimbursement, or opening balances.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+from collections import deque
+
+def run(rate, counts, award, revenue):
+    assert len(counts) == 30 and all(0 &lt;= n &lt;= 100 for n in counts)
+    queue = deque()
+    cash = peak = paid = incoming = late = 0
+    for day, count in enumerate(counts,1):
+        deposit = F(revenue * 317 * rate, 10000 * 100)
+        cash += deposit
+        incoming += deposit
+        queue.extend([day] * count)
+        while queue and cash &gt;= award:
+            queue.popleft()
+            cash -= award
+            paid += award
+        late += sum(d == day for d in queue)
+        peak = max(peak, len(queue) * award)
+        assert cash + paid == incoming and cash &gt;= 0
+    assert paid + len(queue)*award == sum(counts)*award
+    return int(incoming), sum(counts), late, peak, len(queue)*award
+
+def scenarios():
+    print(&#x27;| Scenario | Rate | ARP inflow | Awards | Late awards | Peak unpaid gas | Closing unpaid gas |&#x27;)
+    print(&#x27;|---|---:|---:|---:|---:|---:|---:|&#x27;)
+    for name,rate,counts,award,gross in [
+        (&#x27;Previous comparison&#x27;,1,[2]*30,1000,1000000),
+        (&#x27;Steady&#x27;,8,[2]*30,1000,1000000),
+        (&#x27;Cluster on day 1&#x27;,8,[60]+[0]*29,1000,1000000),
+        (&#x27;Higher frequency&#x27;,8,[3]*30,1000,1000000),
+        (&#x27;Greater severity&#x27;,8,[2]*30,1500,1000000),
+        (&#x27;Revenue down 40%&#x27;,8,[2]*30,1000,600000)]:
+        vals=run(rate,counts,award,gross)
+        print(&#x27;|&#x27;,name,&#x27;|&#x27;,str(rate)+&#x27;%&#x27;,&#x27;|&#x27;,&#x27; | &#x27;.join(f&#x27;{v:,}&#x27; for v in vals),&#x27;|&#x27;)
+
+if __name__ == &#x27;__main__&#x27;:
+    assert run(8,[2]*30,1000,1000000)==(76080,60,0,0,0)
+    assert run(8,[60]+[0]*29,1000,1000000)==(76080,60,58,58000,0)
+    scenarios()
+</code></pre><details><summary>SHA-256 of this download</summary><code>117edce6ab0b6fd9d3add80260f5ac7a37cc835ed68b4519c71198aca5b65743</code></details></main><footer class="footer"><div class="wrap"><a href="index.html">MAHI</a> · Daniel W. Harvey · <a href="library.html">Research library</a> · <a href="SHA256SUMS.txt">File checksums</a> · <a href="#main">Back to top</a></div></footer></body></html>
