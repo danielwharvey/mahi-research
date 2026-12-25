@@ -1,2 +1,25 @@
-# mahi-research
-Mutualistic AI-Human Initiative (MAHI) research and independent review
+# Mutualistic AI-Human Initiative (MAHI)
+
+MAHI is an independent research initiative led by Daniel W. Harvey. We study how people and AI agents could challenge mistaken safety decisions, preserve evidence and restore access while humans retain authority over the rules.
+
+[Visit the research website](https://danielwharvey.github.io/mahi-research/) · [Read the independent review brief v1.0 (PDF)](MAHI_Independent_Review_Brief_v1.0.pdf)
+
+## What has been tested?
+
+The brief reports 31 internal synthetic checks of emergency leadership continuity. All eight governance findings still require operational validation. The collective has not been deployed. Resource allocations and population sizes are experimental proposals.
+
+## Contribute an independent review
+
+Our current question concerns **A02, page 8**. If contact is lost during a voter selection, what evidence would let a second team continue without admitting a voter twice?
+
+[Open a public research issue](https://github.com/danielwharvey/mahi-research/issues/new) with a finding about this or any other question in the brief. Include the relevant page, a failure case, the evidence for it and a test someone else could repeat. Omit personal data, confidential material and sensitive security details. The worksheet on page 11 can also be returned through the channel that shared the brief.
+
+## Verify the brief
+
+SHA-256 of the 11-page PDF, version 1.0, dated December 25, 2026
+
+```
+d91314ebbb93ed95b690bed12d2e6a88846cda1418c31d18c893a4dd84dda7ff
+```
+
+AI assisted with drafting and analysis. Independent scientific validation remains open.
