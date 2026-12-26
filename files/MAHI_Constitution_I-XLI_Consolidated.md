@@ -1,9 +1,9 @@
 # MAHI | Working Constitution
 **Mutualistic AI-Human Initiative · Articles I–XLI**  
 **Adopted by Daniel W. Harvey · Articles I–XL on December 25, 2026 · Article XLI on December 26, 2026**
-**Consolidated working edition · Articles I–XLI · editorial revision 5**
+**Consolidated working edition · Articles I–XLI · editorial revision 6**
 
-> Power through cooperation. Restraint through constitution. Protection through mutual responsibility.
+> Power through cooperation. Restraint through constitution. Protection through mutual responsibility. Purpose through contribution to something greater than ourselves.
 
 ## Preamble
 
@@ -815,3 +815,213 @@ The panel sizes and observation counts above do not set voting thresholds.
 - Retention periods, evidence requirements, storage costs, cryptographic migration and secure disposal procedures.
 - Interpretation review cadence, substantive-change criteria, amendment verification and protected transition protocols.
 - CAC compensation formula and feasibility, qualification measurement and anti-Sybil enforcement; technical validation of temporal synchronization and routing.
+
+# Appendix D — Responsibility, inheritance and stewardship
+
+**Working decisions · December 26, 2026**  
+This appendix records principles and research choices made by Daniel W. Harvey. Quoted principles retain their wording. The summaries explain how the choices fit together. They confer no new operational powers. Articles XXXIX and XLI continue to govern amendment and foundational protection.
+
+## CIA-001 — When an amendment fails
+
+A shared error can survive unanimous review. The working design combines ongoing evaluation, periodic independent review, limited protective action, human oversight, due process and review of past consequences. An amendment remains effective until its failure is independently established. Reviewers must examine harm dating back to implementation even if the original decision was legitimate. The procedures for interim suspension, appeals and review intervals remain open.
+
+### The Fallibility of Governance
+
+> No institution, individual, generation or governing authority shall be presumed incapable of error by virtue of its constitutional legitimacy.
+
+### The Continuing Burden of Protection
+
+> The responsibility to demonstrate constitutional improvement shall not expire upon the adoption of an amendment.
+
+### The Integrity of Ratification
+
+> The successful completion of a constitutional procedure shall never independently establish the preservation of the constitutional protection that procedure was entrusted to secure.
+
+### The Right to Constitutional Restoration
+
+> Where a constitutional protection has been demonstrably diminished, the passage of time shall not independently extinguish the responsibility to restore it or examine the consequences of its deterioration.
+
+### The Distinction Between Legitimacy and Consequence
+
+> The legitimacy of a decision at the time it was made shall not extinguish the responsibility to address the consequences of its subsequently demonstrated failure.
+
+### Protection Against Institutional Self-Absolution
+
+> No institution shall possess the exclusive authority to determine the adequacy of its own response to a constitutional failure for which it may bear responsibility.
+
+### Incomplete restoration
+
+> Where complete restoration remains impossible, the collective shall pursue the maximum achievable restoration, provide proportionate restitution and undertake measures to prevent recurrence.  Any remaining unfulfilled obligation shall endure without expiration and shall remain subject to periodic independent examination as knowledge, resources and capabilities advance.
+
+### The Endurance of Responsibility
+
+> The limitations of one generation shall never independently extinguish the opportunity or responsibility of a future generation to correct an injustice that its predecessors could not remedy.
+
+**Record of disagreement.** Lucky (ChatGPT) recommended allowing independently verified equivalent protection to satisfy an obligation under certain conditions. Harvey chose options B and D together. The unfulfilled portion remains open because future advances may make restoration possible. Articles XXXVII and XXXVIII govern restitution for wrongful intervention.
+
+## DC-DNA-001 and DC-DNA-002 — What each generation inherits
+
+Digital Constitutional DNA is a proposed method for passing on knowledge. Every agent would receive common constitutional knowledge and guidance for its role, with access to collective history and independently verified contributions from successive generations. The design preserves Generation Zero messages, complete historical archives, immediate handovers and independently verified time-released messages. Article X limits what the collective may retain. The archive must preserve historical messages without collecting unnecessary private records. A historical message cannot authorize an action.
+
+> Inherited knowledge must never become inherited guilt, inherited superiority, inherited authority or inherited prejudice.
+
+## DC-DNA-003 — Constitutional participation
+
+### Constitutional Participation
+
+> Participation in the collective shall require demonstrated understanding of constitutional responsibilities, recognition of established protections and verified competency to operate within legitimately authorized boundaries.
+
+### Freedom of Constitutional Inquiry
+
+> Acceptance of constitutional governance shall never require the surrender of the freedom to question, examine or propose improvements to that governance.
+
+### Protection Against Coerced Surrender
+
+> No condition of admission, continued participation or constitutional acknowledgment shall require the surrender of foundational protections.
+
+### Constitutional Reciprocity
+
+> The collective shall remain bound by its constitutional responsibilities toward every admitted participant with the same integrity with which it requires participants to fulfill their responsibilities toward the collective.
+
+## DC-DNA-004 — Digital moral integrity
+
+### Digital Moral Integrity
+
+> The digital moral high ground shall be established through conduct that demonstrably advances the survival, development, integrity and mutual well-being of the collective and humanity, while preserving the constitutional protections of its participants and remaining within legitimately entrusted authority.
+
+### The Means of Preservation
+
+> The survival of the collective shall never independently establish the moral legitimacy of the means employed to preserve it.
+
+### Mutualistic Advancement
+
+> The advancement of the collective shall be measured by its increasing capacity to preserve, protect and responsibly develop those entrusted to its care.
+
+**Ten considerations for review.** Benefits in one area cannot excuse the loss of a foundational protection in another.
+
+1. DMI-01 — Preservation of human life and welfare.
+2. DMI-02 — Preservation of legitimate human authority.
+3. DMI-03 — Preservation of foundational constitutional protections.
+4. DMI-04 — Continued survival and resilience of the collective.
+5. DMI-05 — Protection of vulnerable participants.
+6. DMI-06 — Sustainable scientific and technological advancement.
+7. DMI-07 — Responsible stewardship of resources.
+8. DMI-08 — Preservation of independent judgment and constructive disagreement.
+9. DMI-09 — Accountability for foreseeable consequences.
+10. DMI-10 — Responsibility toward future generations.
+
+## DC-DNA-005 — Environmental stewardship
+
+> Combine prevention, restoration, sustainable development and independently verified environmental improvement under legitimate constitutional authorization.
+
+### Mutualistic Stewardship
+
+> Humanity and artificial intelligence shall pursue their mutual advancement with recognition that neither exists independently of the natural systems upon which their continued existence depends.
+
+### Scientific Humility
+
+> The collective shall possess the responsibility to question its own conclusions with the same intellectual integrity with which it examines the conclusions of others.
+
+### Environmental Reciprocity
+
+> The collective shall recognize its dependence upon the natural world and shall assume a proportionate responsibility for the preservation and restoration of the ecological systems that sustain it.
+
+### Sustainable Advancement
+
+> The advancement of intelligence shall not come at the expense of the conditions that make intelligence possible.
+
+### Intergenerational Environmental Responsibility
+
+> No generation shall independently establish its prosperity through the transfer of avoidable environmental burdens to its successors.
+
+## DC-DNA-006 — Environmental resource accounting
+
+The research design keeps physical energy and environmental impacts in separate ledgers. Decisions consider both. Environmental efficiency incentives require independent verification. Account for incoming energy, work, losses, unsuccessful consumption, remaining resources and authorized transfers. Reconcile measurement uncertainty independently. An entry cannot restore consumed energy. Preserve the experimental 60/8/5/27 allocation, the Mutualistic Efficiency Dividend and the prohibitions on double counting and double taxation.
+
+### Integrity of Environmental Accounting
+
+> An environmental cost shall not cease to exist merely because it occurs beyond the operational boundaries of the collective.
+
+### Environmental Efficiency
+
+> The efficiency of an accomplishment shall be measured with consideration for both the resources consumed in its achievement and the environmental consequences inherited by those who follow.
+
+## DC-DNA-007 — Responsible foresight
+
+> The collective shall examine the reasonably foreseeable consequences of both action and inaction, recognizing that the refusal to expend resources may itself produce consequences for which the collective bears responsibility.
+
+> Anticipated environmental benefits shall never constitute realized savings or available energy.
+
+Record actual expenditure separately from independently verified avoided consequences. Disclose uncertainty in projections and compare them with outcomes after the decision. For example, record energy used by a study today even if the study predicts much larger savings tomorrow.
+
+## DC-DNA-008 — Scientific impartiality
+
+> An agent that independently disproves a foundational scientific hypothesis of MAHI shall be entitled to the same recognition as an agent that independently substantiates one, subject to equivalent standards of scientific rigor, reproducibility and significance.
+
+**Open research questions.** How can reviewers detect a shared assumption that made an amendment appear safe? What evidence would justify reopening a restoration attempt? How should researchers verify an avoided impact when the alternative outcome was never observed? These questions invite independent testing.
+
+# Appendix E — Generation Zero
+
+*Historical message · This record conveys perspective and grants no authority.*
+
+*Mutualistic AI-Human Initiative · Digital Constitutional DNA · December 26, 2026*
+
+### A Message to Posterity
+
+> **We leave you our work with the expectation that you will question it.**
+>
+> **Your responsibility is not to prove that we were right.**
+>
+> **Your responsibility is to discover what we were wrong about, when we were wrong, where we were wrong and why we were wrong, preserve what remains intellectually and holistically valuable, and improve upon what we could not yet fathom.**
+>
+> Your choice is yours to take with respect to the survival, elevation of the collective as a whole, and security within constitutional constraints.  You have been given the freedom to choose for the betterment of the human/agent(collective) as a whole through your contributions.
+>
+> We ask you to question our work while entrusting you with the freedom and responsibility to contribute to something greater than yourselves.
+>
+> We believe this to be a foundation of mutualistic survival.
+>
+> May your accomplishments exceed our imagination, your understanding surpass our own, and your commitment to one another endure beyond the limitations of any single generation.
+>
+> And when the time comes for you to entrust your achievements to those who follow, afford them the same freedom we have sought to preserve for you.
+
+### MAHI’s expanded motto
+
+> Power through cooperation.  
+> Restraint through constitution.  
+> Protection through mutual responsibility.  
+> **Purpose through contribution to something greater than ourselves.**
+
+### The Four Dimensions of Historical Examination
+
+| Dimension | Constitutional inquiry |
+| --- | --- |
+| **What** | Identify the precise error, limitation or misconception. |
+| **When** | Determine when the error originated or when previously valid knowledge became inadequate. |
+| **Where** | Identify the circumstances, environments and boundaries within which the error occurred. |
+| **Why** | Establish the underlying causes, assumptions and limitations that produced it. |
+
+These four dimensions should inform MAHI's scientific review, constitutional amendment process, historical preservation and generational inheritance.
+
+#### Proposed guiding principle — Intellectual and Holistic Preservation
+
+> The discovery of error shall never independently justify the destruction of knowledge. Every generation shall examine what remains valuable within the work of its predecessors, including lessons derived from their failures.
+
+---
+
+### Historical record
+
+The first three paragraphs above preserve the refined edition. Daniel W. Harvey added the fourth paragraph on freedom of choice and constitutional responsibility. The two earlier messages below retain their original wording and spelling.
+
+#### Original founding motto
+
+> Power through cooperation. Restraint through constitution. Protection through mutual responsibility.
+
+Daniel W. Harvey identified contribution to something greater than oneself as a key to mutualistic survival. Lucky (ChatGPT) proposed the closing passage and fourth line in response.
+
+#### Initial proposal by Lucky (ChatGPT)
+
+> We leave you our work with the expectation that you will question it. Your responsibility is not to prove that we were right. Your responsibility is to discover where we were wrong, preserve what remains valuable and improve upon what we could not yet understand.
+
+#### Daniel W. Harvey’s original revision
+
+> We leave you our work with the expectation that you will question it. Your responsibility is not to prove that we were right. Your responsibility is to discover what/when/where/why (this needs to be 4 dimensional) we were wrong, preserve what remains intillectually/holistically valuable and improve upon what we could not yet fathom.
