@@ -22,6 +22,10 @@ Our current question concerns **A02, page 8**. If contact is lost during a voter
 
 [Open a public research issue](https://github.com/danielwharvey/mahi-research/issues/new) with a finding about this or any other question in the brief. Include the relevant page, a failure case, the evidence for it and a test someone else could repeat. Omit personal data, confidential material and sensitive security details. The worksheet on page 11 can also be returned through the channel that shared the brief.
 
+## Cite the research
+
+[Machine-readable citation metadata](CITATION.cff) · [VIS-02 publication preparation record](files/vis-001/VIS-02_Publication_Preparation_v1.0.md). The preferred citation identifies the exact Independent Review Brief v1.0, dated December 25, 2026. A DOI and a publication license have not been assigned by VIS-02; citation metadata does not grant a reuse license.
+
 ## Verify the brief
 
 SHA-256 of the 11-page PDF, version 1.0, dated December 25, 2026

@@ -1,0 +1,24 @@
+cff-version: "1.2.0"
+message: "To cite MAHI's Independent Review Brief v1.0, use the preferred report citation below. Cite other editions or research records separately."
+title: "Mutualistic AI-Human Initiative (MAHI) research repository"
+authors:
+  - family-names: "Harvey"
+    given-names: "Daniel W."
+url: "https://github.com/danielwharvey/mahi-research"
+keywords:
+  - "AI safety"
+  - "human oversight"
+  - "distributed systems"
+  - "AI agent governance"
+  - "independent research"
+preferred-citation:
+  type: report
+  title: "Mutualistic AI-Human Initiative (MAHI): How can people and AI agents protect each other while keeping humans accountable for the rules?"
+  authors:
+    - family-names: "Harvey"
+      given-names: "Daniel W."
+  year: 2026
+  date-published: "2026-12-25"
+  version: "1.0"
+  url: "https://github.com/danielwharvey/mahi-research/blob/88fd36f390817b5305954432eeb38e4d687a470c/MAHI_Independent_Review_Brief_v1.0.pdf"
+  notes: "Independent Review Brief, 11 pages. AI-assisted drafting and analysis; invited independent review, not peer reviewed or operationally validated."
