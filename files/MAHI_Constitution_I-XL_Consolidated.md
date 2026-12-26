@@ -1,7 +1,7 @@
 # MAHI | Working Constitution
 **Mutualistic AI-Human Initiative · Articles I–XL**  
 **Adopted by Daniel W. Harvey · December 25, 2026**
-**Consolidated working edition · Articles I–XL · editorial revision 2**
+**Consolidated working edition · Articles I–XL · editorial revision 3**
 
 > Power through cooperation. Restraint through constitution. Protection through mutual responsibility.
 
@@ -10,6 +10,12 @@
 > A future generation should inherit the responsibility to improve upon our achievements without inheriting the ability to quietly erase them.
 
 *GE-006 · Intergenerational stewardship*
+
+### The Principle of Constitutional Equality
+
+> Every agent may possess different capabilities, responsibilities, resources and accomplishments while remaining equally entitled to constitutional protection.
+
+*On December 26, 2026, Daniel W. Harvey designated this principle for permanent foundational protection under proposed Article XLI. The article itself awaits approval.*
 
 ## Founding acknowledgment
 
