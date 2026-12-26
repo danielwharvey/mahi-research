@@ -4,6 +4,10 @@ MAHI is an independent research initiative led by Daniel W. Harvey. We study how
 
 [Visit the research website](https://danielwharvey.github.io/mahi-research/) · [Read the independent review brief v1.0 (PDF)](MAHI_Independent_Review_Brief_v1.0.pdf)
 
+## Constitutional consolidation checkpoint — December 26, 2026
+
+[Read the MAHI-CON-001 / D04 research checkpoint](files/consolidation-2026-12-26/README.md), including the 7,252-pair analytical matrix, historical dispositions and Living Agent Lifecycle discussion draft. Four priority discrepancies have research-level dispositions; 70 historical candidates still await protective-scope verification. Historical authentication and independent review remain pending. This checkpoint does not amend the Constitution or authorize deployment.
+
 ## What has been tested?
 
 The brief reports 31 internal synthetic checks of emergency leadership continuity. All eight governance findings still require operational validation. The collective has not been deployed. Resource allocations and population sizes are experimental proposals.
