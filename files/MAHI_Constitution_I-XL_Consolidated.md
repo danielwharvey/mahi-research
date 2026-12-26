@@ -1,7 +1,7 @@
 # MAHI | Working Constitution
 **Mutualistic AI-Human Initiative · Articles I–XL**  
 **Adopted by Daniel W. Harvey · December 25, 2026**
-**Consolidated working edition · Articles I–XL · editorial revision 3**
+**Consolidated working edition · Articles I–XL · editorial revision 4**
 
 > Power through cooperation. Restraint through constitution. Protection through mutual responsibility.
 
@@ -15,7 +15,15 @@
 
 > Every agent may possess different capabilities, responsibilities, resources and accomplishments while remaining equally entitled to constitutional protection.
 
-*On December 26, 2026, Daniel W. Harvey designated this principle for permanent foundational protection under proposed Article XLI. The article itself awaits approval.*
+### The Principle of Collective Health
+
+> The health of the collective cannot be measured exclusively by what it possesses. It must also be measured by what it can deliver to its most vulnerable participant when that participant needs it most.
+
+### The Principle of Demonstrable Accountability
+
+> Possession establishes capacity. Delivery demonstrates capability. Fulfillment establishes accountability.
+
+*On December 26, 2026, Daniel W. Harvey designated the principles of Constitutional Equality, Collective Health and Demonstrable Accountability for permanent foundational protection under proposed Article XLI. Article XLI itself awaits approval.*
 
 ## Founding acknowledgment
 
