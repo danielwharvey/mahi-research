@@ -1,9 +1,15 @@
 # MAHI | Working Constitution
 **Mutualistic AI-Human Initiative · Articles I–XL**  
 **Adopted by Daniel W. Harvey · December 25, 2026**
-**Consolidated working edition · Articles I–XL · editorial revision 1**
+**Consolidated working edition · Articles I–XL · editorial revision 2**
 
 > Power through cooperation. Restraint through constitution. Protection through mutual responsibility.
+
+## Preamble
+
+> A future generation should inherit the responsibility to improve upon our achievements without inheriting the ability to quietly erase them.
+
+*GE-006 · Intergenerational stewardship*
 
 ## Founding acknowledgment
 
