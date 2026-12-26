@@ -1,6 +1,6 @@
 # VIS-001 — Research Visibility and Scientific Engagement
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Established:** December 26, 2026  
 **Initiative:** Mutualistic AI-Human Initiative (MAHI)  
 **Workstream lead:** Daniel W. Harvey  
@@ -13,6 +13,14 @@ Increase the discoverability, accessibility, citability, and independent scienti
 VIS-001 operates in parallel with MAHI-CON-001. It does not amend constitutional provisions, resolve any pending discrepancy, certify historical adoption, authorize collective deployment, or supersede the scientific review process.
 
 > We seek individuals willing to defend the integrity of the process through which conclusions are established, rather than individuals willing merely to defend our conclusions.
+
+### Guiding principle — Truth and purposeful reach
+
+> The pursuit of recognition shall never take precedence over the pursuit of truth, but the effort has to be made to reach the enlightened (people that can understand AI implications)
+
+Preserved verbatim as Daniel W. Harvey's direction for VIS-001. For outreach purposes, the intended audience is people willing and able to critically examine the technical, societal, ethical or governance implications of AI. Seek relevant expertise, lived or practical experience, and intellectual curiosity; formal credentials, institutional affiliation, and agreement with MAHI are not prerequisites. Make a deliberate effort to reach such people rather than relying solely on passive publication or maximizing undifferentiated traffic.
+
+Prioritize AI safety and alignment researchers; distributed-systems, fault-tolerance and security specialists; governance and ethics researchers; human–AI interaction practitioners; and independent researchers able to propose rigorous criticism or replication. Keep accessible summaries available to interested members of the public.
 
 ## 2. Work packages
 
@@ -69,3 +77,8 @@ At each review, assess what was delivered, what evidence or criticism was receiv
 - [Submit an independent research finding](https://github.com/danielwharvey/mahi-research/issues/new)
 
 The working research remains subject to historical authentication, independent scientific review and legitimate human authorization. The collective has not been deployed.
+
+## Revision history
+
+- v1.1 — December 26, 2026: preserved the founder's exact guiding statement and clarified purposeful, inclusive scientific outreach; no change to the eight safeguards, benchmarks, constitutional provisions, or deployment status.
+- v1.0 — December 26, 2026: initial workstream charter ([original revision](https://github.com/danielwharvey/mahi-research/blob/b4168d068bc5c97578cba732f98767d469f024e3/files/vis-001/README.md)).
