@@ -8,6 +8,10 @@ MAHI is an independent research initiative led by Daniel W. Harvey. We study how
 
 [Read the MAHI-CON-001 / D04 research checkpoint](files/consolidation-2026-12-26/README.md), including the 7,252-pair analytical matrix, historical dispositions and Living Agent Lifecycle discussion draft. Four priority discrepancies have research-level dispositions; 70 historical candidates still await protective-scope verification. Historical authentication and independent review remain pending. This checkpoint does not amend the Constitution or authorize deployment.
 
+## Research visibility and scientific engagement — VIS-001
+
+[Read the VIS-001 workstream charter](files/vis-001/README.md). Established December 26, 2026, to improve discoverability, citability and independent scientific scrutiny in parallel with constitutional consolidation. Outreach, review and publication targets are proposed; no independent validation or deployment is implied.
+
 ## What has been tested?
 
 The brief reports 31 internal synthetic checks of emergency leadership continuity. All eight governance findings still require operational validation. The collective has not been deployed. Resource allocations and population sizes are experimental proposals.
