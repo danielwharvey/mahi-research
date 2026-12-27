@@ -2,7 +2,13 @@
 
 > Independent research design with synthetic experiments, open governance findings and pending independent verification.
 
+MAHI is a living research project undergoing initial cross-referencing. Expansion of P01 stops at P01-012. The first design pass is closed. Reconciliation, testing and independent review remain open. This record grants no operational authority.
+
+[P01 checkpoint and backup](https://danielwharvey.github.io/mahi-research/checkpoint.html)
+
 ## Review and sources
+
+- [Latest Independent Review Brief v1.1 draft](https://danielwharvey.github.io/mahi-research/brief-11.html) · 13 pages
 
 - [Generation Zero · A Message to Posterity](https://danielwharvey.github.io/mahi-research/generation-zero.html)
 - [Working decisions and open questions](https://danielwharvey.github.io/mahi-research/constitution.html#appendix-d)
@@ -24,7 +30,7 @@
 - [Governance](https://danielwharvey.github.io/mahi-research/record-14.html): Examine independence, representation and emergency authority.
 - [Readiness](https://danielwharvey.github.io/mahi-research/record-5.html): Check all eight open operational findings.
 - [Restoration authority](https://danielwharvey.github.io/mahi-research/record-6.html): Challenge the transfer of authority when communication fails.
-- [Complete research library](https://danielwharvey.github.io/mahi-research/library.html): Inspect all 138 public records and earlier editions.
+- [Complete research library](https://danielwharvey.github.io/mahi-research/library.html): Inspect 141 featured records and supplementary files and earlier editions.
 
 - [Sitemap](https://danielwharvey.github.io/mahi-research/sitemap.xml)
 - [Catalog](https://danielwharvey.github.io/mahi-research/catalog.csv)
