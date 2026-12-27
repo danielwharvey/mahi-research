@@ -6,11 +6,11 @@ on:
 permissions: {}
 jobs:
   submit:
-    if: github.event.before == '0c121d8be60f84e602563f0509103c7a865f1f2b'
+    if: github.event.before == '3e01340439a77cfa59045d47c47f9f2a4b978a05'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
-      - name: Verify live release and submit its 143 public URLs once
+      - name: Verify live release and submit its 146 updated HTML URLs once
         shell: python
         run: |
           from urllib.request import Request, urlopen
@@ -21,9 +21,21 @@ jobs:
           key = 'dcfb67256c4d0f36f8db05b14d81c30f'
           location = base + key + '.txt'
           assert urlopen(location, timeout=20).read().decode().strip() == key
+          import time
+          for attempt in range(36):
+              try:
+                  if b'class="mahi-topics"' in urlopen(base, timeout=10).read() and b'2026-12-27</lastmod>' in urlopen(base+'sitemap.xml', timeout=10).read():
+                      break
+              except OSError:
+                  pass
+              time.sleep(10)
+          else:
+              raise RuntimeError('Updated Pages release not visible')
           doc = ET.fromstring(urlopen(base+'sitemap.xml',timeout=20).read())
           urls = [e.text for e in doc.findall('.//{*}loc')]
-          assert len(set(urls)) == len(urls) == 143 and all(u.startswith(base) for u in urls)
+          assert len(set(urls)) == len(urls) == 147 and all(u.startswith(base) for u in urls)
+          urls = [u for u in urls if u == base or u.endswith('.html')]
+          assert len(urls) == 146
           data = dict(host=host, key=key, keyLocation=location, urlList=urls)
           req = Request('https://api.indexnow.org/indexnow', data=json.dumps(data).encode(), headers={'Content-Type':'application/json; charset=utf-8'})
           with urlopen(req, timeout=40) as result:
