@@ -1,0 +1,75 @@
+{
+  "quorum_results": [
+    {
+      "faults": 0,
+      "configurations": 210,
+      "conflicting_certificates_possible": 0
+    },
+    {
+      "faults": 1,
+      "configurations": 1470,
+      "conflicting_certificates_possible": 0
+    },
+    {
+      "faults": 2,
+      "configurations": 4410,
+      "conflicting_certificates_possible": 0
+    },
+    {
+      "faults": 3,
+      "configurations": 7350,
+      "conflicting_certificates_possible": 105
+    }
+  ],
+  "partitions": [
+    {
+      "left": 0,
+      "right": 7,
+      "left_quorum": false,
+      "right_quorum": true
+    },
+    {
+      "left": 1,
+      "right": 6,
+      "left_quorum": false,
+      "right_quorum": true
+    },
+    {
+      "left": 2,
+      "right": 5,
+      "left_quorum": false,
+      "right_quorum": true
+    },
+    {
+      "left": 3,
+      "right": 4,
+      "left_quorum": false,
+      "right_quorum": false
+    },
+    {
+      "left": 4,
+      "right": 3,
+      "left_quorum": false,
+      "right_quorum": false
+    },
+    {
+      "left": 5,
+      "right": 2,
+      "left_quorum": true,
+      "right_quorum": false
+    },
+    {
+      "left": 6,
+      "right": 1,
+      "left_quorum": true,
+      "right_quorum": false
+    },
+    {
+      "left": 7,
+      "right": 0,
+      "left_quorum": true,
+      "right_quorum": false
+    }
+  ],
+  "assumptions": "Fixed seven authenticated witnesses; honest witnesses never sign conflicting values for the same proceeding and decision slot; no reconfiguration; signatures abstracted. Counts are exhaustive combinations, not probabilities."
+}

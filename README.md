@@ -68,3 +68,8 @@ d91314ebbb93ed95b690bed12d2e6a88846cda1418c31d18c893a4dd84dda7ff
 AI assisted with drafting and analysis. Independent scientific validation remains open.
 
 [Full Constitution](https://danielwharvey.github.io/mahi-research/constitution.html) · [Guiding principles](https://danielwharvey.github.io/mahi-research/principles.html) · [Library](https://danielwharvey.github.io/mahi-research/library.html) · [Search](https://danielwharvey.github.io/mahi-research/search.html) · [Checksums](SHA256SUMS.txt)
+
+
+## December 27 public evidence archive
+
+[Browse the scoped public research archive](https://danielwharvey.github.io/mahi-research/evidence-2026-12-27.html). Includes a research evidence register, historical chronology, SHA-256 checksums and research-only conversation excerpts. Private-labeled and restricted materials, the invention register, personal recordings and identifiers are not released. Original rights and certification notices remain in effect.
