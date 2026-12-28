@@ -1,5 +1,7 @@
 # Mutualistic AI-Human Initiative (MAHI)
 
+[Independent Review Brief v1.3](https://danielwharvey.github.io/mahi-research/#publications) · [20-page PDF](https://danielwharvey.github.io/mahi-research/MAHI_Independent_Review_Brief_v1.3.pdf) · [Review notes](https://danielwharvey.github.io/mahi-research/#collaborate)
+
 > Independent research design with synthetic experiments, open governance findings and pending independent verification.
 
 MAHI is a living research project undergoing initial cross-referencing. Expansion of P01 stops at P01-012. The first design pass is closed. Reconciliation, testing and independent review remain open. This record grants no operational authority.

@@ -1,5 +1,5 @@
 cff-version: "1.2.0"
-message: "To cite MAHI's Independent Review Brief v1.2.1, use the preferred report citation below. Cite other editions or research records separately."
+message: "To cite MAHI's Independent Review Brief v1.3, use the preferred report citation below. Cite other editions or research records separately."
 title: "Mutualistic AI-Human Initiative (MAHI) research repository"
 authors:
   - family-names: "Harvey"
@@ -13,12 +13,12 @@ keywords:
   - "independent research"
 preferred-citation:
   type: report
-  title: "MAHI Independent Review Brief — How can we protect one another when the safeguard itself makes a mistake?"
+  title: "MAHI Independent Review Brief — How can Humanity and AI protect each other?"
   authors:
     - family-names: "Harvey"
       given-names: "Daniel W."
   year: 2026
   date-published: "2026-12-28"
-  version: "1.2.1"
-  url: "https://danielwharvey.github.io/mahi-research/MAHI_Independent_Review_Brief_v1.2.1.pdf"
+  version: "1.3"
+  url: "https://danielwharvey.github.io/mahi-research/MAHI_Independent_Review_Brief_v1.3.pdf"
   notes: "Independent Review Brief, 20 pages. AI-assisted drafting and analysis; invited independent review, not peer reviewed or operationally validated."
