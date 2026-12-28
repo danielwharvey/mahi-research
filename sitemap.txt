@@ -149,3 +149,6 @@ https://danielwharvey.github.io/mahi-research/community.html
 https://danielwharvey.github.io/mahi-research/brief-121.html
 https://danielwharvey.github.io/mahi-research/MAHI_Independent_Review_Brief_v1.3.pdf
 https://danielwharvey.github.io/mahi-research/MAHI_Independent_Review_Brief_v1.2.1.pdf
+https://danielwharvey.github.io/mahi-research/experiment-growth.html
+https://danielwharvey.github.io/mahi-research/experiment-reserves.html
+https://danielwharvey.github.io/mahi-research/experiment-recovery.html
