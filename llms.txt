@@ -14,7 +14,8 @@ The Founder approved four working governance packages for independent review. Al
 
 ## Review and sources
 
-- [Latest Independent Review Brief v1.1 draft](https://danielwharvey.github.io/mahi-research/brief-11.html) · 13 pages
+- [Independent Review Brief v1.2.1](https://danielwharvey.github.io/mahi-research/brief-121.html) · December 28, 2026 · 20 pages · [PDF](https://danielwharvey.github.io/mahi-research/MAHI_Independent_Review_Brief_v1.2.1.pdf)
+- [Earlier Independent Review Brief v1.1 draft](https://danielwharvey.github.io/mahi-research/brief-11.html) · 13 pages
 
 - [Generation Zero · A Message to Posterity](https://danielwharvey.github.io/mahi-research/generation-zero.html)
 - [Working decisions and open questions](https://danielwharvey.github.io/mahi-research/constitution.html#appendix-d)

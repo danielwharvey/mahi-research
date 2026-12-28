@@ -2,9 +2,9 @@
 
 MAHI is an independent research initiative led by Daniel W. Harvey. We study how people and AI agents could challenge mistaken safety decisions, preserve evidence and restore access while humans retain authority over the rules.
 
-[Visit the research website](https://danielwharvey.github.io/mahi-research/) · [Latest Independent Review Brief v1.1 draft (PDF)](MAHI_Independent_Review_Brief_v1.1_DRAFT.pdf) · [Earlier v1.0 (PDF)](MAHI_Independent_Review_Brief_v1.0.pdf)
+[Visit the research website](https://danielwharvey.github.io/mahi-research/) · [Independent Review Brief v1.2.1 (PDF)](MAHI_Independent_Review_Brief_v1.2.1.pdf) · [Read online](https://danielwharvey.github.io/mahi-research/brief-121.html) · [v1.1 draft](brief-11.html) · [Earlier v1.0 (PDF)](MAHI_Independent_Review_Brief_v1.0.pdf)
 
-The founder authorized sharing this unchanged draft for review after it was prepared. The earlier release notices on pages 1 and 12 reflect its status at drafting. Rights remain reserved. No DOI has been issued.
+The Founder approved the 20-page edition for publication on December 28, 2026. This independent research remains open to replication. Rights reserved. No DOI has been issued.
 
 ## Community development · December 27, 2026
 
@@ -50,15 +50,19 @@ The brief reports 31 internal synthetic checks of emergency leadership continuit
 
 ## Contribute an independent review
 
-Our current question concerns **A02, page 8**. If contact is lost during a voter selection, what evidence would let a second team continue without admitting a voter twice?
+Our current question concerns **A02, page 16**. If contact is lost during a voter selection, what evidence would let a second team continue without admitting a voter twice?
 
-[Open a public research issue](https://github.com/danielwharvey/mahi-research/issues/new) with a finding about this or any other question in the brief. Include the relevant page, a failure case, the evidence for it and a test someone else could repeat. Omit personal data, confidential material and sensitive security details. The worksheet on page 13 of v1.1 or page 11 of v1.0 can also be returned through the channel that shared the brief.
+[Open a public research issue](https://github.com/danielwharvey/mahi-research/issues/new) with a finding about this or any other question in the brief. Include the relevant page, a failure case, the evidence for it and a test someone else could repeat. Omit personal data, confidential material and sensitive security details. The worksheet on page 20 of v1.2.1 can also be returned through the channel that shared the brief.
 
 ## Cite the research
 
-[Machine-readable citation metadata](CITATION.cff) · [VIS-02 publication preparation record](files/vis-001/VIS-02_Publication_Preparation_v1.0.md). The preferred citation identifies the exact Independent Review Brief v1.0, dated December 25, 2026. A DOI and a publication license have not been assigned by VIS-02; citation metadata does not grant a reuse license.
+[Machine-readable citation metadata](CITATION.cff) · [VIS-02 publication preparation record](files/vis-001/VIS-02_Publication_Preparation_v1.0.md). The preferred citation identifies the Independent Review Brief v1.2.1, dated December 28, 2026. A DOI and a publication license have not been assigned by VIS-02; citation metadata does not grant a reuse license.
 
 ## Verify the brief
+
+SHA-256 of the 20-page v1.2.1 edition, December 28, 2026
+
+`2001b82b7ff92ce2c6e0f9a4e234df3a6d6308219a798e63699e939fe66930ca`
 
 SHA-256 of the 13-page v1.1 draft, December 26, 2026
 
