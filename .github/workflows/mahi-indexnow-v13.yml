@@ -1,0 +1,26 @@
+name: Submit MAHI v1.3 to IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mahi-indexnow-v13.yml']
+permissions: {}
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Notify IndexNow of changed public pages
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request as web
+          base = 'https://danielwharvey.github.io/mahi-research/'
+          key = 'a126f865749447f8a5b80b5eba48529d'
+          location = base + key + '.txt'
+          assert web.urlopen(location,timeout=15).read().decode().strip() == key
+          paths = ['', 'MAHI_Independent_Review_Brief_v1.3.pdf', 'brief-11.html', 'brief-121.html', 'checkpoint.html', 'community.html', 'library.html', 'record-4.html', 'review.html']
+          payload = dict(host='danielwharvey.github.io',key=key,keyLocation=location,urlList=[base+p for p in paths])
+          request = web.Request('https://api.indexnow.org/indexnow',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json; charset=utf-8'})
+          with web.urlopen(request,timeout=30) as response:
+              print('IndexNow response',response.status,len(paths),'URLs')
+              assert response.status in (200,202)
+          PY
