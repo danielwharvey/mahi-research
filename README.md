@@ -6,6 +6,12 @@ MAHI is an independent research initiative led by Daniel W. Harvey. We study how
 
 The founder authorized sharing this unchanged draft for review after it was prepared. The earlier release notices on pages 1 and 12 reflect its status at drafting. Rights remain reserved. No DOI has been issued.
 
+## Community development · December 27, 2026
+
+[Replication pilot and funding plan](https://danielwharvey.github.io/mahi-research/community.html) · [Foundation governance update](https://danielwharvey.github.io/mahi-research/community.html#governance) · [Offer expertise](https://danielwharvey.github.io/mahi-research/community.html#participate)
+
+The Founder approved four working governance packages for independent review. All eight operational findings remain open. MAHI seeks introductions for a $7,000 independent replication pilot within a $35,000 opening round and $600,000 Year 1 target. No payments are requested.
+
 ## Living project · Initial cross-referencing
 
 MAHI is a living research project undergoing initial cross-referencing. Expansion of P01 stops at P01-012. The first design pass is closed. Reconciliation, testing and independent review remain open. This record grants no operational authority.

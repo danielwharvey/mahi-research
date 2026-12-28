@@ -6,6 +6,12 @@ MAHI is a living research project undergoing initial cross-referencing. Expansio
 
 [P01 checkpoint and backup](https://danielwharvey.github.io/mahi-research/checkpoint.html)
 
+## Community development · December 27, 2026
+
+[Replication pilot and funding plan](https://danielwharvey.github.io/mahi-research/community.html) · [Foundation governance update](https://danielwharvey.github.io/mahi-research/community.html#governance) · [Offer expertise](https://danielwharvey.github.io/mahi-research/community.html#participate)
+
+The Founder approved four working governance packages for independent review. All eight operational findings remain open. MAHI seeks introductions for a $7,000 independent replication pilot within a $35,000 opening round and $600,000 Year 1 target. No payments are requested.
+
 ## Review and sources
 
 - [Latest Independent Review Brief v1.1 draft](https://danielwharvey.github.io/mahi-research/brief-11.html) · 13 pages
