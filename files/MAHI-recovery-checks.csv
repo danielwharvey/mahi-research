@@ -1,0 +1,26 @@
+check,observed,expected,pass
+reference_ok,hold reference,hold reference,True
+isolated_test,failed isolated test,failed isolated test,True
+dependency_ok,hold dependency,hold dependency,True
+available,hold reserves,hold reserves,True
+reviewer,hold verifier,hold verifier,True
+experience,hold experience,hold experience,True
+ledger_online,hold ledger,hold ledger,True
+rights_path,escalate rights outage,escalate rights outage,True
+changed before release authorized,hold authorization,hold authorization,True
+changed before release current,hold stale evidence,hold stale evidence,True
+changed before release dependency_ok,hold dependency,hold dependency,True
+changed before release reviewer,hold verifier,hold verifier,True
+changed before release reference_ok,hold reference,hold reference,True
+changed before release ledger_online,hold ledger,hold ledger,True
+healthy recovery,restore,restore,True
+no replay,no candidate,no candidate,True
+unverified report,review unconfirmed report,review unconfirmed report,True
+relapse,local stop,local stop,True
+duplicate evidence,local stop,local stop,True
+same lineage new label,local stop,local stop,True
+second agent,family hold,family hold,True
+in flight,family hold,family hold,True
+new agent,family hold,family hold,True
+unrelated family,restore,restore,True
+spent work stays charged,hold reserves,hold reserves,True

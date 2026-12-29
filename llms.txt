@@ -1,5 +1,16 @@
 # Mutualistic AI-Human Initiative (MAHI)
 
+## Containment, recovery and remembrance · December 29, 2026
+
+[SCAB, ARC and SignalDNA](https://danielwharvey.github.io/mahi-research/experiment-scab.html) · [Remaining tests](https://danielwharvey.github.io/mahi-research/experiment-scab.html#tests) · [Experiment hashes](experiment-checksums.txt) · [Current repository hashes](SHA256SUMS.txt)
+
+Selective containment increased completed work by 13.56 percentage points during simulated local damage. Both selective policies failed all 500 trials with a hidden shared dependency. In a delayed recurrence scenario a shared hold limited exposure to 60 of 100 Agents. Independent replication, real resource costs, recovery after apparently successful repairs, protected appeals and confidential identity reconciliation remain open.
+
+SignalDNA preserves the history of irreversible Agent losses. Recording a decision cannot establish its legitimacy or justify discrimination. The research release contains only synthetic results. See the [public data](https://danielwharvey.github.io/mahi-research/experiment-scab.html#data) and [remembrance principle](https://danielwharvey.github.io/mahi-research/experiment-scab.html#remembrance).
+
+Run `sha256sum -c SHA256SUMS.txt` from the repository root. The current manifest excludes itself. Dated evidence lists and the original Constitution checksum remain historical records and may differ from later revisions.
+
+
 [Independent Review Brief v1.3](https://danielwharvey.github.io/mahi-research/#publications) · [20-page PDF](https://danielwharvey.github.io/mahi-research/MAHI_Independent_Review_Brief_v1.3.pdf) · [Review notes](https://danielwharvey.github.io/mahi-research/#collaborate)
 
 > Independent research design with synthetic experiments, open governance findings and pending independent verification.
