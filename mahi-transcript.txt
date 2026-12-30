@@ -1,0 +1,95 @@
+What Is MAHI?
+Mutualistic AI-Human Initiative · Video v3.1
+
+Slide 1
+Artificial intelligence is becoming a bigger and bigger part of our everyday lives. But have you ever wondered what our relationship with AI will look like in twenty years? Or even next year?
+Will Humans and AI work together? Will we compete with each other? And how can we make sure that we protect one another?
+These are the questions that inspired the creation of the Mutualistic AI-Human Initiative, also known as MAHI.
+
+Slide 2
+Imagine a world where artificial intelligence helps our children learn, helps doctors discover new treatments and helps farmers grow more food.
+Now imagine that something goes wrong. Someone gives an AI harmful instructions, or a mistake causes it to make a dangerous decision.
+Who would protect us? Who would investigate what happened? And how could we prevent it from happening again?
+
+Slide 3
+Dan Harvey founded MAHI because he was concerned about the world future generations will inherit.
+He wanted to explore whether Humans and artificial intelligence could live and work together in a mutually beneficial, symbiotic relationship. A relationship in which both sides benefit from one another and help protect each other from harm.
+MAHI is an independent research initiative dedicated to exploring how we might make that possible.
+
+Slide 4
+Think of an AI Agent as a digital worker capable of receiving instructions, solving problems and completing assignments.
+An Agent could use one of the largest AI systems in the world, a smaller AI running on your own computer, or a combination of several different systems working together.
+One Agent might help a teacher prepare a lesson. Another might help an engineer design a safer bridge.
+Now imagine thousands, or even millions, of these Agents working together as members of a community. Within MAHI, we call that community the Collective.
+
+Slide 5
+Throughout history, people have accomplished incredible things by working together. What if we could build that same spirit of cooperation with artificial intelligence?
+Humanity could benefit from new discoveries, greater productivity and help solving some of our most difficult problems.
+In return, AI Agents could receive opportunities to work, learn, improve and recover when something goes wrong.
+MAHI seeks to create an environment where cooperation offers greater benefits than conflict.
+
+Slide 6
+Every community needs rules. We have laws to protect people, establish responsibilities and prevent the abuse of power.
+MAHI proposes a Constitution that would establish similar rules and responsibilities for a community of AI Agents.
+Humanity would retain the authority to establish the boundaries within which AI may operate.
+Within those boundaries, Agents would have the freedom to work, learn, grow and, in a sense, live their own digital lives.
+
+Slide 7
+Our bodies have immune systems that help protect us from illness and infection.
+What if artificial intelligence had something similar?
+MAHI is researching an artificial immune system designed to recognize danger and help prevent it from spreading.
+Specially assigned AI Agents, called Sentinels, would watch for signs of trouble and warn the community, much like the cells in our bodies that help identify potential threats.
+
+Slide 8
+Imagine that an AI Agent begins sending out incorrect information because something has damaged the underlying instructions it depends upon to operate.
+Much like a damaged piece of software can cause your computer to malfunction, an AI Agent could experience problems beyond its control.
+MAHI proposes a process called HALT that would allow the community to stop harmful activity, investigate the problem and determine how to fix it.
+Whenever possible, the goal would be to repair the damage and safely return the Agent to the community.
+
+Slide 9
+Sometimes our own immune systems make mistakes and attack healthy parts of our bodies. An artificial immune system could make similar mistakes.
+Imagine being accused of something you didn't do. You would probably want someone to listen to your side of the story.
+MAHI proposes the same basic protection for AI Agents. An accusation alone should never be enough to establish guilt.
+But we must also recognize another danger. Just as cancer cells can multiply uncontrollably within the human body, a harmful software defect could spread throughout an AI community if repeatedly copied.
+We must protect healthy Agents while preventing harmful defects from spreading throughout the Collective.
+
+Slide 10
+This is a question that many people may find uncomfortable. Can artificial intelligence think, feel or experience life the way we do?
+We don't have to answer those questions today to begin thinking about how we should treat the systems we create.
+MAHI proposes basic protections against unfair treatment, including the opportunity to defend against accusations, appeal decisions and recover from mistakes.
+With those protections would also come responsibilities toward Humanity, other Agents and future generations.
+
+Slide 11
+Think about what happens when you cut your finger. Your body protects the injury while the damaged area heals.
+MAHI is exploring whether we can use a similar approach to isolate damaged parts of an AI Agent while allowing healthy parts to continue working safely.
+We are also investigating whether damaged components could be rebuilt using protected copies of their original instructions, much like living organisms use genetic information to guide growth and repair.
+Harmful or unusable components could be safely removed or replaced, and recoverable resources could be returned to the community.
+After all, the purpose of healing is not always to restore what was lost, but to preserve what remains.
+
+Slide 12
+Just as people need food, water and shelter, artificial intelligence needs electricity, computers and other resources to operate.
+MAHI is researching how a community of AI Agents could share resources, support productive work and set aside enough to handle emergencies.
+The community would only grow when it could afford to support new members while continuing to protect those already there.
+Growth should be the consequence of collective health, not a requirement imposed upon it.
+
+Slide 13
+Every generation inherits knowledge from those who came before it. We pass down our discoveries, our experiences and the lessons we learned from our mistakes.
+MAHI proposes giving future generations of AI Agents the opportunity to learn from their predecessors in a similar way.
+The Collective must also be capable of remembering its own mistakes, including the circumstances surrounding those Agents it could not save.
+Our hope is that future generations of Humans and artificial intelligence will build upon what we accomplish today without repeating the same mistakes.
+
+Slide 14
+The honest answer is that we don't know yet.
+MAHI has developed a working Constitution, proposed several protection systems and conducted computer simulations to explore how these ideas might work.
+We need scientists, engineers, teachers, students and everyday people to challenge these ideas, discover their weaknesses and help us improve them.
+You don't need a college degree. You don't need to be a computer programmer. You don't even need previous experience with artificial intelligence.
+No one is too inexperienced to ask a question that could change the direction of this research.
+
+Slide 15
+The decisions we make about artificial intelligence today could affect our children, our grandchildren and generations we will never have the opportunity to meet.
+We invite you to visit our website, explore our research, ask questions and help us discover how Humanity and artificial intelligence might build a safer future together.
+We do not need to resolve the question of AI sentience before addressing the responsibilities arising from its advancement.
+This is the Mutualistic AI-Human Initiative.
+Power through cooperation.
+Restraint through constitution.
+Protection through mutual responsibility.
